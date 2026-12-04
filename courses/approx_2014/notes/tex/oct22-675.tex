@@ -1,0 +1,344 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+% For .eps figures
+\usepackage{graphicx}
+\usepackage{epstopdf}
+\usepackage{color}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{20}{Oct 22}{Semidefinite Programming and \textsc{Max Cut}}{Zachary Friggstad}{Zachary Friggstad}
+
+
+\section{Semidefinite Programming}
+
+Semidefinite programming is a generalization of linear programming that we can still effectively solve in polynomial time.
+First, we review a key concept.
+
+\begin{definition}
+A matrix $X \in \mathbb R^{n \times n}$ is {\bf positive semidefinite} if for every vector ${\bf v} \in \mathbb R^n$ we have
+${\bf v}^T \cdot {\bf X} \cdot {\bf v} \geq 0$. We write ${\bf X} \succeq 0$ to indicate $X$ is positive semidefinite.
+\end{definition}
+
+For symmetric ${\bf X} \succeq 0$, there are many equivalent ways to define this. We mention just a couple below.
+\begin{theorem}
+Let ${\bf X} \in \mathbb R^{n \times n}$ be a symmetric matrix. Then the following statements are equivalent:
+\begin{itemize}
+\item ${\bf X} \succeq 0$ (according to the above definition).
+\item Every eigenvalue $\lambda$ of ${\bf X}$ is satisfies $\lambda \geq 0$ (recall any symmetric matrix has only real-valued eigenvalues).
+\item There are vectors ${\bf v}_1, \ldots, {\bf v}_n \in \mathbb R^n$ that satisfy $v_i \circ v_j = X_{i,j}$ where $\circ$ denotes the dot product.
+\end{itemize}
+\end{theorem}
+
+Finally, for two matrices ${\bf A, B} \in \mathbb R^{n \times n}$, the {\em Schur product} of ${\bf A}$ and ${\bf B}$ is ${\bf A} \circ {\bf B} = \sum_{i,j} A_{i,j} \cdot B_{i,j}$.
+
+A {\em semidefinite program} (SDP) consists of a dimension $n$, matrices ${\bf C, A_1, \ldots, A_k} \in \mathbb R^{n \times n}$ and values $b_1, \ldots, b_k \in \mathbb R$.
+It is the mathematical program
+\[
+\begin{array}{rrcll}
+{\rm minimize}: & {\bf C \circ X} & & & \tag{SDP} \\
+{\rm subject~to}: & {\bf A_i \circ X} & = & b_i & \text{for each } 1 \leq i \leq k \\
+& {\bf X} & = & {\bf X}^T \\
+& {\bf X}  & \succeq & 0 & 
+\end{array}
+\]
+
+As with linear programming, we can instead maximize the objective function and/or have linear inequalities like ${\bf A_i \circ X} \leq b_i$.
+Of course, for the sake of computability we assume all ${\bf C, A_i}, b_i$ values are rational. Similar to how we denote the optimal value
+of an LP, we will use $OPT_{\text{SDP}}$ to denote the optimum solution value of a given semidefinite program.
+
+One barrier to solving SDPs exactly is that even if the input data consists only of integers it might be that the unique optimum is in fact irrational.
+An example of this is in the next lecture (the integrality gap example for \textsc{Max Cut}).
+
+The following summarizes what we can expect from polynomial-time solvers for semidefinite programming. We let $\Delta$ denote the ``size'' of the input:
+the number of bits used to record ${\bf C}$ and each of the ${\bf A_i}$ and $b_i$ constraints.
+\begin{theorem}
+Under certain ``niceness'' assumptions (that will be satisfied by the SDPs in this course), for any $\epsilon > 0$ we can find a feasible solution $\overline {\bf X}$
+in ${\rm poly}\left(\Delta, \log \frac{1}{\epsilon}\right)$ time that satisfies ${\bf C \circ \overline X} \leq OPT_{\text{SDP}} + \epsilon$.
+Furthermore, we can also find vectors ${\bf v}_1, \ldots, {\bf v}_n$ in ${\rm poly}\left(\Delta, \log\frac{1}{\epsilon}\right)$ time where $|{\bf v}_i \circ {\bf v}_j - \overline X_{i,j}| \leq \epsilon$.
+\end{theorem}
+
+From now on, we will sweep this $\epsilon$ under the rug and simply assume that we can solve the SDPs optimally and obtain an exact vector decomposition.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Quadratic Programming and Vector Programming}
+
+A {\em (Strict) Quadratic Program} is presented much like a linear program, except that each term is either a constant or the product of two variables.
+Generally, it is presented as follows where $v_1, \ldots, v_n$ are the $\mathbb R$-valued variables:
+
+\[
+\begin{array}{rrcll}
+{\rm minimize}: & \sum_{i,j} c_{i,j} \cdot v_i \cdot v_j & & & \tag{QP} \\
+{\rm subject_to}: & \sum_{i,j} a^k_{i,j} \cdot v_i \cdot v_j & = & b_k & \text{for each } k \\
+& v_i & \in & \mathbb R & \text{for each } i\\
+\end{array}
+\]
+Here, $k$ indexes the various constraints.
+
+Solving quadratic programs, even up to just a constant $\epsilon > 0$, is NP-hard. However, if we substitute each real-valued variable $v_i$ with a vector-valued variable ${\bf v}_i \in \mathbb R^n$
+and the multiplication of variables with the dot product, we obtain a {\em Vector Programming} relaxation.
+
+\[
+\begin{array}{rrcll}
+{\rm minimize}: & \sum_{i,j} c_{i,j} \cdot {\bf v}_i \circ {\bf v}_j & & & \tag{VP} \\
+{\rm subject_to}: & \sum_{i,j} a^k_{i,j} \cdot {\bf v}_i \circ {\bf v}_j & = & b_k & \text{for each } k \\
+& {\bf v}_i & \in & \mathbb R^n & \text{for each } i\\
+\end{array}
+\]
+
+The claim is that this is just another view of semidefinite programming. For example, we could replace each ${\bf v}_i \circ {\bf v}_j$ with the variable $X_{i,j}$
+and then assert that ${\bf X} = {\bf X}^T$ and ${\bf X} \succeq 0$ to get an SDP. This process reverses, given an SDP we can replace each occurrence of $X_{i,j}$
+with ${\bf v}_i \circ {\bf v}_j$. Given the equivalence (for symmetric ${\bf X}$) of ${\bf X} \succeq 0$ and ${\bf X}$ having a vector decomposition, these operations
+produce equivalent mathematical programs.
+
+The point is, we often write a semidefinite program as a vector program with the understanding that it can be solved using algorithms for solving SDPs.
+In this way, we can regard SDPs as being useful for finding efficiently solvable relaxations of quadratic programs.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{\textsc{Max Cut}}
+
+In the \textsc{Max Cut} problem, we have a graph $G = (V,E)$ with edge weights $w(e) \geq 0, e \in E$. The goal is to find a maximum weight cut: a set $S \subseteq V$
+with maximum possible $\sum_{(i,j) \in \delta(S)} w(i,j)$.
+
+An easy extension of a problem in Assignment 0 shows that it is always possible to find a cut with at least half of the {\em total} edge weight. In fact, adding each $v \in V$ to $S$
+independently and uniformly at random results in the expected weight of $\delta(S)$ being exactly half of the total edge weight. These are $1/2$-approximations. Here, we will see
+a much better approximation based on semidefinite programming.
+
+We start with a quadratic program.
+\[
+\begin{array}{rrcll}
+{\rm maximize}: & \displaystyle\sum_{(i,j) \in E} w(i,j) \cdot \frac{1-v_i \cdot v_j}{2} & & & \\
+{\rm subject~to}: & v_i \cdot v_i & = & 1 & \text{for each } i \in V \\
+& v_i & \in & \mathbb R & \text{for each } i \in V
+\end{array}
+\]
+Here, we let $v_i = 1$ indicate $i \in S$ and $v_i = -1$ indicate $i \not\in S$. This way, in any feasible solution
+the term $\frac{1-v_i \cdot v_j}{2}$ in the objective function is 1 if $i$ and $j$ lie on different sides of the cut
+and is 0 if $i$ and $j$ lie on the same side of the cut.
+
+The vector programming/SDP relaxation is
+\[
+\begin{array}{rrcll} \tag{\bf SDP-Max-Cut} \label{sdp:maxcut}
+{\rm maximize}: & \displaystyle\sum_{(i,j) \in E} w(i,j) \cdot \frac{1-{\bf v}_i \cdot {\bf v}_j}{2} & & & \\
+{\rm subject~to}: & {\bf v}_i \cdot {\bf v}_i & = & 1 & \text{for each } i \in V \\
+& {\bf v}_i & \in & \mathbb R^n & \text{for each } i \in V
+\end{array}
+\]
+
+Let $\alpha := \displaystyle \min_{0 \leq \theta \leq \pi}~\frac{2}{\pi} \cdot \frac{\theta}{1-\cos(\theta)} > 0.87856.$
+The numerical estimate can be obtained by asking Wolfram Alpha :)
+\begin{center}
+\texttt{minimize 2/Pi * t/(1-cos(t)) for t in [0,pi]}
+\end{center}
+
+\begin{theorem}
+The integrality gap of (\ref{sdp:maxcut}) is at least $\alpha$. Moreover, there is a polynomial-time
+randomized algorithm that finds a cut with expected weight at least $\alpha \cdot OPT_{\text{SDP}}$.
+\end{theorem}
+\begin{proof}
+Let ${\bf v}^*_i$ denote the vectors in an optimal solution to (\ref{sdp:maxcut}).
+Sample a random unit vector ${\bf r}$ (i.e. ${\bf r}$ is uniformly chosen from the set $\{ {\bf x} \in \mathbb R^n : ||{\bf x}||_2 = 1\}$).
+See the comments at the end of this set of notes for some details on how to do this.
+
+Let $S = \{i \in V : {\bf r} \circ {\bf v} \geq 0\}$. We show $\Pr[(i,j) \in \delta(S)] \geq \alpha \cdot \frac{1 - {\bf v}^*_i \circ {\bf v}^*_j}{2}$.
+As usual, this implies by linearity of expectation that the expected weight of $\delta(S)$ is at least $\alpha \cdot OPT_{\text{SDP}}$.
+
+If ${\bf v^*_i}$ and  ${\bf v^*_j}$ lie on a line through the origin then ${\bf v^*_i} \circ {\bf v^*_j} = \pm 1$ because they are unit vectors.
+In this case, $\Pr[(i,j) \in \delta(S)] = \frac{1-{\bf v^*_i} \circ {\bf v^*_j}}{2}$. So, suppose they do not line on a line and consider the 2-dimensional
+plane that passes through ${\bf v^*_i}$, ${\bf v^*_j}$ and the origin.
+
+We claim that $\Pr[(i,j) \in \delta(S)]$ remains unchanged whether we sample ${\bf r}$ uniformly at random from all unit vectors in $\mathbb R^n$
+or uniformly at random from all unit vectors on this plane. Intuitively, there is no reason that the uniform distribution over unit vectors in $\mathbb R^n$
+should have any bias to some particular region on the unit circle in this plane. This can be proven formally, but we skip it.
+
+So, we must show that if ${\bf v^*_i}, {\bf v^*_j}$ lie on the plane, then $\Pr[(i,j) \in \delta(S)] \geq \alpha \frac{1 - {\bf v^*_i} \circ {\bf v^*_j}}{2}$
+when we sample ${\bf r}$ uniformly at random from the unit circle. Let $\theta_{i,j}$ denote the angle between ${\bf v^*_i}$ and ${\bf v^*_j}$.
+Then ${\bf v^*_i} \circ {\bf r}$ and ${\bf v^*_j} \circ {\bf r}$ have different signs if and only if the line $\eta$ that is normal to ${\bf r}$ passes between
+${\bf v^*_i}$ and ${\bf v^*_j}$. Because ${\bf r}$ is uniformly distributed over the circle, this happens with probability at exactly $\theta_{i,j}/\pi$
+(see Figure \ref{fig:cut}).
+
+\begin{figure}[!h]
+\centering
+\includegraphics[scale=0.7]{cut.pdf}
+\caption{Illustration of a vector ${\bf r}$ such that ${\bf v}^*_j \circ {\bf r} > 0$ and ${\bf v}^*_i \circ {\bf r} < 0$. The dashed line is ${\bf r}$'s normal line, note
+that it passes between ${\bf v}^*_i$ and ${\bf v}^*_j$.}
+\label{fig:cut}
+\end{figure}
+
+
+We have shown $\Pr[(i,j) \in \delta(S)] = \theta_{i,j}/\pi$. By definition of $\alpha$, this is at least $(1-\cos(\theta_{i,j}))/2$.
+We conclude by recalling that for any two vectors ${\bf u,v}$ that ${\bf u \circ v} = ||{\bf u}|| \cdot ||{\bf v}|| \cdot \cos(\theta)$. The constraints of (\ref{sdp:maxcut})
+ensure the vectors ${\bf v}^*_i$ and ${\bf v}^*_j$ are unit vectors. Thus,
+\[ \Pr[(i,j) \in \delta(S)] \geq \alpha \cdot \frac{1-\cos(\theta_{i,j})}{2} = \alpha \cdot \frac{1-{\bf v}^*_i \circ {\bf v}^*_j}{2}. \]
+\end{proof}
+
+\section{Sampling A Random Vector}
+The rounding algorithm for \textsc{Max Cut} required us to sample a random unit vector ${\bf r}$. We can do this simply by sampling from the normal distribution $\mathcal N(0,1)$.
+That is, for each coordinate $1 \leq i \leq n$, first sample $x_i \sim \mathcal N(0,1)$ where the distribution $\mathcal N(0,1)$ is given by the probability density function $p(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}$.
+This is done independently for each coordinate. Let ${\bf x} = (x_1, \ldots, x_n)$ be this sampled vector. Return ${\bf r} = {\bf x}/||{\bf x}||$.
+
+First we examine the probability density function for the random vector $(x_1,\ldots,x_n)$. Since the coordinates were sampled independently, the density of a particular vector $(x_1, \ldots, x_n)$ is precisely
+\[ \prod_{i=1}^n \frac{1}{\sqrt{2\pi}} e^{-x_i^2/2} = (2\pi)^{-n/2} e^{-\sum_{i=1}^n x^2_i/2} = (2\pi)^{-n/2} e^{-||{\bf x}||/2}. \]
+In particular, any two vectors with the same length have the same density. So for every $d \geq 0$ the conditional distribution over ${\bf x}$ with $||{\bf x}|| = d$ is the
+uniform distribution. Therefore, the distribution over unit the vectors ${\bf r}$ is also uniform.
+
+Sampling from $\mathcal N(0,1)$ is a bit outside of the scope of this course, but it can be done approximately well using independent, unbiased random bits.
+At the very least, even knowing that the expected weight is at least $\alpha \cdot OPT_{\text{SDP}}$ when ${\bf r}$ is sampled uniformly from
+the set of unit vectors is enough to prove that the integrality gap is at least $\alpha$.
+
+
+\section{Discussion}
+This groundbreaking algorithm was discovered by Goemans and Williamson \cite{GW95}. Surprisingly, there is evidence suggesting that this is the best possible approximation. That is, if the {\em Unique Games Conjecture}
+holds (we will discuss this later) there is no $c$-approximation for \textsc{Max Cut} for any constant $c > \alpha$ (where $\alpha \approx 0.87856$ is the constant defined above) \cite{K+07}.
+Under the more widely believed conjecture that P $\neq$ NP, there is no 16/17 $\approx$ 0.941176 approximation for \textsc{Max Cut} \cite{H01}.
+
+
+\section*{References}
+
+\begin{itemize}
+\item[GW05]
+M.~X.~Goemans and D.~P.~Williamson,
+Improved algorithms for maximum cut and satisfiability problems using semidefinite programming,
+{\em Journal of the ACM}, 42:1115--1145, 1995.
+
+\item[H01]
+J.~H{\aa}stad,
+Some optimal inapproximability results,
+{\em Journal of the ACM}, 48:798--869, 2001.
+
+\item[K+07]
+S.~Khot, G.~Kindler, E.~Mossel, and R.~O'Donnell,
+Optimal inapproximability results for MAX-CUT and Other 2-Variable CSPs?,
+{\em SIAM Journal on Computing}, 37(1):319--357, 2007.
+
+\end{itemize}
+
+\end{document}

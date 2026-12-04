@@ -1,0 +1,253 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{1}{Date}{Topic}{Zachary Friggstad}{Your Name}
+
+% **** YOUR NOTES GO HERE:
+
+\section{The Topic}
+Citing a reference \cite{CW87}.
+
+A description list.
+\begin{description}
+\item {\bf Part a}: The first part.
+\item {\bf Part b}: The second part.
+\item {\bf Part c}: The last part.
+\end{description}
+
+An itemized list.
+\begin{itemize}
+\item Item \#1.
+\item Item \#2.
+\end{itemize}
+
+A numbered list.
+\begin{enumerate}
+\item First
+\item Second
+\end{enumerate}
+
+\subsection{Statements of Results}
+
+\begin{definition}
+Define your problem here.
+\end{definition}
+
+\begin{theorem}\label{thm:main_theorem}
+A theorem.
+\end{theorem}
+
+\begin{lemma}\label{lem:helpful_lemma}
+A helpful lemma.
+\end{lemma}
+\begin{proof}
+Proof of the lemma goes here.
+\end{proof}
+
+Now we can prove Theorem \ref{thm:main_theorem}.
+
+\begin{pproof}{Theorem \ref{thm:main_theorem}}
+Follows from Lemma \ref{lem:helpful_lemma}
+\end{pproof}
+
+
+\section{Some Formulas and Algorithms}
+\subsection{A Linear Program}
+
+Consider linear program (\ref{lp:primal}) below.
+\begin{alignat}{3}
+\text{minimize:} & \quad & \sum_e c(e) \cdot x_e \tag{{\bf TSP-LP}} \label{lp:primal} \\
+\text{subject to:} && x(\delta(S)) \geq \quad & 2 \quad && \text{for each cut } \emptyset \subsetneq S \subsetneq V \label{cnst:cut} \\
+&& x(\delta(v)) = \quad & 2 \quad && \text{for each vertex } v \in V \label{cnst:deg} \\
+&& x \geq \quad & 0 \notag
+\end{alignat}
+Constraints (\ref{cnst:cut}) are the {\em cut constraints} and Constraints (\ref{cnst:deg}) are the {\em degree constraints}.
+
+\subsection{Tips}
+
+Use $\log n$, not $log~n$.
+
+$V = \{v_1, v_2, \ldots, v_n\}$.
+
+Check out $\sum_{i=1}^n i$ vs. $\displaystyle \sum_{i=1}^n i$.
+
+A displayed equation:
+\[ H_n = \sum_{k=1}^n \frac{1}{k} = \int_1^n \frac{dx}{x} + O(1) = \ln n + O(1) \]
+
+A matrix:
+\[
+\left(
+\begin{array}{rrr}
+x_1 & y_1 & z_1 \\
+x_2 & y_2 & z_2 \\
+0 & 0 & 1
+\end{array}
+\right)
+\]
+
+Problem names should look like this: \textsc{Set Cover}.
+
+\subsection{An Algorithm}
+
+\begin{algorithm}
+\caption{Kruskal's \textsc{Minimum Spanning Tree} Algorithm}
+{\bf Input}: Undirected graph $G = (V,E)$ with edge costs $c(e) \geq 0, e \in E$. \\
+{\bf Output}: A minimum spanning tree of $G$.
+\begin{algorithmic}
+\STATE $T \gets \emptyset$
+\FOR{each edge $e \in E$ in increasing order of cost $c(e)$}
+\IF{$T \cup \{e\}$ does not contain a cycle}
+\STATE{$T \gets T \cup \{e\}$}
+\ENDIF
+\ENDFOR
+\RETURN $T$
+\end{algorithmic}
+\end{algorithm}
+
+
+
+% If you need to add references, use the following format:
+
+\section*{References}
+
+\begin{itemize}
+\item[CW87] {\sc D.~Coppersmith} and {\sc S.~Winograd}, 
+Matrix multiplication via arithmetic progressions,
+{\it Proceedings of the 19th ACM Symposium on Theory of Computing},
+1987, pp.~1--6.
+
+\item[S69] {\sc V.~Strassen}, Gaussian Elimination Is Not Optimal,
+{\it Numerische Mathematik\/~\bf13}, 1969, pp.~354--356.
+
+\item[P84] {\sc V.~Pan}, {\it How To Multiply Matrices Faster},
+Springer-Verlag, Lecture Notes in Computer Science Vol.~179, 1984.
+
+\end{itemize}
+
+\end{document}

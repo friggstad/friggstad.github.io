@@ -1,0 +1,348 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+
+
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\cost}{{\rm cost}}
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{6}{Sep 15}{The \textsc{Set Cover} and \textsc{Knapsack} Problems}{Zachary Friggstad}{Bradley Hauer}
+
+% **** YOUR NOTES GO HERE:
+
+\section{The \textsc{Set Cover} Problem}
+
+\begin{definition}
+In the \textsc{Set Cover} problem,
+we are given $X$, a set of items, a set $\mathcal{S}$ of subsets of $X$,
+and a cost function $c$ such that $c(S) \ge 0$ for all $S \in \mathcal{S}$.
+The goal is to find a minimum-cost set of sets $\mathcal{C} \subseteq \mathcal{S}$ which covers $X$
+(i.e. the union of all the sets in $\mathcal{C}$ is equal to $X$).
+\end{definition}
+
+\begin{algorithm}
+\caption{Greedy \textsc{Set Cover} Algorithm (Annotated with Marginal Costs)}
+{\bf Input}: A set $\mathcal{S}$ of subsets of $X$, with $c$, a non-negative cost function on $\mathcal{S}$ \\
+{\bf Output}: A subset $\mathcal C$ of $\mathcal{S}$ which covers $X$.
+\begin{algorithmic}
+\STATE $\mathcal{C} \gets \emptyset$
+\STATE $Y \gets \emptyset$
+\STATE $z_i \gets 0$ for all $i \in X$
+\WHILE{$Y \neq X$}
+  \STATE Let $S$ be the element of $\mathcal{S}$ minimizing $\frac{c(S)}{|S-Y|}$
+  (note that this function gives the \emph{density} of $S$)
+  \STATE $z_i \gets \frac{c(S)}{|S-Y|}$ for all $i \in S - Y$
+  \STATE $\mathcal{C} \gets \mathcal{C} \cup \{ S \}$
+  \STATE $Y \gets Y \cup S$
+\ENDWHILE
+\RETURN $\mathcal{C}$
+\end{algorithmic}
+\end{algorithm}
+
+Note: recording the $z_i$ values in the loop has no effect on the output; they are only used in the analysis below.
+
+Before proving the main result, we establish a claim first.
+\begin{claim}\label{claim:bound}
+For each $S \in \mathcal{S}$: $\displaystyle\sum\limits_{i \in S} z_i \le H_{|S|} \cdot c(S)$
+\end{claim}
+\begin{proof}
+Let $i_1, i_2, \ldots, i_{|S|}$ be the order the items of $S$ were covered.
+Just before $i_j$ is covered, the density of $S$
+(recall: density of $S$ is equal to $\frac{c(S)}{|S-Y|}$)
+is less than or equal to $\frac{c(S)}{|S|-j+1}$ since items $i_j, i_{j+1}, \ldots, i_{|S|}$ were not yet covered by $\mathcal C$ at this time.
+Since $i_j$ is covered by the minimum density set at this time, $z_{i_j} \le \frac{c(S)}{|S|-j+1}$.
+Therefore,
+\[ \displaystyle\sum\limits_{j=1}^{|S|} z_j 
+\le c(S) \cdot \displaystyle\sum\limits_{j=1}^{|S|} \frac{1}{|S|-j+1} = c(S) \cdot H_{|S|}.\]
+%The equality holds since the sum on the left is
+%simply a re-ordering of the sum in the definition of $H_k$.
+\end{proof}
+
+
+
+\begin{theorem}
+This in an $H_k$-approximation, where:
+\begin{enumerate}
+\item $k = \max\limits_{S \in \mathcal{S}} |S|$
+\item $H_k = \displaystyle\sum\limits_{a=1}^{k} \frac{1}{a} = \ln(k) + O(1)$
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Say $\mathcal{C}$ is returned by our algorithm and say $\mathcal{C}^*$ is an optimal solution, with cost $OPT$.
+
+Notice that each $i \in X$ has $z_i$ assigned some value in the loop exactly once. Namely, in the iteration
+when $i$ is first covered. Also note that the total $z_i$ value assigned to items in a single loop is exactly
+the cost of the set $S$ that is added to $\mathcal C$ in that iteration.
+
+We bound the cost of $\mathcal C$ as follows.
+\[
+\begin{array}{rcll}
+\text{cost}(\mathcal C) & = & \displaystyle\sum\limits_{i \in X} z_i \cdot 1 & \\~\\
+& \leq & \displaystyle\sum\limits_{i \in X} z_i \sum\limits_{S \in \mathcal{C}^* \text{s.t.} i \in S} 1 & (\text{Since each item } i \text{ is covered by } \mathcal C^*) \\~\\
+& = & \displaystyle\sum\limits_{S \in \mathcal C^*} \sum_{i \in S} z_i & \text{(Rearranging)} \\~\\
+& \leq & \displaystyle\sum\limits_{S \in \mathcal C^*} H_{|S|} \cdot c(S) & \text{(By Claim \ref{claim:bound})} \\~\\
+& \leq & H_k \cdot OPT
+\end{array}
+\]
+\end{proof}
+
+If this analysis seems difficult to intuit, be assured that it will make more sense once we cover linear programming duality.
+The analysis of the $H_k$ approximation ratio of this greedy algorithm was first provided in \cite{C79}.
+
+\section{The \textsc{Knapsack} Problem}
+
+\begin{definition}
+In the \textsc{Knapsack} problem, we are given a set of items,
+$I = \{ 1, \ldots, n \}$,
+each with a weight, $w_i \ge 0$,
+and a value, $v_i \ge 0$.
+We are also given a weight capacity, $C \ge 0$.
+The goal is to find a maximum-value subset $X \subseteq I$ with
+$\sum_{i \in X} w_i \le C$.
+\end{definition}
+
+We want to prove the following:
+
+\begin{theorem}\label{knapsack:fptas}
+For all $\epsilon > 0$, there is a $(1-\epsilon)$-approximation for \textsc{Knapsack}
+which runs in time $O(n^3/\epsilon)$.
+\end{theorem}
+ 
+Before proving this, we present an exact algorithm whose running time depends on the largest weight. This will be used
+as a subroutine in our approximation algorithm.
+
+\begin{theorem}\label{thm:dp}
+If all values $v_i$ are integers at most $D$, we can solve \textsc{Knapsack} in time $O(n^2 \cdot D)$.
+\end{theorem}
+ 
+\begin{proof}
+We use dynamic programming. Note that $OPT \leq n \cdot D$.
+
+For $0 \le i \le n$, and an integer $0 \le p \le n\cdot D$, let
+$f(i,p)$ be the minimum weight of a subset of $\{ 1, \ldots, i \}$
+that has value $p$ ($\infty$ if no such subset exists).
+The optimum solution value is the largest $p \leq n \cdot D$ such that $f(n,p) \leq C$.
+
+The following recurrence allows us to calculation the $f(i,p)$ values efficiently:
+
+\begin{displaymath}
+   f(i,p) = \left\{
+     \begin{array}{lr}
+       0 & i = 0, p = 0\\
+       \infty & i = 0, p \neq 0\\
+       \min(f(i-1,p),f(i-1,p-v_i)+w_i) & i \neq 0,  v_i \le p\\
+       f(i-1,p) & i \neq 0, v_i > p
+     \end{array}
+   \right.
+\end{displaymath} 
+For example, if $i \neq 0$ and $v_i \le p$ then a minimum-weight set $S \subseteq \{1, \ldots, i\}$ with value $= p$ either contains $i$ or it does not. The $\min$
+in this step of the recurrence tries both possibilities and keeps the best answer.
+
+Since there are $O(n^2 \cdot D)$ different pairs $(i,p)$ with $0 \leq i \leq n$ and $0 \leq p \leq n \cdot D$ then we can calculate
+all $f(i,p)$ values using dynamic programming in $O(n^2 \cdot D)$ time.
+
+Using standard dynamic programming techniques, we can use this recurrence to construct a set $S$ with weight $\leq C$ and value $OPT$ in $O(n^2 \cdot D)$ time.
+\end{proof}
+
+Of course, since \textsc{Knapsack} is NP-hard we do not expect this algorithm can be used to efficiently solve all instances. The instances of \textsc{Knapsack}
+that are produced in the known NP-hardness proofs have values that are exponential in $n$. Still, we can use this algorithm to
+approximate the optimum solutions of any \textsc{Knapsack} instance.
+The main idea is to scale the values so the largest is only polynomial in $n$ and $1/\epsilon$
+and then round the values down to the nearest integer. This is much like making a rough estimate of a grocery bill while shopping
+by only adding the dollar values of the items you have in your cart.
+
+This scaling and rounding will be done carefully to ensure that an optimum solution with the new values is a near-optimum solution
+under the original values. We then use the dynamic programming algorithm described in Theorem \ref{thm:dp} on this scaled instance.
+
+%Now we can prove the ``$(1-\epsilon)$-approximation'' theorem.
+%The idea is to scale the values and round them to integers,
+%and then apply the above DP algorithm.
+
+
+Algorithm \ref{alg:knapsack} is our final approximation for \textsc{Knapsack}.
+\begin{algorithm}
+\caption{A $(1-\epsilon)$-Approximation for \textsc{Knapsack}}
+{\bf Input}: A set of items $I$, weights $w_i \geq 0$ and values $v_i \geq 0$ for $i \in I$, a capacity $C \geq 0$, and a parameter $\epsilon > 0$ \\
+{\bf Output}: A subset $S$ of $I$ with total weight at most $C$
+\begin{algorithmic}\label{alg:knapsack}
+\STATE Discard any $i$ with $w_i > C$ from $I$
+\STATE $\delta \leftarrow M \cdot \epsilon / n$ where $M = \max_{i \in I} v_i$
+\STATE Let $v'_i \leftarrow \lfloor v_i / \delta \rfloor$
+\STATE Use the algorithm described by Theorem \ref{thm:dp} on the instance with values $v'_i$ to find a set of items $S$
+\RETURN $S$
+\end{algorithmic}
+\end{algorithm}
+
+
+\begin{pproof}{Theorem \ref{knapsack:fptas}}
+Let $S^*$ be the optimum solution for the original problem (the one with values $v_i$).
+
+Note the following facts:
+\begin{itemize}
+\item $M \leq OPT$, because the item $i \in I$ with largest value $v_i$ fits in the knapsack by itself.
+\item $v_i/\delta - 1 \leq v'_i \leq v_i /\delta$ for each item $i \in I$.
+\end{itemize}
+
+The last fact shows $v'_i \leq v_i / \delta \leq M / \delta \leq n/\epsilon$. Therefore, the running time of the step that invokes
+the dynamic programming algorithm described in Theorem \ref{thm:dp} is $O(n^3 / \epsilon)$. The remaining steps clearly
+take less time, so the overall running time is $O(n^3 / \epsilon)$.
+
+We conclude by bounding the value of the solution $S$ found by Algorithm \ref{alg:knapsack}.
+\[
+\begin{array}{rcll}
+\displaystyle\sum\limits_{i \in S} v_i
+& \ge & \delta \cdot \displaystyle\sum\limits_{i \in S} v_i' & \\
+& \ge & \delta \cdot \displaystyle\sum\limits_{i \in S^*} v_i' & (\text{Since } S \text{ is optimal for the instance with values } v'_i) \\
+& \ge & \delta \cdot \displaystyle\sum\limits_{i \in S^*} \left(\frac{v_i}{\delta} - 1\right) & \\
+& = & \displaystyle\sum\limits_{i \in S^*} v_i - |S^*| \cdot \delta & \\
+& \ge & OPT - n \cdot \delta & \\
+& = & OPT - M \cdot \epsilon & \\
+& \ge & OPT - OPT \cdot \epsilon = (1 - \epsilon) \cdot OPT
+\end{array}
+\]
+\end{pproof}
+
+Theorem \ref{knapsack:fptas} was first proved in \cite{IK75}. Since then, quite a few fundamentally different algorithms for \textsc{Knapsack}
+have been found that achieve this same approximation ratio.
+The Williamson and Shmoys text has a neat exercise at the end of Chapter 3 on reducing the running time of this approximation to $O(n^2 / \epsilon)$.
+
+\section*{References}
+
+\begin{itemize}
+\item[C79] {\sc V.~Chv\'{a}tal},
+A greedy heuristic for the set-covering problem,
+{\em Mathematics of Operations Research}, 4:233--235, 1979.
+
+\item[IK75] {\sc O.~H.~Ibarra and C.~E.~Kim},
+Fast approximations for the knapsack and sum of subset problems,
+{\em Journal of the ACM}, 22:463--468, 1975.
+
+\end{itemize}
+
+\end{document}

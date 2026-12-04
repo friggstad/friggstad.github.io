@@ -1,0 +1,262 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen, mathtools}
+\usepackage[noend]{algorithmic}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+\newcommand{\E}{\mathrm{E}}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+
+
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+\newcommand{\diam}{{\rm diam}}
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+\def\kcentre{\textsc{k-Centre }}
+\def\setcover{\textsc{Set Cover }}
+\def\opt{OPT}
+\def\fancyS{\mathcal{S}}
+\def\fancyC{\mathcal{C}}
+\def\bigO{\mathcal{O}}
+
+\newcommand{\defeq}{\vcentcolon=}
+
+\newcommand{\problem}[1]{\textsc{#1 }}
+\newcommand{\mymax}[1]{\displaystyle\max_{\substack{#1}}}
+\newcommand{\mymin}[1]{\displaystyle\min_{\substack{#1}}}
+\newcommand{\superunion}[1]{\displaystyle\bigcup_{\substack{#1}}}
+
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{23}{Oct 29}{Tree Metrics --- Part 1}{Zachary Friggstad}{Leah Hackman}
+
+% **** YOUR NOTES GO HERE:
+
+\section{Tree Metrics}
+
+% In this lecture, we define what Tree Metrics are, look at how the properties of a Tree Metric allow us to find approximate solutions to
+
+Let $(V,d)$ be a metric (with $V$ locations, and $d$ is our metric function $d:V\times V \rightarrow \RR$ which satisfies the standard metric properties).
+
+\begin{definition}
+A \emph{tree metric} for $(V,d)$ as a tree $T$ with vertices $V' \subseteq V$ with edge lengths such that for each $u,v \in E$ we have $d(u,v) \leq T(u,v)$. Here, $T(u,v)$ is the distance between between $u$ and $v$ in the tree.
+\end{definition}
+
+Trees have a lot of nice properties which make some problems easier to solve or approximate, and so it can be helpful to reframe a problem to use a tree metric. That being said, not all tree metrics are good. We have defined tree metrics so that they provide an upper bound of our original distance metric, but have made no stipulations on how tight this bound is.
+
+We say that the tree metric $T$ for $(V,d)$ has \emph{stretch} $\alpha$ if:
+
+\[ T(u,v) \leq \alpha\cdot d(u,v) \;\;\;\; \text{for each } u,v \in V \]
+
+Knowing the stretch of a tree metric allows us to put an approximation bound on our solution. For an appropriate problem (such as one where the objective is to minimize the sum of edge lengths used),
+if $\opt_T$ is the optimal solution on a tree metric $T$ for the original metric $(V,d)$ and if $T$ has stretch $\alpha$, then $\opt_T \leq \alpha \cdot \opt$.  
+If we have a $\beta$-approximation of $\opt_T$, then this leads to an $\alpha \cdot \beta$-appxorimation of $\opt$.
+
+Unfortunately, some metrics cannot be well approximated by a tree metric at all. For example, one can show that the cycle $C_n$ with unit weight edges requires stretch $\alpha \geq \frac{n-1}{8}$.
+However, we can get around this barrier with a randomized approach: a probability distribution over tree metrics.
+
+\begin{theorem}
+For any metric $(V,d)$, we can randomly construct a tree metric $T$	in polynomial time such that:
+
+\[ \E[T(u,v)] \leq \bigO(\log(|V|)) \cdot d(u,v) \;\;\;\; \text{for each } u,v \in V \]
+\end{theorem}
+
+\subsection{The Construction}
+We will describe some general properties of all of the trees the randomized construction produces.
+First, for simplicity later, let us assume that $\mymin{\substack{u,v \in V \\ u\neq v}} d(u,v) = 1$. We can scale all our distances to make this true if it isn't. 
+
+In the tree we construct, we can associate every node $\ell \in T$ as being associated to a subset of $V$: $S_\ell \subseteq V$. The leaves of $T$ will correspond to the vertices in $V$ and we sometimes index the leaves of $T$ with $v \in V$.
+
+For any subset $S \subseteq V$, let $\diam(S) \defeq \mymax{u,v \in S} d(u,v)$.
+Let $\Delta$ be the smallest power of 2 that is at least $\diam(V)$. That is, $\Delta = 2^h$ where $h = \ceil{\log_2(\diam(V))}$.
+
+The tree we randomly construct will also satisfy the following properties:
+\begin{itemize}
+\item Any edge from $i$ to level $i+1$ has cost $2^{i+1}$\\
+\item For a tree vertex $u$ with children $w_1, \dots, w_a$
+\[ S_u = {\superunion{1\leq i \leq a}} S_{w_i} \text{ and } S_{w_i} \cap S_{w_j} = \emptyset, i \neq j \]
+That is, the sets $S_{w_i}$ partition $S_u$. \\
+\item For a tree vertex $u$ at level $i$, $\diam(S_u) \leq 2^i$\\
+\item The root node $r$ of the tree has $S_r = V$ and is at level $h$. 
+\end{itemize}
+
+See Figure \ref{fig:tree} for an example tree and a visual explanation of the term ``level''. 
+
+\begin{figure*}
+\centering
+\includegraphics[width=\linewidth/2]{tree}
+\caption{A labelled sample tree to explain ``level''}
+\label{fig:tree}
+\end{figure*}
+
+Before we show how to build such a tree, let us first prove that such a tree forms a valid tree metric. 
+
+\begin{lemma}
+For any such tree $T$ (which satisfies the above properties), and any two $u,v \in V$ then $d(u,v) \leq T(u,v)$.
+Also, if the least common ancestor of $u$ and $v$ in $T$ is on level $i$, then $T(u,v) \leq 2^{i+2}$
+\end{lemma}
+
+\begin{proof}
+The second bound is simple:
+\[ T(u,v) = \sum_{j=1}^i 2 \cdot 2^j = 2 \cdot (2^{i+1}-2) \leq 2^{i+2}. \]
+Note also that $T(u,v) = 2 \cdot (2^{i+1}-2) \geq 2^{i+1}$.
+
+For the first bound, let $k = \floor{\log_2(d(u,v))}$. We know that since $u,v$ lie in some set $S_w$ where $w$ is at level $i$, then
+$\diam(S_w) \leq 2^i$ means $d(u,v) \leq 2^i$. So, $i \geq k$, otherwise $d(u,v) \leq 2^{k-1} < 2^{\log_2(d(u,v))} = d(u,v)$ which is impossible.
+
+From here, we see $d(u,v) \leq 2^{k+1} \leq 2^{i+1} \leq T(u,v)$.
+\end{proof}
+
+To sample this tree, we use Algorithm \ref{alg:treebuild}. In this algorithm, $\mathcal C(i)$ defines the partition of the nodes of $V$ in level $i$.
+The sets in the partition $\mathcal C(i)$ are nodes of the tree $T$.
+
+For $v \in V$ and $r \geq 0$, we let $B(v,r)$ denote the ball of radius $r$ around $v$, namely $\{u \in V : d(u,v) \leq r\}$.
+
+\begin{algorithm*}
+\caption{An algorithmic for randomly building a tree metric $T$ for $(V,d)$ which has the property $\E[T(u,v)] \leq \bigO(\log(|V|)) \cdot d(u,v) \;\;\;\; \text{for each } u,v \in V $}
+\label{alg:treebuild}
+\begin{algorithmic}
+\STATE Sample $r_0$ uniformly from $[ 1/2, 1)$. Set $r_i = 2^i \cdot r_0$ for $1 \leq i \leq \Delta$. (Recall that $\log(\Delta) = \ceil{\log(\diam(V))}$)
+\STATE Let $\pi: V \rightarrow V$ be a random permutation of $V$
+\STATE $\mathcal{C}(\log(\Delta)) = \{V\}$
+\FOR{$i$ from $\log(\Delta)$ down to $1$}
+\STATE $\mathcal{C}(i-1) \leftarrow \emptyset$
+\FOR{each $\mathcal{S} \in \mathcal{C}(i)$}
+\STATE $S' \leftarrow S$
+\FOR{each $v \in V$ in order of $\pi$}
+\STATE $S^* \leftarrow B(v,r_{i-1}) \cap S'$
+\IF{$S^* \neq \emptyset$}
+\STATE $\mathcal{C}(i-1) \leftarrow \mathcal{C}(i-1) \cup \{S^*\}$
+\STATE $S' \leftarrow S' - S^*$
+\STATE Add an edge with distance $2^i$ connecting the vertices corresponding to $S^*$ and $S$
+\ENDIF
+\ENDFOR
+\ENDFOR
+\ENDFOR
+\end{algorithmic}	
+\end{algorithm*}
+
+The algorithm runs in time that is polynomial in $\log \Delta$ and $|V|$, which is polynomial in description length of the metric.
+
+\end{document}

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>CMPUT 675: Complexity Theory</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="Description" lang="en" content="Course webpage for CMPUT 675: Topics in Combinatoris and Optimization">
+	<meta name="author" content="Zachary Friggstad">
+	<meta name="robots" content="index, follow">
+
+	<!-- icons -->
+	<link rel="apple-touch-icon" href="assets/img/petersen.png">
+	<link rel="shortcut icon" href="assets/img/petersen.png">
+
+	<!-- Override CSS file - add your own CSS rules -->
+	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="assets/css/styles.css">
+	<script src="assets/scripts/jquery.min.js"></script>
+	<script src="assets/scripts/bootstrap.min.js"></script>
+
+	<!-- Math Jax -->
+	<script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+	<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+	<style type="text/css">
+		#wrap {
+			margin: 0 auto;
+		}
+
+		#left_col {
+			width: 70%;
+			float: left;
+		}
+
+		#right_col {
+			width: 30%;
+			float: right;
+		}
+	</style>
+</head>
+
+<body>
+	<a name="top"></a>
+	<div class="container">
+		<div class="block">
+			<div class="col-left">
+
+				<div class="header">
+					<h1 class="header-heading">CMPUT 675<br>Computational Complexity</h1>
+				</div>
+			</div>
+
+			<!-- <div class="col-right">
+				<img src="assets/img/graph.png" alt="Payley graph of order 9" class="img-responsive">
+			</div> -->
+
+		</div>
+
+
+		<div class="nav-bar">
+			<ul class="nav">
+				<li><a href="#info">Course Information</a></li>
+				<li><a href="#notes">Lecture Notes</a></li>
+				<li><a href="#assignments">Assignments</a></li>
+				<li><a href="#resources">External Resources</a></li>
+				<li><a href="#policies">Course Policies</a></li>
+			</ul>
+		</div>
+		<div class="content">
+			<div class="main">
+				<!-- <h1><font color="red">NOTE: This page is still a work in progress.</font></h1> -->
+				<h1><a name="info" href="#top">Course Information</a></h1>
+				<hr>
+
+				<p>
+					<b>Instructor</b>: Zachary Friggstad
+					<br>
+					<b>Contact Information</b>: <a href="http://webdocs.cs.ualberta.ca/~zacharyf/">click here</a>
+					<br>
+					<b>Lecture</b>: Tuesday &amp; Thursday 12:30-1:50pm in <b>CAB 365</b>
+					<br>
+					<b>Office Hours</b>: <b>TBD</b>
+				</p>
+
+				<h2>Outline</h2>
+				<p>
+					You are probably familiar with the famous <b>P</b> vs. <b>NP</b> problem. It is, without a doubt, the most famous open problem in complexity theory and is recognized as <a href="http://www.claymath.org/millennium-problems/p-vs-np-problem">
+						one of the most important unsolved problems in all of mathematics</a>.
+				</p>
+
+				<p>
+					Looking beyond, this important problem is just one of many interesting discussions in the theory of computation! Computational complexity studies various computational models, how they relate, and their limitations. What sort of problems can we solve if we allow exponential-time computations? Are there interesting problems that cannot even be solved in exponential time? What if we have severely limited space requirements (<i>eg</i>. logarithmic work space)? How do randomized algorithms help? What problems cannot be solved by any classical algorithm in any amount of time?
+				</p>
+
+				<p>
+					These are fairly classic topics in compuational complexity, but there are more! Fine-grained scrutiny sheds insight into cryptography, explains some difficulties in designing approximation algorithms, describes how to construct a pseudorandom number generator to look like a true random number generator, reveals a spectrum of complexity classes lying between <b>NP</b> and <b>PSPACE</b>, to name a few exciting directions.
+				</p>
+
+				<h3>Background</h3>
+				<p>
+					Students are expected to have a background in algorithms at the level of CMPUT 304. Exposure to Turing machines in a course like CMPUT 474 will help with the start of the course, but is not strictly necessary.
+				</p>
+				<p>
+					Most results in this course are justified with a proof. Many proofs are just simple observations applied in clever ways, but some involve more intricate arguments especially in the second half of the class. Students are expected to provide proofs in assignments, though they will not be as challenging as some proofs seen in class. Concepts from discrete math, random variables, and linear algebra will be used from time to time.
+				</p>
+
+				<h3>References</h3>
+				<p>
+					No textbook is required. However, most lectures will draw from <a href="https://www.amazon.com/Computational-Complexity-Approach-Sanjeev-Arora/dp/0521424267">Computational Complexity: A Modern Approach</a> by Arora and Barak.
+					You can access an electronic copy of the book <a href="https://www.library.ualberta.ca/catalog/6734166">through our library</a>.
+					Note there is a full .pdf draft of a pre-publication version that you can find online. I suggest you avoid that version, the chapter numbering is different and it contains more errors and typos than the published version.
+				</p>
+
+				<p>
+					Further resources can be found at the
+					<a href="#resources">
+						<font color="royalblue">bottom of this course page</font>
+					</a>.
+				</p>
+
+					<h3>Topics</h3>
+					<p>
+						A list of <b>core</b> topics that <b>will</b> be covered (to varying degrees) follows.
+						<ul class="topic">
+							<li>
+								Turing machines and universal simulations.
+							</li>
+							<li>
+								Basic space and time classes and some relationships between classes. Nondeterministic complexity classes.
+								Completeness and reductions in some popular classes.
+							</li>
+							<li>
+								The diagonalization technique. Oracles.
+							</li>
+							<li>
+								Arithmetic and polynomial hierarchy.
+							</li>
+							<li>
+								Circuit complexity.
+							</li>
+							<li>
+								Randomized computation and complexity classes.
+							</li>
+							<li>
+								Interactive proofs. Arthur-Merlin interactions. <b>PSPACE</b> vs. <b>IP</b>.
+							</li>
+							<li>
+								Cryptography. One-way functions, pseudorandom generators, and zero-knowledge proofs.
+							</li>
+							<li>
+								Basic construction of probabilistically checkable proof systems.<br>Roughly speaking, if you allow randomization with a verifier for a problem in <b>NP</b>, then we really only need to look
+								at \(O(1)\) bits of the proof to decide with good probability if we should accept the proof. But only if the proof is encoded in a very careful way!
+							</li>
+						</ul>
+					</p>
+
+					<p>
+						Following these core topics are more advanced topics. The precise topics are not yet decided, but a list of possibilities is below. We surely cannot cover all, we will decide as we go.
+						<ul>
+							<li>
+								Derandomization. Building pseudorandom number generators to fool efficient algorithms.
+							</li>
+							<li>
+								Random walks in graphs and some spectral graph theory.
+							</li>
+							<li>
+								Further into probabilistically-checkable proof systems: constructions using much fewer random bits.
+							</li>
+							<li>
+								The complexity of counting.
+							</li>
+							<li>
+								Further into techniques for proving some circuit lower bounds.
+							</li>
+							<li>
+								Communication complexity and its surprising applications.
+							</li>
+						</ul>
+					</p>
+
+
+					<h2>Grading</a></h2>
+					<h3><a href="#assignments">Assignments</a> - 60%</h3>
+					<p>
+						There will be 5 assignments in total, each worth 12%. You will have 2 weeks to complete each assignment. Each assignment will be due on a Thursday and <b>must</b> be handed in at the start of the lecture.
+					</p>
+
+					<h3><a href="#notes">Scribe Notes</a> - 15%</h3>
+					<p>
+						Students will take turns recording notes from each lecture and typesetting them in LaTeX. Any details that were omitted or glossed over must be filled in. The notes will be due exactly one week after the start of the lecture (i.e. at 1pm 7 days later). These will be posted on this page for others to reference. I will provide a .tex template and notes from the first lecture.
+					</p>
+					<p>
+						Some details during the lecture might be glossed over. You should fill out these missing details, the goal of the notes is to be a self-contained description of the lecture topic. I might edit the notes, but I will check with you regarding any edits I make before posting. The grades here are largely based on:
+						<ul>
+							<li>
+								<b>Clarity</b>: Does the writeup demonstrate good style? Is it easy to read (relatively speaking, of course, some topics are technical).
+							</li>
+							<li>
+								<b>Comprehensiveness</b>: Were all the lecture topics covered? Are all proofs supplied?
+							</li>
+							<li>
+								<b>Correctness</b>: Are the details correct? Is the notation properly introduced and used in a consistent manner?
+							</li>
+						</ul>
+					</p>
+
+
+					<h3>Take-Home Exam - 25%</h3>
+					<p>
+						A take-home exam near the end of the term. You will have a few days to complete it. These must be completed individually, no collaboration.
+						The exam can be found <a href="assignments/final_675_2019.pdf">here</a> and is also by a link from the <a href="#assignments">Assignments</a> section.
+					</p>
+			</div>
+
+			<hr>
+
+			<div class="main">
+				<h1><a name="notes" href="#top">Lecture Notes</a></h1>
+
+				<p>You can download the .tex template <a href="notes/tex/template.tex">here</a> (<a href="notes/template.pdf">.pdf version</a> and <a href="notes/tex/example.pdf">the figure</a>).</p>
+
+				<p>On a lab machine, you can compile the document with <code>pdflatex &lt;filename&gt;</code> (you can omit <code>.tex</code> from the filename). Run it twice to fix the "undefined reference" messages.</p>
+
+				<p> A quick <a href="https://www.latex-tutorial.com/tutorials/">LaTeX tutorial</a>.</p>
+
+				<p> <b>References</b>: <b>AB</b> - Arora &amp; Barak </p>
+				<table class="table table-striped">
+					<thead>
+						<tr>
+							<th>Lecture #</th>
+							<th>Date</th>
+							<th>Topic</th>
+							<th>Scribe</th>
+							<th>Additional Reference</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">1</th>
+							<td>Jan 8</td>
+							<td><a href="notes/complexity-w19-lec01.pdf">Introduction and Turing Machines</a></td>
+							<td>Zac Friggstad</td>
+							<td>
+								<b>AB Chapter 1</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">2</th>
+							<td>Jan 10</td>
+							<td><a href="notes/complexity-w19-lec02.pdf">Undecidability and Hierarchy Theorems</a></td>
+							<td>Zac Friggstad</td>
+							<td>
+								<b>AB Chapter 1 and 3.1</b>
+							</td>
+						</tr>
+
+						<tr>
+						<tr>
+							<th scope="row">3</th>
+							<td>Jan 15</td>
+							<td><a href="notes/complexity-w19-lec03.pdf">Nondeterminism and the Class NP</a></td>
+							<td>Joshua Teitz</td>
+							<td>
+								<b>AB Chapter 2</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">4</th>
+							<td>Jan 17</td>
+							<td><a href="notes/complexity-w19-lec04.pdf">NP-Completeness and the Cook/Levin Theorem</a></td>
+							<td>Haozhou Pang</td>
+							<td>
+								<b>AB Chapter 2</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">5</th>
+							<td>Jan 22</td>
+							<td><a href="notes/complexity-w19-lec05.pdf">Ladner's Theorem and Oracles</a></td>
+							<td>Jason Cannon</td>
+							<td>
+								<b>AB Chapters 2 and 3</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">6</th>
+							<td>Jan 24</td>
+							<td><a href="notes/complexity-w19-lec06.pdf">Space Complexity</a></td>
+							<td>Laura Petrich</td>
+							<td>
+								<b>AB Chapter 4</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">7</th>
+							<td>Jan 29</td>
+							<td><a href="notes/complexity-w19-lec07.pdf">The Polynomial Hierarchy and Alternating Turing Machines</a></td>
+							<td>Zach Goldthorpe</td>
+							<td>
+								<b>AB Chapter 5</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">8</th>
+							<td>Jan 31</td>
+							<td><a href="notes/complexity-w19-lec08.pdf">Time/Space Tradeoffs for SAT, and Circuits</a></td>
+							<td>Noah Weninger</td>
+							<td>
+								<b>AB Chapters 5 and 6<br>
+								<a href="https://courses.cs.washington.edu/courses/cse532/04sp/lect08.pdf">Notes from Paul Beame's Course</a></b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">9</th>
+							<td>Feb 5</td>
+							<td><a href="notes/complexity-w19-lec09.pdf">Circuits and Randomized Algorithms</a></td>
+							<td>Joseph Meleshko</td>
+							<td>
+								<b>AB Chapter 6<br>
+								<a href="https://www.cs.ubc.ca/~nickhar/W12/Lecture9Notes.pdf">Notes from Nick Harvey's Course</a></b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">10</th>
+							<td>Feb 7</td>
+							<td><a href="notes/complexity-w19-lec10.pdf">Randomized Complexity</a></td>
+							<td>Jacob Garber</td>
+							<td>
+								<b>AB Chapter 7</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">11</th>
+							<td>Feb 12</td>
+							<td><a href="notes/complexity-w19-lec11.pdf">BPP and Interactive Proofs</a></td>
+							<td>Yue Gao</td>
+							<td>
+								<b>AB Chapter 7 and 8.1</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">12</th>
+							<td>Feb 14</td>
+							<td><a href="notes/complexity-w19-lec12.pdf">Interactive Proofs using Public Coins</a></td>
+							<td>Ramin Mousavi</td>
+							<td>
+								<b>AB Chapter 8.2</b>
+							</td>
+						</tr>
+
+
+						<tr>
+							<th scope="row">13</th>
+							<td>Feb 26</td>
+							<td><a href="notes/complexity-w19-lec13.pdf">IP = PSPACE</a></td>
+							<td>Tim Put</td>
+							<td>
+								<b>AB Chapter 8.3<br>
+								<a href="http://www.cs.umd.edu/~jkatz/complexity/f11/lecture19.pdf">Notes from Jonathan Katz' Course</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">14</th>
+							<td>Feb 28</td>
+							<td><a href="notes/complexity-w19-lec14.pdf">Probabilistically Checkable Proofs (Intro)</a></td>
+							<td>Haozhou Pang</td>
+							<td>
+								<b>AB Chapter 11</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">15</th>
+							<td>Mar 5</td>
+							<td><a href="notes/complexity-w19-lec15.pdf">A PCP Verifier for NP With Exponential Proof Size</a></td>
+							<td>Zachary Friggstad</td>
+							<td>
+								<b>AB Chapter 11</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">16</th>
+							<td>Mar 7</td>
+							<td><a href="notes/complexity-w19-lec16.pdf">Cryptography Introduction</a></td>
+							<td>Jason Cannon</td>
+							<td>
+								<b>AB Chapter 9</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">17</th>
+							<td>Mar 12</td>
+							<td><a href="notes/complexity-w19-lec17.pdf">Cryptography</a></td>
+							<td>Joseph Meleshko</td>
+							<td>
+								<b>AB Chapter 9</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">18</th>
+							<td>Mar 14</td>
+							<td><a href="notes/complexity-w19-lec18.pdf">Cryptography & Spectral Graph Theory</a></td>
+							<td>Yue Gao</td>
+							<td>
+								<b>AB Chapter 9, Parts of 21.1, 21.2</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">19</th>
+							<td>Mar 19</td>
+							<td><a href="notes/complexity-w19-lec19.pdf">Expander Graphs</a></td>
+							<td>Noah Weninger</td>
+							<td>
+								<b>AB Chapter 21.3 and Example 22.7</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">20</th>
+							<td>Mar 21</td>
+							<td><a href="notes/complexity-w19-lec20.pdf">Constructing Expander Graphs</a></td>
+							<td>Ramin Mousavi</td>
+							<td>
+								<b>AB Chapter 21.3</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">21</th>
+							<td>Mar 26</td>
+							<td><a href="notes/complexity-w19-lec21.pdf">The PCP Theorem: Part I</a></td>
+							<td>Zachary Friggstad</td>
+							<td>
+								<b>AB Chapter 22.1, 22.2, and 22.A<br>
+								<a href="https://dl.acm.org/citation.cfm?id=2135503">Gap Amplification in PCPs Using Lazy Random Walks</a></b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">21</th>
+							<td>Mar 26</td>
+							<td><a href="notes/complexity-w19-lec22.pdf">The PCP Theorem: Part II</a></td>
+							<td>Zachary Friggstad</td>
+							<td>
+								<b>AB Chapter 22.2<br>
+								<a href="https://dl.acm.org/citation.cfm?id=2135503">Gap Amplification in PCPs Using Lazy Random Walks</a></b>
+							</td>
+						</tr>
+
+
+						<tr>
+							<th scope="row">23</th>
+							<td>Apr 2</td>
+							<td></td>
+							<!-- <td><a href="notes/complexity-w19-lec02.pdf">Undecidability and Hierarchy Theorems</a></td> -->
+							<td>Zach Goldthorpe</td>
+							<td>
+								<b></b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">24</th>
+							<td>Apr 4</td>
+							<td></td>
+							<!-- <td><a href="notes/complexity-w19-lec02.pdf">Undecidability and Hierarchy Theorems</a></td> -->
+							<td>Joshua Teitz</td>
+							<td>
+								<b></b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">25</th>
+							<td>Apr 9</td>
+							<td></td>
+							<!-- <td><a href="notes/complexity-w19-lec02.pdf">Undecidability and Hierarchy Theorems</a></td> -->
+							<td>Tim Put</td>
+							<td>
+								<b></b>
+							</td>
+						</tr>
+					</table>
+			</div>
+
+			<br>
+
+			<div class="main">
+				<h1><a name="assignments" href="#top">Assignments</a></h1>
+								<p>
+									Each marked assignment is due on a Thursday and <b>must</b> be handed in by the start of the lecture on the due date.
+								</p>
+								<p>
+									<b>Suggestions</b>
+									<br> Messy and rambling solutions are difficult to read, it may be hard to assign full marks even if the solution is ultimately correct. A good solution is precise, neat, and to the point.
+									Typesetting your assignment solutions in LaTeX is <b>strongly encouraged</b>, especially if your writing is messy. A paper submission is still required.
+								</p>
+								<p>
+									Do not stumble around with a longwinded answer that does not solve the problem. If you cannot solve the problem entirely, get as far as you can and write it up <b>nicely</b>. You may get partial credit for keen observations.
+								</p>
+								<table class="table table-striped">
+									<thead>
+										<tr>
+											<th>Assignment #</th>
+											<th>Description</th>
+											<th>Due date</th>
+											<th>Solution</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<th scope="row">1</th>
+											<td><a href="assignments/a1_675_2019.pdf">Assignment #1</a></td>
+											<td>Feb 7</td>
+											<td><a href="assignments/solutions/a1_675_2019_solutions.pdf">Solution</a>,
+											<a href="assignments/solutions/a1p1.txt">Part 1 TM</a></td>
+										</tr>
+										<tr>
+											<th scope="row">2</th>
+											<td><a href="assignments/a2_675_2019.pdf">Assignment #2</a></td>
+											<td>Feb 26</td>
+											<td><a href="assignments/solutions/a2_675_2019_solutions.pdf">Solution</a></td>
+										</tr>
+										<tr>
+											<th scope="row">3</th>
+											<td><a href="assignments/a3_675_2019.pdf">Assignment #3</a></td>
+											<td>Mar 7</td>
+											<td><a href="assignments/solutions/a3_675_2019_solutions.pdf">Solution</a></td>
+										</tr>
+										<tr>
+											<th scope="row">4</th>
+											<td><a href="assignments/a4_675_2019.pdf">Assignment #4</a></td>
+											<td>Mar 21</td>
+											<td><a href="assignments/solutions/a4_675_2019_solutions.pdf">Solution</a></td>
+										</tr>
+										<tr>
+											<th scope="row">5</th>
+											<td><a href="assignments/a5_675_2019.pdf">Assignment #5</a></td>
+											<td>Apr 20</td>
+											<td></td>
+										</tr>
+										<tr>
+											<th scope="row">Final</th>
+											<td><a href="assignments/final_675_2019.pdf">Take Home Exam</a></td>
+											<td>Apr 26</td>
+											<td></td>
+										</tr>
+									</tbody>
+								</table>
+			</div>
+
+			<br>
+
+			<hr>
+
+			<div class="main">
+				<h1><a name="resources" href="#top">External Resources</a></h1>
+
+				<h3>Book</h3>
+				<p>
+					As stated earlier, we will closely follow <a href="https://www.amazon.com/Computational-Complexity-Approach-Sanjeev-Arora/dp/0521424267">Computational Complexity: A Modern Approach</a> by Arora and Barak
+				</p>
+				<h3>Related Courses</h3>
+				<p>
+					Here are similar courses complete with scribe notes and/or lecture videos. The topics may vary from ours, especially in the latter half of these courses.
+					<ul>
+						<li> <a href="http://www.cs.umd.edu/~jkatz/complexity/f11/">Jonathan Katz's course</a></li>
+						<li> <a href="http://www.cs.cmu.edu/~odonnell/complexity17/">Ryan O'Donell's course</a></li>
+						<li> <a href="http://www.wisdom.weizmann.ac.il/~oded/cc99.html">Oded Goldreich's course</a></li>
+					</ul>
+				</p>
+
+			</div>
+
+			<hr>
+
+			<div class="main">
+				<h1><a name="policies" href="#top">Course Policies</a></h1>
+
+				<h2>Collaboration Policy</h2>
+				<p>
+					We are adopting the <a href="https://www.ualberta.ca/computing-science/links-and-resources/policy-information/department-course-policies">
+					consultation model</a> for colaboration in the <a href="#assignments">assignments only</a>. In particular, it is OK to have high-level verbal discussions about problems in the assignments with other students but absolutely no written material should be produced or shared in these meetings. You must write up the entire solution yourself. <b>Reproducing another student's written work in whole or in part is not permitted!</b>
+				</p>
+				<p>
+					This does not apply to the take-home exam. The take-home exam must be completed entirely on your own with no consultation from other students.
+				</p>
+
+				<h2>Late Assignments</h2>
+				<p>
+					I will not accept late submissions. In extreme cases, the weight of an assignment may be transferred to other work required over the term (subject to the instructor's approval).
+				</p>
+
+				<p>
+					The take-home exam must be completed, so a student who cannot complete this work on time due to extenuating circumstances can apply for an extension. Deferal of term work is a privilege and not a right; there is no guarantee a deferral will be granted.
+					Misrepresentation of the facts to gain a deferral is a serious breach of the
+					<a href="http://www.governance.ualberta.ca/en/CodesofConductandResidenceCommunityStandards/CodeofStudentBehaviour/COSBIndividualHyperlinkedSections.aspx">
+						Code of Student Behavior</a>.
+				</p>
+
+				<h2>Academic Integrity</h2>
+				<p>
+					The University of Alberta is committed to the highest standards of academic integrity and honesty. Students are expected to be familiar with these standards regarding academic honesty and to uphold the policies of the University in this respect. Students
+					are particularly urged to familiarize themselves with the provisions of the Code of Student Behaviour (online at <a href="www.governance.ualberta.ca">www.governance.ualberta.ca</a>) and avoid any behaviour which could potentially result in suspicions of cheating, plagiarism, misrepresentation
+					of facts and/or participation in an offence. Academic dishonesty is a serious offence and can result in suspension or expulsion from the University.
+				</p>
+				<p>
+					All forms of dishonesty are unacceptable at the University. Any offence will be reported to the Associate Dean of Science who will determine the disciplinary action to be taken. Cheating, plagiarism and misrepresentation of facts are serious offences.
+					Anyone who engages in these practices will receive at minimum a grade of zero for the exam or paper in question and no opportunity will be given to replace the grade or redistribute the weights. Policy about course outlines can be found in 23.4(2)
+					of the University Calendar.
+				</p>
+				<p>
+					Disclaimer: Any typographical errors in this Course Outline are subject to change and will be announced in class.
+				</p>
+
+			</div>
+
+
+		</div>
+		<div class="footer">
+			&copy; 2018 Zachary Friggstad
+		</div>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,400 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic, mathtools}
+
+\usepackage{hyperref}
+
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+\def\kcentre{\textsc{k-Centre }}
+\def\setcover{\textsc{Set Cover }}
+\def\opt{OPT}
+\def\fancyS{\mathcal{S}}
+\def\fancyC{\mathcal{C}}
+\def\bigO{\mathcal{O}}
+
+\newcommand{\defeq}{\vcentcolon=}
+
+\newcommand{\problem}[1]{\textsc{#1}}
+\newcommand{\mymax}[1]{\displaystyle\max_{\substack{#1}}}
+\newcommand{\mymin}[1]{\displaystyle\min_{\substack{#1}}}
+\newcommand{\superunion}[1]{\displaystyle\bigcup_{\substack{#1}}}
+
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{19}{Oct 20}{Local Search}{Zachary Friggstad}{Zachary Friggstad}
+
+% **** YOUR NOTES GO HERE:
+
+\section{Analysis of the Local Search for $k$-Median}
+
+Recall the local search algorithm from last lecture. For a set $S \subseteq F$, we let $d(j,S) = \min_{i \in S} d(i,j)$.
+The {\em cost} of $S$ was defined as $f(S) := \sum_{j \in C} d(j,S)$. 
+
+We first show that if the local search procedure is applied with $\delta = 0$, then the resulting solution is a 5-approximation.
+However, we do not have any good bounds on the running time of this algorithm so we chose $\delta := \frac{\epsilon}{10 k}$ to be a small positive number
+(small enough to ensure the final solution is a good approximation but large enough to guarantee polynomial running time).
+The analysis of this case will appear later.
+
+\begin{theorem}\label{thm:main}
+Let $S \subseteq F, |S| = k$ be such that $f(S-i+i') \geq f(S)$ for any $i \in S, i' \in F-S$.
+Then $f(S) \leq 5 \cdot OPT$.
+\end{theorem}
+
+The idea behind this proof is to describe a series of ``test swaps''. First, we give some notation and then some intuition.
+
+Let $S^*$ be any fixed optimum solution. For any client $j$, let $d^*_j := d(j,S^*)$ and $d_j := d(j,S)$ be the distance that $j$ travels
+in the global and local optimum solution, respectively. That is, $\sum_{j \in C} d^*_j = f(S^*) = OPT$ and $\sum_{j \in C} d_j = f(S)$.
+
+Let $\phi : C \rightarrow S$ map each $j \in C$ to their nearest facility in $S$ and $\phi^* : C \rightarrow S^*$ map each $j \in C$ to their
+nearest facility in $S^*$. That is, $d(\phi(j), j) = d_j$ and $d(\phi^*(j), j) = d^*_j$. Finally, let $\sigma : S^* \rightarrow S$ map each $i \in S^*$
+to its nearest facility in $S$, so $d(i,\sigma(i)) = d(i,S)$.
+
+\subsection{Intuition}
+Consider some client $j \in C$ and suppose $\phi^*(j) \not\in S$. Consider swapping $\phi(j)$ out and $\phi^*(j)$ in.
+We have $d(j,S-\phi(j)+\phi(j^*)) \leq d^*_j$ because $\phi^*(j)$ is swapped in. So, the overall change in $j$'s assignment cost
+when going from $S$ to $S-\phi(j)+\phi^*(j)$ is at most $d^*_j - d_j$.
+We know that $0 \leq f(S-\phi(j)+\phi^*(j)) - f(S)$ because $S$ is a locally optimum solution, so this suggests that in some way, $d_j$ is bounded by $d^*_j$.
+
+Of course, the situation is more complicated than this, but this is the basic approach: Use the optimum solution to describe some test swaps. These will
+then give us inequalities we can use to bound the locally optimum solution against the globally optimum solution.
+
+\section{A Simple Case}
+For simplicity, first suppose that $\sigma(i) \neq \sigma(i')$ for all $i,i' \in S^*$.
+
+Consider any $i \in S^*$. We provide an upper bound on $f(S-\sigma(i)+i)$ by explicitly describing how to reassign the clients.
+\begin{enumerate}
+\item any $j \in C$ with $\phi^*(j) = i$ is assigned to $i$
+\item any $j \in C$ with $\phi(j) = \sigma(i)$ but $\phi^*(j) \neq i$ is assigned to $\sigma(\phi^*(j))$
+\item every other client is assigned to $\phi(j)$
+\end{enumerate}
+
+First, we claim that this is a valid assignment (i.e. every client is assigned to an facility in $S-\sigma(i)+i$). We opened $\phi^*(j)$, so the 
+first group of clients are properly assigned. For the second, if $\phi^*(j) \neq i$ then our assumption in this section means $\sigma(\phi^*(j)) \neq \phi(j)$.
+Therefore, the second group of clients are assigned to open facilities. Finally, every client in the third group has $\phi(j) \neq \sigma(i)$ and we only closed $\sigma(i)$.
+
+Now that we know this is a valid reassignment, local optimality of $S$ implies
+\begin{eqnarray}
+0 & \leq & f(S-\sigma(i)+i) - f(S) \notag \\
+& \leq &\sum_{j : \phi^*(j) = i} (d^*_j - d_j) + \sum_{\substack{j : \phi(j) = \sigma(i)\\ \text{and }\phi^*(j) \neq i}} d(\sigma(\phi^*(j)),j) - d_j \label{eqn:running}
+\end{eqnarray}
+The first sum corresponds to the first group of clients and the second sum to the second group of clients. The third group of clients contribute the same
+to both $f(S-\sigma(i)+i)$ and $f(S)$ so their contributions cancel.
+
+We can bound the last term as follows.
+
+\begin{lemma}\label{lem:reassign}
+For any $j \in C$, $d(\sigma(\phi^*(j)),j) \leq 2d^*_j + d_j$.
+\end{lemma}
+\begin{proof}
+We have
+\begin{eqnarray*}
+d(\sigma(\phi^*(j)),j) & \leq & d(\phi^*(j),j) + d(\phi^*(j), \sigma(\phi^*(j)) \\
+& = & d^*_j + d(\phi^*(j), \sigma(\phi^*(j)) \\
+& \leq & d^*_j + d(\phi^*(j), \phi(j)) \\
+& \leq & d^*_j + d(\phi^*(j), j) + d(j, \phi(j)) \\
+& = & d^*_j + d^*_j + d_j.
+\end{eqnarray*}
+The first and third inequalities are by the triangle inequality. The second is because $\sigma(\phi^*(j))$ is the closest facility in $S$ to $\phi^*(j)$, so it is no further than $\phi(j)$.
+\end{proof}
+
+We can then bound expression (\ref{eqn:running}) by
+\begin{eqnarray*}
+& & \sum_{j : \phi^*(j) = i} (d^*_j - d_j) + \sum_{\substack{j : \phi(j) = \sigma(i)\\ \text{and }\phi^*(j) \neq i}} 2d^*_j \\
+& \leq & \sum_{j : \phi^*(j) = i} (d^*_j - d_j) + \sum_{j : \phi(j) = \sigma(i)} 2d^*_j
+\end{eqnarray*}
+
+Summing these over all $i \in S^*$, we see
+\begin{eqnarray*}
+0 & \leq & \sum_{i \in S^*}  f(S-\sigma(i)+i) - f(S) \notag \\
+& \leq & \sum_{i \in S^*} \left[\sum_{j : \phi^*(j) = i} (d^*_j - d_j) + \sum_{j : \phi(j) = \sigma(i)} 2d^*_j\right].
+\end{eqnarray*}
+Now, for each $j \in C$ we see that $-d_j$ is counted only for $i = \phi^*(j)$. We also see that $d^*_j$ is counted once in the first inner sum (when $i = \phi^*(j)$)
+and is counted once (with weight 2) in the second inner sum only when $ \in S^*$ is such that $\sigma(i) = \phi_j$. Therefore, the last expression is bounded by
+\[ \sum_{j \in C} 3d^*_j - \sum_{j \in C} d_j = 3 \cdot OPT - f(S). \]
+Therefore, $f(S) \leq 3 \cdot OPT$.
+
+\subsection{The General Case}\label{sec:general}
+Now we consider the general case where it may be that $\sigma(i) = \sigma(i')$ for distinct $i, i' \in S^*$. The only place in the analysis for the simpler case where this could cause any
+problems is when describing a valid reassignment, namely we assigned some $j$ with $\phi(j)  = \sigma(i)$ to $\sigma(\phi^*(j))$. This was a valid reassignment (i.e. $\sigma(\phi^*(j))$
+was still open after the swap) by the assumption that no other $i' \in S^*, i' \neq i$ has $\sigma(i') = \sigma(i)$.
+
+However, without this assumption it might be that $\sigma(\phi^*(j)) = \sigma(i)$
+even if $\phi^*(j) \neq i$, which causes a problem when we try to reassign the clients to upper bound the cost of $f(S-\sigma(i) + i)$. We now describe how to handle this below.
+
+Partition $S$ and $S^*$ as follows. Let $S = O \cup M \cup N$ where $|\sigma^{-1}(i)| = 1$ for $i \in O$, $|\sigma^{-1}(i)| \geq 2$ for $i \in M$, and $|\sigma^{-1}(i)| = 0$ for $i \in N$.
+Also let $S^* = O^* \cup M^*$ where $\sigma(i) \in O$ for $i \in O^*$ and $\sigma(i) \in M$ for $i \in M^*$. See Figure \ref{fig:swaps} for an illustration.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[scale=0.8]{swaps.pdf}
+\caption{Illustration of the mapping $\sigma : S^* \rightarrow S$ and the partitioning of $S$ and $S^*$. }
+\label{fig:swaps}
+\end{figure}
+
+For $i \in O^*$, we perform the swap $S-\sigma(i)+i$ as before. This generates the following bound, the proof is the same as before.
+\begin{lemma}\label{lem:one-to-one}
+For any $i \in O^*$ we have
+\[ 0 \leq f(S-\sigma(i)+i) - f(S) \leq \sum_{j : \phi^*(j) = i} (d^*_j - d_j) + \sum_{j : \phi(j) = \sigma(i)} 2d^*_j.\]
+\end{lemma}
+
+For $i \in M^*$, we will choose some $i' \in N$ and perform the swap $S-i'+i$. This $i'$ will be chosen carefully, but first
+let's see how to bound the cost change of this swap. It is similar to Lemma \ref{lem:one-to-one}
+
+\begin{lemma}\label{lem:many-to-one}
+For any $i \in M^*$ and any $i' \in N$ we have
+\[ 0 \leq f(S-i'+i)-f(S) \leq \sum_{j : \phi^*(j) = i} (d^*_j - d_j) + \sum_{j : \phi(j) = i'} 2d^*_j.\]
+\end{lemma}
+\begin{proof}
+We begin by describing a valid assignment of clients in $S-i'+i$.
+\begin{enumerate}
+\item any $j \in C$ with $\phi^*(j) = i$ is assigned to $i$
+\item any $j \in C$ with $\phi(j) = i'$ but $\phi^*(j) \neq i$ is assigned to $\sigma(\phi^*(j))$
+\item every other client is assigned to $\phi(j)$
+\end{enumerate}
+
+As before, this is a valid reassignment. The only change is the assignment for the second group of clients, but since $i' \in N$ then $\sigma(\phi^*(j)) \neq i'$
+so $\sigma(\phi^*(j)) \in S-i'+i$.
+
+The cost change is bounded as follows
+\begin{eqnarray*}
+0 & \leq & f(S-i'+i) - f(S) \\
+& \leq & \sum_{j : \phi^*(j) = i} (d^*_j-d_j) + \sum_{\substack{j : \phi(j) = i' \\ \text{and } \phi^*(j) \neq i}} d(\sigma(\phi^*(j)),j) - d_j \\
+& \leq & \sum_{j : \phi^*(j) = i} (d^*_j-d_j) + \sum_{\substack{j : \phi(j) = i' \\ \text{and } \phi^*(j) \neq i}} 2d^*_j \\
+& \leq & \sum_{j : \phi^*(j) = i} (d^*_j-d_j) + \sum_{j : \phi(j) = i'} 2d^*_j.
+\end{eqnarray*}
+The second inequality follows from Lemma \ref{lem:reassign}.
+\end{proof}
+
+We will use Lemma \ref{lem:many-to-one} in our final bound, but we have to ensure no individual $d^*_j$ term appears too often.
+We need to swap in each $i \in M^*$ once to get the $-d_j$ term, but we do not want to swap out any $i' \in N$ too many times.
+The following ensures this is possible.
+
+\begin{lemma}
+We have $|M^*| \leq 2|N|$.
+\end{lemma}
+\begin{proof}
+For every $i \in M$ there are at least two $i_1, i_2 \in M^*$ with $\sigma(i_1) = \sigma(i_2) = i$. Thus, $|M^*|/2 \geq |M|$.
+
+Next, recall $|M| + |O| + |N| = k = |M^*| + |O^*|$. Clearly $|O| = |O^*|$, so $|M| + |N| = |M^*|$. Considering this and $|M^*|/2 \geq |M|$, we see $|M^*|/2 \leq |N|$.
+\end{proof}
+
+Let $\mathcal P \subseteq M^* \times N$ be any collection of pairs such that each $i \in M^*$ appears in exactly one pair of $\mathcal P$ and each $i' \in N$ appears
+in at most two pairs of $\mathcal P$. The previous lemma ensures this is possible. For example, process the $i \in M^*$ in any order. For each $i$, add $(i,i')$ to $\mathcal P$
+where $i'$ is any facility in $N$ does not yet appear in two pairs of $\mathcal P$.
+
+Combining Lemma \ref{lem:one-to-one} and \ref{lem:many-to-one} and our careful construction of the set of test swaps $\mathcal P$ shows:
+
+\begin{eqnarray}
+0 & \leq & \sum_{i \in O^*} \left[ f(S-\sigma(i)+i) - f(S)\right] + \sum_{(i,i') \in \mathcal P} \left[f(S-i'+i) - f(S)\right] \notag \\
+& \leq &  \sum_{i \in O^*} \left[ \sum_{j : \phi^*(j) = i} (d^*_j - d_j) + \sum_{j : \phi(j) = \sigma(i)} 2d^*_j\right] + \sum_{(i,i') \in \mathcal P} \left[\sum_{j : \phi^*(j) = i} (d^*_j-d_j) + \sum_{j : \phi(j) = i'} 2d^*_j\right] \label{eqn:final}
+\end{eqnarray}
+
+We conclude by bounding the extent to which each $d^*_j$ and $d_j$ term is considered in these sums. For a client $j \in C$, we see $-d_j$ exactly when $\phi^*(j)$ is swapped in and this happens
+once between both outer sums: if $\phi^*(j) \in O^*$ then it is swapped in exactly once in the first outer sum and if $\phi^*(j) \in M^*$ it is swapped in exactly once in the second outer sum by
+how we constructed $\mathcal P$.
+
+Now consider the extent to which $d^*_j$ appears in these sums for a client $j$. 
+\begin{itemize}
+\item If $\phi(j) \in O$: Then $d^*_j $ appears once in the first inner sum of the first outer sum and once (with weight 2)
+in the second inner sum of the first outer sum. It does not appear in the second outer sum (since $\phi(j) \not\in N$), so $d^*_j$ is counted with weight at most 3 in this sum.
+
+\item $\phi(j) \in N$: Then $d^*_j$ appears once in the first inner sum of the second outer sum and at most twice in the second inner sum of the second outer sum.
+This is because $\phi(j) \in N$ and at most two $(i,i')$ pairs in $\mathcal P$ have $i' = \phi(j)$ by how we constructed $\mathcal P$.
+Thus, its total contribution to the bound is at most $5d^*_j$.
+
+\item $\phi(j) \in M$: Then $d^*_j$ does not appear anywhere among these sums.
+\end{itemize}
+In the worst of these cases, we have that each $d^*_j, j \in C$ is considered in expression (\ref{eqn:final}) to an extent of at most 5.
+
+To summarize, we can bound expression (\ref{eqn:final}) by $\sum_{j \in C} 5d^*_j - d_j = 5 \cdot OPT - f(S)$. Overall, we have shown $0 \leq 5 \cdot OPT - f(S)$ which proves Theorem \ref{thm:main}.
+
+\section{The Polynomial-Time Approximation}
+
+Recall that the polynomial-time local search algorithm only updates $S$ if $f(S-i'+i) < (1-\delta) \cdot f(S)$ for some $i' \in S, i \in F-S$ where $\delta := \frac{\epsilon}{10 k}$ for some prespecified $\epsilon$.
+The algorithm would run in time that is polynomial in the input size at $1/\epsilon$. We now extend the analysis above to this case.
+
+\begin{theorem}
+Let $\delta = \frac{\epsilon}{10k}$ for some $0 \leq \epsilon \leq 1$.
+For any $S \subseteq F, |S| = k$ such that $f(S-i'+i) \geq (1-\delta) \cdot f(S)$ for any $i' \in S, i \in F-S$ we have $f(S) \leq (5 + \epsilon) \cdot OPT$.
+\end{theorem}
+\begin{proof}
+Consider any test swap $S \rightarrow S-i'+i$. We then have
+\[ 0 \leq f(S-i'+i) - (1-\delta) \cdot f(S) = f(S-i'+i) - f(S) + \delta\cdot f(S).\]
+Let $\mathcal P'$ be the pairs of facilities swapped in the analysis in Section \ref{sec:general} (i.e. the $(i,\sigma(i))$ swaps for $i \in O^*$ and all swaps in $\mathcal P$).
+Note that $|\mathcal P'| = k$.
+
+The previous analysis shows
+\begin{equation} 0 \leq \sum_{(i, i') \in \mathcal P'} \left[f(S-i'+i) - f(S) + \delta \cdot f(S)\right] \leq 5 \cdot OPT - f(S) + k \cdot \delta \cdot f(S). \label{eqn:last} \end{equation}
+Rearranging and recalling $\delta = \frac{\epsilon}{10k}$, we see $(1-\epsilon/10) f(S) \leq 5 \cdot OPT$. Because $\epsilon \leq 1$, we have
+\[ f(S) \leq \frac{5}{1-\epsilon/10} \cdot OPT \leq (5 + \epsilon) \cdot OPT. \]
+\end{proof}
+
+Notice the role of the number of swaps in the approximation ratio. In the bound in (\ref{eqn:last}), the number of times the extra $\delta \cdot f(S)$ term was added is equal to the number
+of test swaps, namely $k$. Thus, $\delta$ was chosen so that $(\# \text{ of test swaps}) \cdot \delta = k \cdot \delta$ is appropriately small.
+
+This is the general idea behind many local search algorithms:
+analyze the case where the swaps are made if {\em any} improvement can be made. As long as the number of test swaps in the analysis is polynomially small, this leads to a polynomial-time
+algorithm by choosing $\delta$ to be an appropriately small value that is roughly $\epsilon$ divided by the number of test swaps.
+
+\section{Discussion}
+The analysis of the local search algorithms for \textsc{$k$-Median} was initially performed by Arya et al. \cite{A+04}. They showed a more general local-search algorithm
+that yields a $3+\epsilon$ approximation. This was the best approximation
+for $k$-median for roughly a decade until Li and Svensson obtained an LP-based approximation (with an additional trick) and obtained a $1 + \sqrt 3 + \epsilon \approx 2.732$ approximation \cite{LS13}.
+Currently, the best approximation is by Byrka et al \cite{B+14} who obtain roughly a 2.611-approximation. On the negative side, it is hard to approximation $k$-median within a factor better than $1 + 2/e \approx 1.736$
+\cite{JMS02}.
+
+The analysis in these lecture notes is due to Gupta and Tangwonsan \cite{GT08}.
+
+\section*{References}
+
+\begin{itemize}
+\item[A+04]
+V.~Arya, N.~Garg, R.~Khandekar, A.~Meyerson, K.~Munagala, and V.~Pandit,
+Local search heuristics for $k$-median and facility location problems,
+SIAM Journal on Computing, 33(3):544--562, 2004.
+
+\item[B+14]
+J.~Byrka, T.~Pensyl, B.~Rybicki, A.~Srinivasan, and K.~Trinh,
+An improved approximation for $k$-median, and positive correlation in budgeted optimization,
+To appear in Proceedings of ACM-SIAM Symposium on Discrete Algorithms, 2015.
+
+\item[GT08]
+A.~Gupta and K.~Tangwonsan,
+Simpler analysis of local search algorithms for facility location,
+CoRR:abs/0809.2554, \url{http://arxiv.org/abs/0809.2554}, 2008.
+
+\item[JMS02]
+K.~Jain, M.~Mahdian, and A.~Saberi,
+A new greedy approach for facility location problems,
+In Proceedings of ACM Symposium on Theory of Computing, 2002.
+
+\item[LS13]
+S.~Li and O.~Svensson,
+Approximating $k$-median by pseudo-approximation,
+In Proceedings of ACM Symposium on Theory of Computing, 2013.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#1c7720">
+  <title>CMPUT 403</title>
+
+  <link rel="icon" type="image/png" href="https://webdocs.cs.ualberta.ca/~contest/UAPC/1.png">
+  <!-- CSS EXTERNAL -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+  <!-- CSS Internal-->
+  <link href="../css/paper.css" type="text/css" rel="stylesheet" media="screen,projection"/>
+  <link href="../css/style.css" type="text/css" rel="stylesheet" media="screen,projection"/>
+
+  <!-- Math Jax -->
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+  <style>
+  table, th, td { border: 1px solid black; border-collaplse: collapse; }
+  th, td { padding: 10px; }
+  </style>
+</head>
+
+<body>
+
+
+  <!-- CONTENT -->
+  <div class="container bs-docs-container">
+
+    <div class="page-header main-header">
+      <h2 class="page-top">CMPUT 403: Practical Algorithmics</h2>
+    </div>
+
+    <p>
+      <b>Winter 2019</b> <br>
+      Meeting Time: 2pm - 3pm Fridays <br>
+      Location: CSC B-41 <b>Note the new location!</b> <br>
+      Programming Club Meetings (optional): 3pm - 5pm in CSC 3-49 <br>
+      Problem sets: <a href="https://ualberta.kattis.com/courses/CMPUT-403/CMPUT-403-W20">https://ualberta.kattis.com/courses/CMPUT-403/CMPUT-403-W20</a><br><br>
+
+      <b>Instructor</b> <br>
+      <a href="http://webdocs.cs.ualberta.ca/~zacharyf/">Zachary Friggstad</a> <br>
+      email: CCID - <code>zacharyf</code> <br>
+      Office Hours: By appointment (send an email) <br><br>
+
+      <b>Teaching Assistant</b><br>
+      Brandon Fuller <br>
+      email: CCID - <code>bfuller</code><br>
+      Office Hours: by appointment (send an email)<br>
+      We may change the "by appointment" to a specific time as the term progresses. <br><br>
+
+
+
+      <!-- <b>TA</b> <br>
+      <a href="http://webdocs.cs.ualberta.ca/~machado/">Marlos Machado</a> <br>
+      email: machado <br><br> -->
+
+      <!-- <b>Instructor/TA Email</b><br>
+      <a href="mailto:cmput-403-winter-2015@googlegroups.com">
+      cmput-403-winter-2015@googlegroups.com</a><br>
+      Use this to contact both Zac and Marlos, for faster response time.
+      Contact us individually only if your question is specific to one
+      of us. <br><br> -->
+
+      <b>Prerequisites</b> <br>
+      One of CMPUT 204 or CMPUT 275.<br>
+      At least one 300-level CMPUT course.<br>
+      CMPUT 304 is recommended but not required.<br>
+      A strong dedication to problem solving is a must!<br />
+      General experience and comfort with mathematics will also go a long way. <br><br>
+
+      <b>Programming Club Meetings</b><br>
+      The U of A programming club meets from 3-5pm most Fridays in CSC 3-49. You can sign up for the
+      mailing list by clicking the appropriate link from
+      <a href="https://webdocs.cs.ualberta.ca/~contest/">the club's page</a>.
+      <b>Attendance is optional!</b>
+      This is a student-run club: 403 students are not required to attend. But attendance is encouraged so you can hear about how
+      to solve other challenging programming contest problems.<br /><br />
+
+    </p>
+
+    <div class="page-header">
+      <h3>Course Overview</h3>
+    </div>
+    <p>
+      Get credit for solving programming challenges!
+    </p>
+
+    <p>
+      This course is for anyone interested in designing and implementing efficient algorithms, such as (but certainly not limited to)
+      those taught in CMPUT 204, 275, and 304. The problems you solve are the same type as you would see on an <a href="https://icpc.baylor.edu/">ACM-ICPC</a>
+      programming contest. As a bonus, mastering these challenges will help you ace the technical portions of job interviews! Though, many
+      problems you are required to solve in this class will be noticeably harder than typical programming job interview questions.
+    </p>
+
+    <p>
+      Though the course is loosely associated with our <a href="http://webdocs.cs.ualberta.ca/~contest/">problem solving club</a>,
+      participation in an actual contest is not required. Your marks are earned individually.
+    </p>
+
+    <p>
+      This is largely a <b>self-guided</b> course. We will only meet once per week and the discussion will more-or-less be of an introductory nature: a topic will be highlighed and key algorithms will be mentioned but it will generally be up to the student to understand
+      these algorithms and their implementations. Students will have to learn about algorithms not covered in other undergraduate courses
+      in order to solve some problems.
+      As such, this course is best suited for those who are willing to invest <b>considerable</b> time and effort outside of the meetings.
+    </p>
+
+    <p>
+      Students are expected to know a programming language that is supported by <a href="https://open.kattis.com">Open Kattis</a>. This site does support <code>C++, C, Java, Python2, Python3</code> among other languages.
+      Note, some of the more challening problems with strict time limits may not be solvable in a slower language like <code>Python</code>.
+    </p>
+    <p>
+      If you are wondering if this course is appropriate for you,
+      go ahead and try a few problems on that site. In this course, you will solve many problems using different specific algorithms (eg. network flow, shortest paths, convex hulls)
+      and broader algorithmic paradigms (eg. dynamic programming, divide and conquer, greedy, data structures).
+    </p>
+
+    <div class="page-header">
+      <h3>Grading</h3>
+    </div>
+    <p>
+      The majority of marks will depend on you solving a large volume of problems,
+      but it will not be quite as open-ended as in the past. Due to high enrolment this term, there will be no presentations at the end of the term.
+      You will still complete a final project.
+    </p>
+    <br />
+    <p>
+      <b>Grading Scheme</b>
+      <ul>
+        <li>
+          <b>Required Problems</b> - 50%<br>
+          See details below.
+        </li>
+        <li>
+          <b>Open-Ended Problems</b> - 25%<br>
+          See details below.
+        </li>
+        <li>
+          <b>Final Project</b> - 25%<br>
+          See details below.
+        </li>
+      </ul>
+    </p>
+    <p>
+      <b>Code Discussion</b></b><br />
+      At some point in the term, the instructor or TA will ask each student to meet me in my office to discuss their solution
+      to one of the problems. The point is to hear the student explain the solution very clearly. The instructor or TA will contact each
+      student individually sometime in February or March to do this. No marks are allocated to this, but failing to meet the instructor
+      for this will result in a failing grade in the course. The instructor will find a time that accommodates the schedule of the student.
+      Each student will only do this once during the course. The point is to help determine if students are truly solving problems on their own.
+    </p>
+    <p>
+      See <a href="https://www.ualberta.ca/computing-science/resources/policy-information/department-course-policies">our department's course policies</a>
+      regarding assignment of final letter grades.
+    </p>
+
+    <div class="page-header">
+      <h3>Solving Problems</h3>
+    </div>
+      <p>
+        75% of the course's grades are earned simply by solving problems. All problems will be posted
+        to the Winter 2020 offering of CMPUT 403 on <a href="https://ualberta.kattis.com/courses/CMPUT-403/CMPUT-403-W20">https://ualberta.kattis.com/courses/CMPUT-403/CMPUT-403-W20</a>.
+        Here is roughly how this will break down.
+      </p>
+      <p>
+        <b>Problem Score</b><br />
+        For the most part, you get all-or-nothing for a problem. That is, if the Kattis judge rejects your submission for any reason,
+        you get 0% on that problem (even if it passed all but the last test case). Thankfully, you can submit multiple times until you get it correct! <br /><br />
+        If Kattis accepts your solution, you normally get 100% for that problem with only two exceptions:
+        <ul>
+          <li>
+            Failing to use the appropriate header (see below) for the submission will result in a 20% deduction for that submission. You can always resubmit with the proper header if needed.
+          </li>
+          <li>
+            You may submit a solution for 50% credit after it is due. See the eClass page for this course for due dates for the weekly assignments. Generally, they will be due by 2pm exactly two weeks after that
+            week's discussion. So, in general, there will be 2 active assignments at a time since the assignments are issued weekly.
+          </li>
+        </ul>
+      </p>
+      <p>
+        <b>Required Problems</b><br />
+        Each week, we will discuss one <i>topic</i> (eg. graph theory, dynamic programming, geometry, etc.). A list of problems
+        in that topic will be issued that week for you to solve by a given deadline. In total, there will be 12 lists of required problems.<br /><br />
+
+        The the weight of 50% will be spread evenly between these weeks (each week's list of required problems will be worth <code>50/12 = 4.1666</code> percent).
+        The weight of each week's set will be spread evenly among all problems without regard to how challenging the problem is.
+        So, if you are completely stuck on a problem and do not know how to proceed, you may skip it with very little penalty to your overall grade.
+        A few problems will be very challenging: I do not expect all students to solve all problems. But do not get into a habit of skipping too many problems.<br /><br />
+
+        A typical weekly problem set will contain 3-4 problems. One notable exception is the first week, which will contain 7 problems. To help calibrate yourself with the difficulty of the course,
+        6 out of the 7 problems in the first week's set are "easy" or "fairly easy". Only one is on the harder side.
+      </p>
+      <p>
+        <b>Open-Ended Problems</b><br />
+        Additionally, there will be two groups of "open-ended" problems meaning we will not even give hints towards any approaches
+        for solving these problems. Here, <code>OpenGroup--</code> generally consists of easier problems (does not mean *easy*, just easier than the other group)
+        and <code>OpenGroup++</code> generally consists of the more challenging problems. You must solve 10 problems from <code>OpenGroup--</code> and
+        and 5 problems from <code>OpenGroup++</code>. You will earn <code>15*min(1, X/10)</code> marks toward your overall grade if you solve <code>X</code> problems
+        from <code>OpenGroup--</code> and <code>10*min(1, Y/5)</code> marks toward your overall grade if you solve <code>Y</code> problems
+        from <code>OpenGroup++</code>. There is no partial credit for late submissions here. <br><br>
+
+        The problems from <code>OpenGroup++</code> will likely take much more effort than problems in <code>OpenGroup--</code>. The amount of marks allocated to these problems
+        is not representative of the amount of effort you will put into solving them. I am expecting the majority of the class will not solve 5 problems from <code>OpenGroup++</code>.
+      </p>
+      <p>
+        <b>Requesting New Problems</b><br />
+        If you are interested in solving a particular problem on <a href="ualberta.kattis.com", target="_blank">ualberta.kattis.com</a> that does not appear on an open-ended list, let me know
+        and I will *consider* adding it to an open-ended group of problems. Unfortunately, some of the more recent problems on Open Kattis do not appear on the UAlberta Kattis site, so
+        check that the problem you want to solve is indeed on the UAlberta site before you make the request.
+        I am strict, if the problem is too easy I will likely reject altogether and a problem has to be considerably difficult to be added to <code>OpenGroup++</code>.
+        What is "too easy" is also determined by the instructor.
+        I will not add more easy problems to the open-ended group than are already there.
+      </p>
+      <p>
+        You must include the following header in your code. Fill out the missing information in the comments at the top.
+        Failing to include this may result in the submission being considered invalid.
+        <ul>
+          <li>
+             <a href="cpp_header.cpp"><code>C / C++</code> code header</a>
+          </li>
+          <li>
+            <a href="python_header.py"><code>Python</code> code header</a>
+          </li>
+          <li>
+            For other languages, use the format for the code above.
+          </li>
+        </ul>
+      </p>
+      <p>
+        <b>Running Time Comment</b><br>
+        Many problems require efficient algorithms. As such, the running time of a solution is often a concern.
+        For most problems, a correct implementation of a fast-enough algorithm in any supported language
+        will suffice. But some problems have very strict time limits. In particular <code>Python</code>
+        is a notoriously slow programming language. If your <code>Python</code> solution keeps getting
+        <code>Time Limit Exceeded</code> and you are convinced that there is no faster algorithm, then
+        you may have to switch to implementing the algorithm in a faster language like <code>C++</code>.
+      </p>
+
+
+  </p>
+
+
+
+<div class="page-header">
+<a name="final_project"></a>
+<h3>Final Project</h3>
+</div>
+You will provide an efficient implementation of an algorithm or data structure that is not "standard" in the contest setting
+but still falls under the general algorithms umbrella (i.e. one that could be taught in an "algorithms" course in either
+an upper-level undergraduate or graduate course). <br><br>
+
+Examples of acceptable topics include, but are certainly not limited to, the following:
+
+<br><br>
+
+<pre><code>faster heaps, link-and-cut data structures, minimum-cost branchings, randomized algorithms and/or data structures, network simplex, finding 2-player Nash equilibria, faster matching or network flow algorithms, integer factorization/primality testing methods, planarity testing, (prime) modular square roots</code></pre>
+
+Examples of algorithms that are not in line with this topic:
+
+<br><br>
+
+<pre><code>classication algorithms from machine learning, sub-optimal "heuristics", anything already in the code archive, image processing algorithms</code></pre>
+
+<br>
+
+<h4>Proposal Structure</h4>
+Your project proposal should begin with a brief description of the algorithm or data structure you want to implement
+and resource(s) you have in mind to start learning about the algorithm (you may use more, this is just for me to make sure you
+have a good start).<br /><br />
+I will let you know if your idea is ok to persue or not and, perhaps, further pointers to help you out.
+
+<br><br>
+
+<h4>Deliverables (Dates are Tentative Until Further Notice)</h4>
+<ul>
+<li>A project proposal by March TBA. You should be thinking about the topic well before this date. </li>
+<li>A full implementation with appropriate documentation and tests by TBA. Submit a single <code>.zip</code> file
+  with everything through eClass.</li>
+
+<br>
+
+<b>Things to include</b>:
+<ul>
+<li> Your code (obviously). </li>
+<li> Test cases to show your code working, including some "big" ones to show off the efficiency. </li>
+<li> A plain text README file. Guideline on what to include:
+<ul>
+<li> A brief introduction to the algorithm/data structure you implemented (just a few sentences).
+Note you do <b>not</b> have to explain how the algorithm works, just what it does. <br><br>
+Example:<br>
+<i>This is an implementation of Edmond's minimum-cost arborescence algorithm,
+which solves the following problem.
+Given an edge-weighted directed graph G = (V,E) and a root vertex r in V, find the cheapest subset of edges F
+such that for any vertex v there is an r-v path using only edges in F.</i><br><br></li>
+<li> A statement of the running time of your implementation, if applicable (a clean answer might not be available,
+  but indicate why this is the case and give an answer to the best of your ability). <br><br>
+Example: <i>O(|V| * |E|)</i>.<br><br>
+</li>
+<li> A description of what sort of tests you have included and simple instructions describing
+how I can run them myself. A <code>Makefile</code> is probably helpful. <br><br></li>
+<li> Resources you used. <br><br></li>
+<li> Anything else you deem relevant. </li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+
+  <div class="page-header">
+    <h3>Course Resources</h3>
+  </div>
+<p>
+      <ul>
+      <li>
+        <b>Optional Textbook:</b> <a href="http://cpbook.net/">Competitive Programming 3: The New Lower Bound of Programming Contests</a> by Steven and Felix Halem.<br />
+        The 1st edition is free, but it lacks quite a few sections. Some people find this book very valuable and some find it difficult to read. Personally, I think it is becoming
+        a bit outdated for 403 because we have shifted to Kattis for hosting the problems but the general discussion about problem solving is still very relevant. So it is still a solid resource.
+      </li>
+      <li><a href="https://www.csc.kth.se/~jsannemo/slask/main.pdf">Principles of Algorithmic Problem Solving</a> A preliminary draft of a book that discusses algorithms (and some other concepts) that are common in competitive problem solving. </li>
+        <li>
+          <a href="https://cp-algorithms.com/">Another great resource for algorithms used in competitve programming.</a>
+        </li>
+        <li><a href="https://github.com/UAPSPC/Code-Archive">UAPSC Code Archive</a>. Feel free to use algorithms implemented here (cite you used them in the comment header for each submission).</li>
+        <li><a href="https://skatgame.net/mburo/courses/403/ArtOfProgrammingContest.pdf">Art of Programming Contests</a>
+          by Arefin (free .pdf)</li>
+          <li><a href="https://search.library.ualberta.ca/catalog/4444859">Introduction to Algorithms</a>
+            by Cormen, Lieserson, Rivest, and Stein. This is frequently used as the textbook in CMPUT 304.</li>
+            <li><a href="http://www.stroustrup.com/C++.html">Stroustrup's C++ page</a></li>
+            <li><a href="http://www.cs.uleth.ca/~cheng/contest/hints.html">Howard Cheng's Problem Classification</a> including some hints. Useful if you want practice with different problem types (on a different repo: <a href="https://uva.onlinejudge.org">UVa Online Judge</a>).</li>
+          </ul>
+        </p>
+
+
+
+<div class="page-header">
+  <h3>Collaboration</h3>
+</div>
+<p>
+  Please see <a href="https://www.ualberta.ca/computing-science/resources/policy-information/department-course-policies">the department's course policies</a> regarding collaboration.
+  For the programming problems (the required and open-ended problems), we are adopting the <b>collaboration model</b>.
+  You can talk to anyone else in person about the problems, but you have to write up your own solution.
+  Do not work out code, pseudocode, or even any calculations with anyone else, all collaboration should be verbal only
+  and kept to a high level.
+  <b>All collaborations must be cited</b>: indicate this in the comment header for your code.
+
+  <br><br>
+
+  <b>Do not consult</b> internet resources for solving particular problems. That is, do not look up code or even discussion for particular problems online.
+  You may use online resources to learn about algorithms and programming challenges in general, but not for solutions to specific problems.
+  Again, cite any sources you consult.
+
+  <br><br>
+
+  Failure to give proper credit is considered plagiarism. In general, academic dishonesty is a serious offence and can result in suspension or expulsion from the University.
+
+  <br><br>
+
+  The instructor reserves the right to give you an oral and/or written exam to determine the degree that you participated in the making of the deliverable,
+  and how well you understand what was submitted.
+
+  <br><br>
+
+  The final project will be completed under the <b>solo effort</b> model. It must be completed by yourself: you are not to solicit help from any other student in any form.
+  You may only consult written material that describes the algorithm/data structure you will implement.
+</p>
+
+
+
+</div>
+
+<!--  Scripts-->
+<script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+<script src="../assets/js/init.js"></script>
+</body>
+</html>

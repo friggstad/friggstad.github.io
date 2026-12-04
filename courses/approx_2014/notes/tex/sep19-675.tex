@@ -1,0 +1,357 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{8}{Sep 19}{Bin Packing}{Zachary Friggstad}{Yifeng Zhang}
+
+% **** YOUR NOTES GO HERE:
+
+\section{Bin Packing}
+
+\begin{definition}
+In the \textsc{Bin Packing} problem, we are given a set of items $I$ (which we identify with $\{1, \ldots, n\}$) with sizes $0 \leq s_i \leq 1$, $i \in I$.
+The goal is to pack $I$ into the fewest bins possible so that the items in any bin have total size $\leq 1$.
+More explicitly, we should partition $I$ into the fewest parts possible so that the sum of item sizes in each part
+is at most 1.
+\end{definition}
+
+In this lecture, we will see that there is no PTAS for this problem. However, we can get the next best thing:
+for any constant $\epsilon > 0$ there a polynomial time algorithm that uses at most $(1 + \epsilon) \cdot OPT + 1$ bins.
+
+\begin{definition}
+For a subset $B \subseteq I$, we let ${\rm SIZE}(B) = \sum_{i \in B} s_i$.
+\end{definition}
+
+\subsection{A Simple $\sim2$-Approximation}
+
+Algorithm \ref{alg:a1} describes a greedy algorithm that tries to add the items one at a time. When adding
+an item, we only create a new bin if the item does not fit in any of the currently used bins.
+\begin{algorithm} \caption{Bin Packing Heuristic}
+{\bf Input:} A set of all items $I$, $s_i \leq 1,  \forall i \in I$.\\
+{\bf Output:} A partition $\{B_i\}$ of $I$ where ${\rm SIZE}(B_i) \leq 1$ for each $i$.
+\begin{algorithmic}\label{alg:a1}
+\STATE $b \leftarrow 0$
+\FOR{each $i \in I$}
+	\IF{$s_i + {\rm SIZE}(B_j) \leq 1$ for any $1 \leq j \leq b$}
+		\STATE $B_j \leftarrow B_j \cup \{i\}$
+	\ELSE
+		\STATE $b \leftarrow b + 1$
+		\STATE $B_b \leftarrow \{i\}$  ~~\COMMENT{Create a new bin}
+	\ENDIF
+\ENDFOR
+\RETURN $B_1, \ldots, B_b$ 
+\end{algorithmic}
+\end{algorithm}
+
+\begin{theorem}
+Algorithm \ref{alg:a1} uses at most $2 \cdot OPT + 1$ bins.
+\end{theorem}
+\begin{proof}
+First, observe that $OPT \geq {\rm SIZE}(I)$ because each bin in the optimum solution can hold a total size of at most 1.
+
+Let $B_1, \ldots, B_b$ be the bins returned by the algorithm. We claim that ${\rm SIZE}(B_j) \geq 1/2$
+for at least $b-1$ of the bins $B_1, \ldots, B_b$. Otherwise, we would have ${\rm SIZE}(B_j), {\rm SIZE}(B_{j'}) < 1/2$ for some two indices $j < j'$.
+Consider the moment when bin $B_{j'}$ was created by the algorithm and say that item $i$ was added to $B_{j'}$ at this time.
+Since ${\rm SIZE}(B_{j'}) \leq 1/2$ at the end of the algorithm then $s_i \leq 1/2$. But then $s_i + {\rm SIZE}(B_j) \leq 1$ so $i$ could have been
+added to $B_j$, contradicting the fact that the algorithm created $B_{j'}$ to accommodate $i$.
+
+Finally, since all but one of the bins are at least half full we have $(b-1)/2 \leq {\rm SIZE}(I) \leq OPT$. Rearranging shows $b \leq 2 \cdot OPT + 1$.
+\end{proof}
+
+The {\em First-Fit Decreasing} heuristic is essentially the same as Algorithm \ref{alg:a1}, except we consider the items in decreasing order
+of size and if the item fits in one of the current bins, we place it in the bin $B_j$ with least index $j$. Johnson et al. show that this heuristic
+uses at most $11/9 \cdot OPT + 4$ bins~\cite{J+74}.
+
+\subsection{A Constant Hardness Lower Bound}
+Now we show that there is no PTAS for \textsc{Bin Packing} problem.
+\textsc{Bin Packing} problem is related to \textsc{Partition} problem which is well-known to be $\NP$-complete.
+
+\begin{definition}
+In the \textsc{Partition} problem, we are given positive integers $a_1$,$a_2$,...,$a_n$. The goal is to determine if we can partition the set of indices $\{ 1,2,...,n\}$ into
+sets $S$ and $T$ such that $\sum\nolimits_{i\in S} a_i=\sum\nolimits_{i\in T}a_i$.
+\end{definition}
+
+Notice we can make this problem into \textsc{Bin Packing} problem by normalizing $a_i$ values so their sum is 2.
+The items can be packed into two bins if and only if there is a solution to the original \textsc{Partition} instance.
+If there is no solution to the \textsc{Partition} problem, then at least three bins are required. The following theorem
+follows immediately from these facts.
+
+\begin{theorem}
+There is no $c < \frac{3}{2}$-approximation unless $\P=\NP$.
+\end{theorem}
+
+\subsection{An Aysmptotic PTAS}
+
+\begin{definition}
+An aysmptotic polynomial-time approximation scheme is a family of algorithms parameterized by $\epsilon > 0$ where, for each constant $\epsilon > 0$, the algorithm finds a solution
+with cost at most $(1 + \epsilon) \cdot OPT + c$ in polynomial time where $c$ is a constant independent of $\epsilon$.
+\end{definition}
+
+In this section, we present an asymptotic PTAS for bin packing with constant $c = 1$.
+
+\begin{theorem}\label{alg:a3}
+For any constant $0 < \epsilon \leq 1$ we can efficiently find a solution with at most $(1+\epsilon)OPT + 1$ bins in time $n^{O(1/\epsilon^2)}$.
+\end{theorem}
+
+The idea is much like the PTAS for \textsc{Minimizing Makespan on Identical Parallel Machines}: ignore the small items, approximate the instance with large items,
+and then greedily add small items to this solution. The key difference is that we cannot naively scale the items down to solve via DP.
+If we did this and packed the bins according to these scaled sizes, then returning the items to their original size might result in overpacked bins.
+
+The approach taken here is a bit more subtle, instead we will scale item sizes {\em up} so that a packing under the new sizes yields a packing under the old sizes.
+Of course, the concern here is that if we scale item sizes up then the optimum solution value might go up. We will scale them carefully (i.e. using {\em linear scaling}
+described below) to ensure the optimum solution value does not go up by much.
+
+To begin, let $I_{large} = \left\{i \in I : s_i \geq \epsilon/2 \right\}$ and let $I_{small} = I - I_{large}$.
+
+\begin{claim}\label{claim:c2}
+Given a packing of $I_{large}$ into $b$ bins, we can efficiently find a packing of $I$ using $\max \{b, (1+\epsilon)OPT + 1\}$ bins.
+\end{claim}
+
+\begin{proof}
+Extending packing of the large items by adding the small items one at a time. Create a new bin only if none of the current bins can accommodate the item.
+This can be viewed as running Algorithm \ref{alg:a1} on items $I_{small}$, starting with the given packing of $I_{large}$ (rather than an empty collection of bins).
+
+\begin{description}
+\item{\bf Case 1}: If no new bins were created, we use $b$ bins.
+\item{\bf Case 2}: Otherwise, say $b^{\prime}$ is the total number of bins used. Since $s_i < \epsilon/2$ for $i \in I_{small}$, we only create bins if the other bins contains total size $\geq 1 - \epsilon/2$. Therefore,
+\[   (b^{\prime}-1)(1-\epsilon/2) \leq {\rm SIZE}(I)\leq OPT.\]
+This is because all bins except, perhaps, the last bin we created will contain total size of at least $1-\epsilon/2$.
+This shows
+\[b^{\prime} \leq \frac{OPT}{1 - \frac{\epsilon}{2}} + 1 \leq (1 + \epsilon)OPT + 1\]
+where we have used $1/(1-\epsilon/2) \leq 1+\epsilon$ for any $0 < \epsilon \leq 1$.
+\end{description}
+\end{proof}
+
+\paragraph{Linear Grouping:}
+For a given value $k$ (which we will specify soon), create a new instance $I'$ as follows. Order $I_{large}$ in decreasing order of size so $s_1 \geq s_2 \geq \ldots \geq s_{n_\ell}$ where $n_\ell = |I_{large}|$.
+Create groups $G_1 = \{s_1, \ldots, s_k\}, G_2 = \{s_{k+1}, \ldots, s_{2k}\}, G_3 = \{s_{2k+1}, \ldots, s_{3k}\}, \ldots$ where all but, perhaps, the last group $G_h$ have size $k$
+and $G_h$ has size at most $k$. The new instance $I'$ consists of items $\{k+1, k+2, \ldots, n_\ell\} = \cup_{j=2}^h G_h$. For an item $i \in I'$ that is in group, say, $G_a$, set $s'_i = \max \{ s_i : i \in G_a\}$.
+This process is called {\em linear grouping}.
+
+The following is clear from this process.
+\begin{lemma}
+For each $i \in I'$, $s_{i-k} \geq s'_i \geq s_i$.
+\end{lemma}
+
+For clarity, we will let $OPT(I_{large})$ denote the optimum solution value for instance $I_{large}$, $OPT(I)$ for the original instance $I$
+and $OPT(I')$ denote the optimum solution value for instance $I'$. Clearly, $OPT(I_{large}) \leq OPT(I)$.
+
+\begin{lemma}\label{lem:l2}
+For the instance $I'$ with sizes $s'_i$ obtained from $I_{large}$ using linear grouping, $OPT(I^{\prime})\leq OPT(I_{large}) \leq OPT(I^{\prime})+k$.
+Finally, given a packing of $I'$ into $b$ bins we can efficiently find a packing of $I_{large}$ into at most $b+k$ bins.
+\end{lemma}
+
+\begin{proof}
+For the first inequality, consider an optimum solution for $I_{large}$. Pack each item $i \in I^{\prime}$ in the bin where $i-k \in I_{large}$ is packed.
+Since $s_{i-k} \geq s'_i$, this produces a feasible packing of $I'$ using at most $OPT(I_{large})$ bins.
+
+For the second part, consider a packing of $I'$ into $b$ bins. We obtain a packing of $I_{large}$ by packing each of items $1, \ldots, k$ in their own bin
+and then packing the remaining items $i \geq k+1$ in the same bin as item $i \in I'$ is packed. Since $s_i \leq s'_i$, this produces a feasible packing of $I_{large}$
+using at most $b + k$ bins.
+ \end{proof}
+
+
+To complete the description of the asymptotic PTAS for \textsc{Bin Packing}, we use the linear grouping scheme to reduce to a problem we already know how to solve
+in polynomial time. To start, use the linear grouping scheme with $k := \lfloor\epsilon \cdot {\rm SIZE}(I_{large})\rfloor$.
+
+We will assume $n_l > 2/\epsilon^2$, as otherwise there are a constant number of items in $I_{large}$ and such instances can easily be solved optimally in constant time by brute force.
+
+Let $m$ be the number of distinct sizes in $I'$. Note that $m \leq h-1$ where $h$ is the number of groups created in the linear grouping scheme.
+Therefore
+\[
+\begin{array}{rcll}
+m & = & h-1 &  \\
+& \leq & n/k & \\
+& = & n/\lfloor \epsilon \cdot {\rm SIZE}(I_{large})\rfloor & \\
+& \leq & n/\lfloor (\epsilon^2/2) \cdot n\rfloor & (\text{each } i \in I_{large} \text{ has } s_i \geq \epsilon/2) \\
+& \leq & 2n / ((\epsilon^2/2) \cdot n) & (\text{see below})\\
+& = & 4/\epsilon^2.
+\end{array}
+\]
+The last inequality holds because $n \geq 2/\epsilon^2$ and $\lfloor \alpha \rfloor \geq \alpha/2$ for any $\alpha \geq 1$.
+
+Say these distinct items items sizes are $a_1, a_2, \ldots, a_m$.
+Any bin with items from $I'$ can be identified with a tuple of nonnegative integers $(b_1, b_2, \ldots, b_m)$ where $\sum_{j=1}^m b_j \cdot a_j \leq 1$.
+Furthermore, since $a_j \geq \epsilon/2$ for each $j$, then the number of items in this bin is at most $2/\epsilon$, i.e. $\sum_{j=1}^m b_j \leq 2/\epsilon$.
+
+Let $\mathcal C$ be the set of all nonzero tuples $(b_1, \ldots, b_m)$ that represent a bin of size at most 1. Since $0 \leq b_j \leq 2/\epsilon$
+the the number of such tuples is at most $(2/\epsilon + 1)^m \leq (3/\epsilon)^{4/\epsilon^2}$.
+
+For any tuples $(n_1, \ldots, n_m)$ of nonnegative integers let $f(n_1, \ldots, n_m)$ be the minimum number of bins required to pack
+the set of items consisting of $n_j$ items of size $a_j$. Since the number of configurations $\mathcal C$ is constant, then the dynamic programming
+algorithm from the last lecture can be used to compute $f(\overline n_1, \ldots, \overline n_m)$ in $n^{O(1/\epsilon^2)}$ time where $\overline n_j$ is the number
+of items in $I'$ having size $a_j$ (view bins $\equiv$ machines and item sizes $\equiv$ processing times). Thus, we can compute $OPT(I')$ in polynomial time.
+Of course, an optimum packing of $I'$ can be constructed through sufficient bookkeeping in the dynamic programming algorithm.
+
+We summarize these argument below to complete the proof of our main statement.
+
+\begin{pproof}{Theorem \ref{alg:a3}}
+Compute an optimum packing of $I'$ in time $n^{O(1/\epsilon^2)}$ using the dynamic programming routine.
+By Lemma \ref{lem:l2}, we can transform this to a packing of $I_{large}$ using at most $b := OPT(I_{large}) + k \leq OPT(I) + \epsilon \cdot OPT(I)$ bins.
+By Claim \ref{claim:c2}, greedily packing the items of $I_{small}$ into these bins, creating a new bin only when an item does not fit in any of the current
+bins, finds a solution using at most $\max\{b, (1 + \epsilon) \cdot OPT(I) + 1\} = (1 + \epsilon) \cdot OPT(I) + 1$ bins.
+\end{pproof}
+
+This algorithm is a variant of the asymptotic PTAS for \textsc{Bin Packing} proposed by Fernandez de la Vega and Lueker~\cite{FL81}. Their algorithm
+is more refined and has a much better running time bound of $O(f(\epsilon) + \log(1/\epsilon) \cdot n)$ where $f(\epsilon)$ is a constant that depends only on $\epsilon$.
+In essence, for constant $\epsilon$ this is a linear-time algorithm.
+
+The best approximation for \textsc{Bin Packing} is very recent. Rothvoss demonstrated an algorithm that uses at most $OPT + O(\log OPT \cdot \log\log OPT)$ bins~\cite{R13}.
+Currently, the best lower bounds do not rule out the possibility of using only $OPT + 1$ bins.
+
+The dynamic programming subroutine we used shows that if each item has size at least some constant
+and if there are a constant number of different item sizes, then the problem can be solve exactly. Relaxing the second constraint does not help (i.e. if each item is at least
+some constant but there can be many different item sizes) as the problem remains NP-hard. However, another very recent algorithm of Goemans and Rothvoss
+shows how to solve \textsc{Bin Packing} exactly if we are only guaranteed a constant number of different item sizes~\cite{GR14}.
+
+\section*{References}
+
+\begin{itemize}
+\item[FL81]
+W.~Fernandez de la Vega and G.~L.~Lueker,
+Bin packing can be solved within $1 + \epsilon$ in linear time,
+{\em Combinatorica}, 1:349--355, 1981.
+
+\item[GR14]
+M.~X.~Goemans and T.~Rothvoss,
+Polynomiality for bin packing with a constant number of item types,
+{\em Proceedings of ACM-SIAM Symposium on Discrete Algorithms}, 830--839, 2014.
+
+\item[J+74]
+D.~S.~Johnson, A.~Demers, J.~D.~Ullman, M.~R.~Garey, and R.~L.~Graham,
+Worst-case performance bounds for simple one-dimensional packing algorithms,
+{\em SIAM Journal on Computing}, 1974.
+
+\item[R13]
+T.~Rothvoss,
+Approximating bin packing within $O(\log OPT \cdot \log\log OPT)$ bins,
+{\em Proceedings of IEEE Foundations of Computer Science}, 20--29, 2013.
+\end{itemize}
+
+\end{document}
+\end{document}

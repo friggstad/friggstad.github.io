@@ -1,0 +1,272 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{3}{Sep 8}{\textsc{Steiner Tree} and \textsc{TSP}}{Zachary Friggstad}{Zachary Friggstad}
+
+% **** YOUR NOTES GO HERE:
+
+Most of this material is covered in the course notes from the previous lecture. Those notes are borrowed from a different class but we did not cover
+them all until this lecture. I'm including the details again here so you can see an example of how I would record the notes.
+
+\section{\textsc{Steiner Tree} Problem}
+The \textsc{Steiner Tree} and the \textsc{Metric Steiner Tree} problems were defined in the previous lecture. Equivalence
+of the two problems was shown in the sense that an $\alpha$-approximation for one immediately yields an $\alpha$-approximation for the other.
+We saw an approximation for the \textsc{Metric Steiner Tree} problem in this lecture.
+
+Recall that in an instance of the \textsc{Metric Steiner Tree} problem we are given a set of nodes $V$ with nonnegative costs
+$c(u,v), u,v \in V$ satisfying the metric properties:
+\begin{itemize}
+\item $c(v,v) = 0$ for all $v \in V$
+\item $c(u,v) = c(v,u)$ for all $u,v \in V$ ({\em symmetry})
+\item $c(u,v) \leq c(u,w) + c(w,v)$ for all $u,v,w \in V$ ({\em triangle inequality})
+\end{itemize}
+
+The goal is to find the cheapest subtree $F$ that includes all terminals $T$ and, perhaps, some non-terminals ({\em Steiner nodes}) in $V-T$.
+Some interesting aspects of this problem:
+\begin{itemize}
+\item When $T = V$ this is the \textsc{Minimum Spanning Tree} problem.
+\item When $T = \{s,t\}$ this is the \textsc{Shortest Path} problem.
+\item The general problem can be solved in polynomial time when $|T|$ can be regarded as a constant (a simple but illuminating exercise),
+or even $|T| = O(\log |V|)$ (takes a bit more thought).
+\end{itemize}
+
+Consider the very simple algorithm described in Algorithm \ref{alg:st}.
+\begin{algorithm}
+\caption{\textsc{Metric Steiner Tree} Approximation}
+{\bf Input}: A metric on nodes $V$ with costs $c(u,v), u,v \in V$ and a nonempty subset $T \subseteq V$ of terminals.\\
+{\bf Output}: A tree that spans all terminals.
+\begin{algorithmic}\label{alg:st}
+\STATE $F \gets $ minimum spanning tree of the nodes $T$
+\RETURN $F$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{theorem}\label{thm:st_2appx}
+Algorithm \ref{alg:st} is a $\left(2 - \frac{2}{|T|}\right)$-approximation for the \textsc{Metric Steiner Tree} problem.
+\end{theorem}
+
+Before proving this, there is one important concept that will be used here and in our discussion of the \textsc{Traveling Salesman} problem.
+
+\begin{definition}
+A graph $G = (V,E)$ with, perhaps, parallel edges is called {\em Eulerian} if it is connected and every vertex $v$ has even degree.
+\end{definition}
+
+Recall that a tour of a graph is a walk that starts and ends at the same vertex.
+\begin{theorem}\label{thm:eul}
+A graph $G$ is Eulerian if and only if it has a tour that uses each edge exactly once. Such a tour can be found in polynomial time, if it exists.
+\end{theorem}
+
+
+\begin{pproof}{Theorem \ref{thm:st_2appx}}
+The idea is that we will show how to transform an optimum Steiner tree into a spanning tree of $T$ while increasing its cost only by a small amount.
+
+To that end, let $F^*$ be an optimum Steiner tree. Let $2F^*$ be the multiset of edges that contains two copies of each edge in $F^*$.
+Let $S'$ denote the set of Steiner nodes that lie on the Steiner tree $F^*$.
+
+The graph $(T \cup S', 2F^*)$ is Eulerian because it contains a spanning tree $F^*$ (so it is connected) and every vertex has even degree
+(twice the degree under $F^*$). Therefore, by Theorem \ref{thm:eul} there is some Eulerian tour $\mathcal C$ of the graph $(T \cup S', 2F^*)$.
+We will transform this tour into a Hamiltonian cycle $H$ on $T$ with no greater cost using a process known as {\em shortcutting}.
+
+Iteratively modify $\mathcal C$ in the following way. If the tour visits some $v \in S'$, say by following the sequence of edges $(u,v), (v,w)$,
+then delete these edges and replace them with $(u,w)$. Note that we may have to do such shortcutting multiple times for some $v \in S'$.
+Next, if some $v \in T$ is visited multiple times by the tour then pick any such occurrence of $v$ on the tour. Say the tour
+visits $v$ by following $(u,v)$ into $v$ and then $(v,w)$ out of $v$. Replace $(u,v)$ and $(v,w)$ with $(u,w)$.
+Again, note that we may have to do this shortcutting multiple times for some $v \in T$ until it is visited exactly once by the tour.
+
+Let $H$ be the resulting tour. Now, $H$ does not visit any vertex in $S'$ (they were all removed) and it visits each vertex in $T$ exactly once
+(since duplicates were removed). Furthermore, every we replaced edges $(u,v), (v,w)$ with a single edge $(u,w)$ we have $c(u,v) \leq c(u,w) + c(w,v)$
+so the cost of the tour never increases. Therefore, $c(H) \leq c(\mathcal C)$.
+
+Finally, delete the most expensive edge on $H$ to get a path $\overline F$. Note that $\overline F$ is a spanning tree of $T$.
+Since $H$ has exactly $|T|$ edges, then the cost of the deleted edge is at least $c(H)/|T|$.
+
+We conclude by bounding the cost of $F$, the solution found by Algorithm \ref{alg:st}.
+\[
+\begin{array}{rcll}
+c(F) & \leq & c(\overline F) & (F \text{ is the cheapest spanning tree of } T) \\
+& \leq & \left(1 - \frac{1}{|T|}\right)\cdot c(H) & \text{(previous paragraph)} \\
+& \leq & \left(1 - \frac{1}{|T|}\right)\cdot c(2F^*) & (H \text{ is obtained by shortcutting an Eulerian tour of } 2F^*) \\
+& = & \left(1 - \frac{1}{|T|}\right) \cdot 2 \cdot c(F^*) &
+\end{array}
+\]
+
+This is what we needed to show.
+\end{pproof}
+
+This analysis cannot be improved. Consider a metric with $V = \{v_1, \ldots, v_n\}$ and terminals $T = \{v_1, \ldots, v_{n-1}\}$.
+The costs are given by $c(v_i, v_j) = 2$ for all $1 \leq i, j \leq n-1$ and $c(v_i, v_n) = 1$ for all $1 \leq i \leq n-1$. It is easy to see that this is a metric.
+
+The cheapest Steiner tree $F^*$ consists of all cost 1 edges $\{(v_1, v_n), (v_2, v_n), \ldots, (v_{n-1}, v_n)\}$ so $c(F) = n-1$.
+Any spanning tree of $T$ uses $n-2$ edges and each edge has cost 2, so $c(F) = 2(n-2)$.
+Note that $c(F) = \left(2-\frac{2}{|T|}\right)\cdot c(F^*)$.
+
+\section{The \textsc{Traveling Salesman} Problem}
+
+We only briefly discussed this problem in class.
+
+\begin{definition}
+In the \textsc{Traveling Salesman} problem (\textsc{TSP}), we are given a metric with nodes $V$ and distances $c(u,v), u,v \in V$.
+The goal is to find the cheapest Hamiltonian cycle.
+\end{definition}
+
+Algorithm \ref{alg:tsp} describes a very simple 2-approximation. The shortcutting step is done exactly the same way as in the proof of
+Theorem \ref{thm:st_2appx}.
+\begin{algorithm}
+\caption{\textsc{Traveling Salesman} Approximation}
+{\bf Input}: A metric on nodes $V$ with costs $c(u,v), u,v \in V$.\\
+{\bf Output}: A Hamiltonian cycle.
+\begin{algorithmic}\label{alg:tsp}
+\STATE $T \gets $ a minimum spanning tree of the metric
+\STATE shortcut an Eulerian circuit of the graph $(V, 2T)$ to get a Hamiltonian cycle $H$
+\RETURN $H$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{theorem}
+Algorithm \ref{alg:tsp} is a $(2 - \frac{2}{n})$-approximation.
+\end{theorem}
+\begin{proof}
+Let $H^*$ denote an optimum Hamiltonian cycle. Deleting the heaviest edge of $H^*$ leaves a spanning tree $F$ with $c(F) \leq \left(1 - \frac{1}{n}\right) \cdot c(H^*)$.
+
+Let $H$ be the Hamiltonian cycle returned by Algorithm \ref{alg:tsp}. We bound the cost of $H$ as follows.
+\[
+\begin{array}{rcll}
+c(H) & \leq & c(2T) & (H \text{ is obtained by shortcutting an Eulerian tour of } 2T) \\
+& = & 2\cdot c(T) & \\
+& \leq & 2\cdot c(F) & (T \text{ is the cheapest spanning tree} ) \\
+& \leq & 2 \cdot \left(1 - \frac{1}{n}\right)\cdot c(H^*) & \text{(above discussion)}
+\end{array}
+\]
+\end{proof}
+
+We will see an improved $\frac{3}{2}$-approximation next lecture.
+
+
+
+\end{document}

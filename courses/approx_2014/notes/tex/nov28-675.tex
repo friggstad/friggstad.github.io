@@ -1,0 +1,409 @@
+%\documentstyl{\rm E}[10pt,twoside]{article}
+%\documentstyl{\rm E}[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,algorithm,enumerate,ifthen,algorithmic,hyperref}
+
+
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{observation}{Observation}
+\newtheorem{remarka}{Remark} 
+
+\def\P{{\rm P}}
+\def\NP{{\rm NP}}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\cost}{{\rm cost}}
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{31}{Nov 28}{\textsc{Set Cover} Hardness}{Zachary Friggstad}{Zachary Friggstad}
+
+% **** YOUR NOTES GO HERE:
+\section{\textsc{Set Cover} Hardness}
+
+In this lecture, we prove the following.
+
+\begin{theorem}\label{thm:sc_hard}
+There is some constant $c > 0$ such that there is no $c \cdot \ln(|X|)$-approximation for \textsc{Set Cover}
+unless ${\bf NP} \subseteq {\bf ZPTIME}(n^{O(\log\log n)})$ where $X$ is the set of items to be covered.
+\end{theorem}
+That is, if such an approximation existed then we could solve every problem in {\bf NP} with a randomized algorithm
+that always gives a correct answer and has expected running time $n^{O(\log\log n)}$. Assuming ${\bf NP} \not\subseteq {\bf ZPTIME}(n^{O(\log\log n)})$
+is a stronger assumption than ${\bf P} \neq {\bf NP}$, but it is still open and it seems quite plausible. At the very least, it shows that
+getting a $o(\log n)$-approximation requires solving a major open problem in complexity theory in a way that many researchers believe is not possible.
+
+In fact, an even stronger statement holds under the more common ${\bf P} \neq {\bf NP}$ assumption: there is no $c \cdot \ln(n)$-approximation for \textsc{Set Cover}
+for {\em any} constant $c < 1$ (see the discussion at the end of these notes).
+
+At any rate, the hardness we will show is asymptotically tight since we already know of an $H_n = \ln(n) + O(1)$ approximation for \textsc{Set Cover}.
+
+\subsection{Label Cover}
+Our starting point is from the \textsc{Label Cover} problem.
+
+\begin{definition}
+In an instance of the \textsc{Label Cover} problem, we are given a bipartite graph $G = (V; E)$ where $V_L, V_R$ are the two sides of $G$.
+Additionally, we are given a finite set of {\em label sets} $\Sigma$ and, for each edge $e = (u,v) \in E$ with $u \in V_L, b \in V_R$, a mapping $\pi_{e} : \Sigma \rightarrow \Sigma$. For a given {\em labelling}
+$\sigma : V \rightarrow \Sigma$ of labels to nodes, say edge $e$ is satisfied
+if $\pi_{u,v}(\sigma(u)) = \sigma(v)$. The goal is to find a labelling that maximize the number of satisfied edges.
+\end{definition}
+
+The following hardness is known for \textsc{Label Cover}. The statement is quite precise, but the specific parameters are important in many reduction from
+\textsc{Label Cover}.
+
+\begin{theorem}\label{thm:label}
+For any language $L \in {\bf NP}$ and any integer $\ell \geq 1$, given any instance $x$ of the decision problem ``$x \in L$?'' we can construct a
+\textsc{Label Cover} instance, say $G = (V; E)$ with label set $\Sigma$ and mappings $\{\pi_{u,v}\}_{(u,v) \in E}$ such that
+the following hold:
+\begin{itemize}
+\item {\em Completeness}: If $x \in L$, then there is some labelling $\sigma$ that satisfies all $|E|$ edges.
+\item {\em Soundness}: If $x \not\in L$, then no labelling satisfies more than $2^{-\ell} \cdot |E|$ edges.
+\item {\em Size of the Parameters}:  $|\Sigma| = c^\ell$ for some constant $c$ and $|V_L| = |V_R| = |x|^{O(\ell)}$.
+\item {\em Regularity}: All vertices of $G$ have the same degree $d^{O(\ell)}$ for some constant $d$.
+\end{itemize}
+Furthermore, the running time of the reduction is $|x|^{O(\ell)}$.
+\end{theorem}
+
+The Williamson and Shmoys text discusses how to obtain this hardness from the PCP theorem with only one (highly nontrivial and very interesting) detail left out.
+We will skip it for the sake of time. It is a very interesting read and I strongly encourage you to take a look at it.
+
+\begin{corollary}
+There is no constant-factor approximation for \textsc{Label Cover} unless {\bf P} = {\bf NP}.
+\end{corollary}
+\begin{proof}
+Invoke the reduction from Theorem \ref{thm:label} with $\ell = \log_c \epsilon$. This produces a hardness gap of 1 vs. $c^\ell = \epsilon$. Since $\epsilon$ is a constant, then $\ell$ is as well so
+the running time of the reduction is polynomial.
+\end{proof}
+
+However, we can get a much stronger hardness result under slightly stronger assumptions by choosing $\ell$ to be super-constant.
+
+\begin{corollary}
+For any constant $1 > \epsilon > 0$, there is no $1/2^{\log^{1-\epsilon}(N)}$-approximation for \textsc{Label Cover} unless ${\bf NP} \subseteq {\bf DTIME}(n^{O(\log^{1/\epsilon}(n))})$.
+Here, $N$ is the number of nodes in the label cover instance.
+\end{corollary}
+
+The hardness ratio may seem strange, but for any constants $1 > \epsilon > 0, d > 0$ we have that $\log^d(n)$ grows slower than $2^{\log^{1-\epsilon}(n)}$
+so this implies there is no polylogarithmic approximation for \textsc{Label Cover}.
+
+\begin{proof}
+Invoke Theorem \ref{thm:label} with $\ell = \alpha \cdot \log_2^{1/\epsilon} |x|$ for some constant $\alpha$. The running time of this reduction is $|x|^{O(\ell)}$.
+
+If $x \not\in L$, then at most $2^{-\ell} \cdot |E|$ edges can be satisfied by any assignment. For an appropriate choice of constant $\alpha$ and recalling $N \leq |x|^{O(\ell)}$, one can verify
+that $2^{\log_2^{1-\epsilon}(N)} \leq 2^{\ell}$.
+\end{proof}
+
+\section{From Label Cover to Set Cover}
+
+\subsection{A Helpful Gadget}
+Consider a {\em set system} $(U; C_1, \overline C_1, \ldots, C_m, \overline C_m)$
+where $U_m$ is a finite set and for each $i$ we have $C_i \subseteq U$ and $\overline C_i = U - C_i$.
+We are particularly interested in such a set system when the only covers of $U$ that use few
+of the listed subsets $C_1, \overline C_1, C_2, \overline C_2, \ldots, C_m \overline C_m$
+is by choosing some complementary pair $C_i, \overline C_i$.
+
+\begin{lemma}\label{lem:gadget}
+For positive integers $m,k$, there is set system $(U; C_1, \overline C_1, \ldots, C_m, \overline C_m)$
+with $|U| = {\rm poly}(m, 2^k)$ such that for any $\mathcal S \subseteq \{C_1, \overline C_1, \ldots, C_m, \overline C_m\}$
+such that $\mathcal S$ covers $U$ and $|\mathcal S| \leq k$ we must have $C_i, \overline C_i \in \mathcal S$ for some $1 \leq i \leq m$.
+
+Furthermore, such a set system can be constructed in ${\rm poly}(m,2^k)$ time.
+\end{lemma}
+
+While proving this lemma with a deterministic construction is a bit tricky, there is a nice and simple randomized construction of this set.
+
+\begin{lemma}\label{lem:gadget_rand}
+There is a randomized algorithm with running time ${\rm poly}(m,2^\ell)$ that constructs such a set system with probability at least $1/2$.
+\end{lemma}
+\begin{proof}
+Let $U$ be a set of size $\ln (2m) \cdot 2k \cdot 2^k$. For each $1 \leq i \leq m$
+form each $C_i$ by adding each $x \in U$ to $C_i$ independently with probability 1/2.
+
+Let $\mathcal S$ consist of $k$ subsets among $\{C_1, \overline C_1, \ldots, C_m, \overline C_m\}$ such that $|\mathcal S' \cap \{C_i, \overline C_i\}| \leq 1$
+for each $1 \leq i \leq m$. Because the sets in $\mathcal S$ were formed independently (as $\mathcal S$ does not contain a complementary pair),
+then for each $x \in U$ we have $\Pr[x \text{ is not covered by } \mathcal S] = 2^{-k}$. 
+So, the probability that $\mathcal S$ covers $U$ is exactly $(1 - 2^{-k})^{|U|}$.
+
+The number of different size-$k$ subsets of $\mathcal S$
+is at most $(2m)^k$. By the union bound, the probability that $U$ is covered by some collection $\mathcal S$ of size $k$ that includes no complementary pair
+is at most
+\begin{eqnarray*}
+(2m)^k \cdot (1-2^{-k})^{|U|} & = & (2m)^k \cdot (1-2^{-k})^{\ln (2m) \cdot 2k \cdot 2^k} \\
+& \leq & (2m)^k \cdot e^{-\ln(2m) \cdot 2k} \\
+& = & (2m)^k \cdot \frac{1}{(2m)^{2k}} \\
+& \leq & 1/2
+\end{eqnarray*}
+\end{proof}
+
+\subsection{The Construction}
+We prove Theorem \ref{thm:sc_hard} by first going through \textsc{Label Cover}. Specifically, let $L \in {\bf NP}$ and let $x$ be an instance
+of the decision problem $x \in L?$.
+
+For the remainder of this proof, we consider the following parameters:
+\begin{itemize}
+\item $n := |x|$
+\item $\ell = \Theta(\log\log n)$
+\item $k = \Theta(\ell \cdot k)$
+\end{itemize}
+To reduce the amount of notation, the leading constants in the $\Theta(\cdot)$ terms above will not be explicitly described and the arguments
+presented will assume they are chosen appropriately.
+
+Invoke Theorem \ref{thm:label} with the given parameter $\ell = \Theta(\log\log n)$ to get a \textsc{Label Cover} instance
+on graph $G = (V; E)$ with sides $V_L, V_R$, label set $\Sigma$, and constraints $\pi_e, e \in E$.
+
+Also invoke Lemma \ref{lem:gadget_rand} to find a set system $(U; C_1, \overline C_1, \ldots, C_{|\Sigma|}, \overline C_{|\Sigma|})$
+such that any collection of $k$ sets among $C_1, \overline C_1, \ldots, C_{|\Sigma|}, \overline C_{|\Sigma|}$ that cover
+$U$ must include a complementary pair. Note that $|U| = {\rm poly}(|\sigma|, 2^\ell)$ which, for the given parameters is bounded by $n^{O(\log\log n)}$.
+We assume, from now on, that this construction was successful (this is discussed more at the end of the analysis).
+
+For each edge $e$ of the \textsc{Label Cover} instance $G$, we let $(U^e; C^e_1, \overline C^e_1, \ldots, C^e_{|\Sigma|}, \overline C^e_{|\Sigma|})$
+be a new copy of\\ $(U; C_1, \overline C_1, \ldots, C_{|\Sigma|}, \overline C_{|\Sigma|})$. In particular, the sets $U^e$ are disjoint for various $e$.
+
+Finally, for each $u \in V_L$ and each $a \in \Sigma$ we construct a cover-set $S_{u,a} = \cup_{e \in \delta(u)} C^e_{\pi_e(a)}$
+and for each $v \in V_R$ and each $b \in \Sigma$ we construct a cover-set $S_{v,b} = \cup_{e \in \delta(v)} \overline C^e_b$.
+The idea here is that a complementary pair in the set system for edge $e = (u,v)$ naturally corresponds to labels $a,b$ that satisfy constraint $\pi_e$:
+i.e. if $\pi_e(a) = b$ then $S_{u,a}$ includes $C^e_{\pi(a)} = C^e_b$ and $S_{v,b}$ includes $\overline C^e_b$ so they collectively cover $U^e$.
+
+The final Set Cover instance $(X, \mathcal S)$ has $X = \cup_{e \in E} U^e$ and
+\[ \mathcal S = \{S_{u,a} : u \in V_L, a \in \Sigma\} \cup \{S_{v,b} : v \in V_R, b \in \Sigma\}. \]
+Note that $|X| = |U| \cdot |E| = n^{O(\log\log n)}$ and that $|\mathcal S| = |V| \cdot |\Sigma| = n^{O(\log\log n)}$
+and that the entire reduction takes $n^{O(\log\log n)}$ time.
+
+\subsection{Completeness}
+\begin{claim}
+If $x \in L$ then there is \textsc{Set Cover} solution using $|V|$ sets.
+\end{claim}
+
+\begin{proof}
+Let $\sigma : V \rightarrow \Sigma$ be a labelling of $G$ that satisfies all $\pi_e$ constraints.
+Our \textsc{Set Cover} solution $\mathcal C$ is simply $\{S_{w,\sigma(w)} : w \in V\}$. Note $|\mathcal C| = |V|$.
+
+We show that $\mathcal C$ indeed covers $U$. Consider any edge $e = (u,v) \in E$, we show $\mathcal C$ covers $U^e$. Note that $\mathcal C$ includes sets $S_{u,\sigma(u)}$
+and $S_{v,\sigma(v)}$ and that $\pi_e(\sigma(u)) = \sigma(v)$. Therefore, $\mathcal C$ covers the complementary pair
+$C^e_{\pi_e(\sigma(u))} = C^e_{\sigma(v)} \subseteq S_{u,\sigma(u)}$ and $\overline C^e_{\sigma(v)} \subseteq S_{v,\sigma(v)}$
+so it covers $U^e$.
+\end{proof}
+
+\subsection{Soundness}
+\begin{claim}
+If $x \not\in L$ then any \textsc{Set Cover} solution requires at least $k \cdot |V|/8$ sets.
+\end{claim}
+\begin{proof}
+Let $\mathcal C$ be any subset of $\mathcal S$ that covers $X = \cup_{e\in E} U^e$.
+
+\begin{definition}
+Say a vertex $w \in V$ is {\em good} $|\{s \in \Sigma : S_{w,s} \in \mathcal C\}| \leq k/2$, otherwise say $w$ is {\em bad}.
+Say an edge $e = (u,v) \in E$ is {\em good} if both $u$ and $v$ are good, otherwise say $e$ is {\em bad}.
+\end{definition}
+
+A bad vertex contributes many sets to $\mathcal C$. Our strategy is to show that there are many bad edges, thus there are many bad vertices.
+\begin{itemize}
+\item {\bf There are many bad edges}\\~
+
+We randomly construct a labelling $\sigma : V \rightarrow \Sigma$ such that a good edge will have its corresponding constraint satisfied with reasonably high probability.
+However, the soundness in the construction of $G$ ensures that few constraints can be satisfied. Thus, there are few good edges.
+
+More precisely, construct $\sigma$ randomly by setting $\sigma(w)$ to be a label chosen uniformly at random from $\{s : S_{w,s} \in \mathcal C\}$.
+If this set is empty, then set $\sigma(w)$ to be an arbitrary label. Do this independently for each $w \in V$.
+
+Let $e = (u,v)$ be a good edge. Because $\mathcal C$ covers $U^e$ and because at most $k$ sets of the form $S_{u,a}$ or $S_{v,b}$ are in $\mathcal C$
+then they must contain some complementary pair. That is, there are labels $a,b \in \Sigma$ such $S_{u,a}, S_{v,b} \in \mathcal C$ and for the sets
+$C^e_{\pi(a)} \subseteq S_{u,a}$ and $\overline C^e_b \subseteq S_{v,b}$ we have $\pi(a) = b$. We then see
+\[ \Pr[\pi_e \text{ is satisfied by } \sigma] \geq \Pr[\sigma(u) = a \text{ and } \sigma(v) = b] \geq 4/k^2. \]
+
+On the other hand, by the soundness in Theorem \ref{thm:label}
+\[ (\# \text{ of good edges}) \cdot \frac{4}{k^2} \leq {\rm E}[\# \text{ of constraints satisfied by } \sigma] \leq 2^{-\ell} \cdot |E|. \]
+By our choice of $k$ and $\ell$ we have $k^2/4 \cdot 2^{-\ell} \leq 1/2$ so at most half of the edges are good.
+Thus, there are at least $|E|/2$ bad edges.
+
+~
+
+\item {\bf So there are many bad vertices}\\~
+
+We know that $G$ is a regular graph (c.f. Theorem \ref{thm:label}), so say $|\delta(w)| = D$ for each $w \in V$ (which also means $D\cdot |V| = 2 \cdot |E|$).
+
+Let $b_E$ be the number of bad edges and $b_V$ be the number of bad vertices. Finally, for each edge $e \in E$ let $b(e)$ be the number of bad endpoints of $E$.
+We have:
+\[ |E|/2 \leq b_E \leq \sum_{e \in E} b(e) = D \cdot b_V \]
+so $b_V \geq |E|/(2D) = |V|/4$.
+
+~
+
+\item {\bf Therefore $\mathcal C$ is big}\\~
+
+For each bad vertex $w$, we count at least $k/2$ sets in $\mathcal C$ of the form $S_{w,s}$.
+Therefore,
+\[ |\mathcal C| \geq k/2 \cdot b_v \geq k \cdot |V|/8.\]
+\end{itemize}
+\end{proof}
+\subsection{Wrapping Up}
+We saw in the completeness case that there is a solution using only $|V|$ sets and in the soundness case that no solution uses fewer than $k \cdot |V|/8$ sets.
+Therefore, we cannot approximate the problem better than a factor of $k/8$ (under the complexity theory assumption described below).
+We want to state this in terms of the new \textsc{Set Cover} instance size. We have $|X| = n^{O(\log\log n)}$ and $k/8 = \Theta(\log n \cdot \log\log n)$,
+so $k/8 = O(\log |X|)$. This is what we wanted to show.
+
+The running time of the reduction is $n^{O(\log\log n)}$ which is not polynomial. Furthermore, the reduction is only guaranteed to have the above soundness properties
+with probability at least $1/2$ (the completeness always holds if the random construction from Lemma \ref{lem:gadget_rand} does not have the desired properties).
+
+So, if we can approximate \textsc{Set Cover} within a ratio better than $k/8$, then we can randomly decide every $L \in {\bf NP}$
+with an algorithm that runs in $n^{O(\log \log n)}$ time, always accepts a {\em yes} instance, and rejects every {\em no} instance with probability at least $1/2$. This is done simply by
+applying this randomized reduction from $L$ to \textsc{Set Cover} and then using the \textsc{Set Cover} approximation to decide between {\em yes} and {\em no} instances by seeing
+if it found fewer than $k \cdot |V| / 8$ sets or not.
+
+This shows that there is some constant $c > 0$ such that there is no $(c \cdot \ln |X|)$-approximation for \textsc{Set Cover} unless ${\bf NP} \subseteq {\text{\bf co-RTIME}}(n^{O(\log\log n)})$.
+A nice exercise in complexity theory is to show that ${\bf NP} \subseteq {\text{\bf co-RP}}$ implies ${\bf NP} \subseteq {\bf ZPP}$ and the same arguments work
+for these $n^{O(\log\log n)}$-time analogs. So, in fact we have just shown that no $(c \cdot \ln |X|)$-approximation exists unless ${\bf NP} \subseteq {\text{\bf ZPTIME}}(n^{O(\log\log n)})$.
+
+Finally, if we use the deterministic construction stated in Lemma \ref{lem:gadget} then the running time of the reduction from $L$ to \textsc{Set Cover} is deterministic
+so it would establish that there is no $(c \cdot \ln |X|)$-approximation unless ${\bf NP} \subseteq {\bf DTIME}(n^{O(\log\log n)})$.
+
+\section{Discussion}
+Lund and Yannakakis~\cite{LY94} provide the first logarithmic hardness for \textsc{Set Cover}, proving there is no $(\log_2 n)/4$-approximation unless ${\bf NP} \subseteq {\bf DTIME}(n^{O({\rm polylog} n)})$
+where ${\rm polylog} n$ means $\log^d n$ for some constant $d$. They also show a slightly tighter bound of $(\log_2 n)/2$ assuming ${\bf NP} \not\subseteq {\bf ZPTIME}(n^{O({\rm polylog} n)})$.
+
+Feige sharpened this result, proving that for any constant $c < 1$ that there is no $(c \cdot \ln n)$-approximation for \textsc{Set Cover} unless ${\bf NP} \subseteq {\bf DTIME}(n^{O(\log\log n)})$~\cite{F98}.
+This is tight even up to the leading constant because the greedy algorithm is a $\ln n + O(1)$ approximation.
+Feige's work, like the reduction in this lecture, critically relies on the hardness of \textsc{Label Cover} that was ultimately proven by Raz~\cite{R98}.
+Dinur and Steurer further build on this work by providing a better bound on the hardness of \textsc{Label Cover} in a critical case which, ultimately, leads to
+the same $(c \cdot \ln n)$-hardness for any constant $c < 1$ under the standard assumption ${\bf P} \neq {\bf NP}$~\cite{DS14}.
+
+
+\section*{References}
+
+\begin{itemize}
+\item[DS14]
+I.~Dinur and D.~Steurer,
+An analytic approach to parallel repetition,
+In Proceedings of STOC, 2014.
+
+\item[F98]
+U.~Feige,
+A Threhold of $\ln n$ for approximating set cover,
+Journal of the ACM, 45(4):634--652, 1998.
+
+\item[LY94]
+C.~Lund and M.~Yannakakis,
+On the hardness of approximating minimization problems,
+Journal of the ACM, 41(5):960--981, 1994.
+
+\item[R98]
+R.~Raz,
+A parallel repetition theorem,
+SIAM Journal on Computing, 27(3):763--803, 1998.
+\end{itemize}
+
+\end{document}

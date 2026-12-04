@@ -1,0 +1,335 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic, mathtools}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+\def\kcentre{\textsc{$k$-Centre }}
+\def\setcover{\textsc{Set Cover }}
+\def\opt{OPT}
+\def\fancyS{\mathcal{S}}
+\def\fancyC{\mathcal{C}}
+\def\bigO{\mathcal{O}}
+\newcommand{\mymax}[1]{\displaystyle\max_{\substack{#1}}}
+\newcommand{\mymin}[1]{\displaystyle\min_{\substack{#1}}}
+\newcommand{\superunion}[1]{\displaystyle\bigcup_{\substack{#1}}}
+
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{5}{Sept 12}{The \kcentre Problem}{Zachary Friggstad}{Leah Hackman}
+
+% **** YOUR NOTES GO HERE:
+
+\section{The \kcentre  Problem}
+
+In these notes, we look at the \kcentre problem, introduce a 2-approximation algorithm for this problem, and prove that if we can find a c-approximation approximation for this problem with $c<2$, then $\P = \NP$. Finally, we introduce the \textsc{Set Cover} problem and present an approximation algorithm for this problem. The analysis of this algorithm will appear next class.
+
+
+We begin by defining the \kcentre problem.
+
+\begin{definition}
+Given a metric graph $G = (V,E)$ with distances $d(i,j)$ and integer k such that $1\leq k \leq |V|$, find a set $F \subseteq V$ with $|F| = k$ which minimizes $\mymax{j \in V} d(j,F)$.
+\end{definition}
+
+Here we let $d(j,S) = \mymin{i \in S} d(i,j)$ for any $j \in V$ and any nonempty $S \subseteq V$.
+
+For example, suppose all our vertices are client locations and we would like to select $k$ client sites to build facilities to service all our clients. To make our clients happy, we do not want them to have to drive very far to get to our facility, so we would like to minimize the maximum amount of driving any client has to do. Each client is expected to drive to their nearest facility (for each client $j$, they drive to $i$ such that $d(i,j) = d(j,F)$). Given clients select their facility this way, then the furthest any client has to drive is $\mymax{j \in V} d(j,F)$. If we minimize this, we ensure no client is driving unnecessarily far. 
+
+We now present a greedy algorithm for approximating the \kcentre problem.
+
+\begin{algorithm}
+\caption{A greedy 2-approximation for the \kcentre problem}
+{\bf Input}: A metric graph $G = (V,E)$ with distances $d(i,j)$, and an integer $k$ such that $1\leq k \leq |V|$ \\
+{\bf Output}: A set $F \subseteq V$ with $|F| = k$ 
+\begin{algorithmic}\label{alg:kcentre}
+\STATE{ $F \gets \{i\}$ for an arbitrary $i \in V$}
+\WHILE{$|F| < k$}
+\STATE{ $i \gets $ farthest location from $F$ (select $i$ such that $d(i,F) = \mymax{i' \in V} d(i', F)$)}
+\STATE{$F \gets F\cup\{i\}$}
+\ENDWHILE
+\RETURN $F$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{theorem}\label{thm:approxbound}
+Algorithm \ref{alg:kcentre} is a 2-approximation for the \kcentre problem.
+\end{theorem}
+
+\begin{proof}
+
+Let $F^\ast$ be an optimum solution with cost $\opt$.
+
+For $i \in F^\ast$, let $C(i)$ be the locations which ``go to $i$'' (more formally: $C(i) = \{j \in V : d(i,j) = d(j, F^\ast) \}$).
+
+\begin{lemma}\label{lem:same_cluster_2opt}
+For each $i \in F^\ast$ and any two $j, \bar{j} \in C(i), d(j,\bar{j}) \leq 2\cdot\opt$.
+\end{lemma}
+\begin{proof}
+First note $d(j, \bar{j}) \leq d(j,i) + d(i, \bar{j})$ by the triangle inequality. Because $j, \bar{j} \in C(i)$, then $d(j,i) + d(i, \bar{j}) \leq 2\cdot \opt$, which gives us $d(j, \bar{j}) \leq 2\cdot\opt$
+\end{proof}
+
+We break the analysis of Algorithm \ref{alg:kcentre} into two cases:
+
+{\bf Case 1}: $ \forall i \in F^\ast$, $F \cap C(i) \neq \emptyset$ 
+
+That is, each $i \in F$ is taken from a different facility/client clusters in the optimal solution $F^\ast$. 
+
+Consider any $j \in V$ and say $i \in F^*$ is such that $j \in C(i)$. In this case, we also have some $i' \in F \cap C(i)$.
+We know that $d(j,F) \leq d(j, i')$ since $i' \in F$. And we know that $d(j,i') \leq 2\cdot\opt$ from Lemma \ref{lem:same_cluster_2opt} since
+$j, i' \in C(i)$. Thus $d(j,F) \leq d(j,i') \leq 2\cdot\opt$. This proves that if we are in Case 1, the cost to all client vertices is less that $2\cdot\opt$.
+
+{\bf Case 2}: $\exists i \in F^\ast$ such that $F \cap C(i) = \emptyset$
+
+Less formally, $F$ contains none of the elements of one of the facility/client clusters in the optimal solution $F^\ast$. 
+
+By the pigeon hole principle, this means there must be an optimal cluster from which $F$ has selected at least two facilities. Specifically: $|F \cap C(\bar{i})| \geq 2$ for some $\bar{i} \in F^\ast$.
+
+Say $i_1, i_2 \in F \cap C(\bar{i})$ and, without loss of generality, the algorithm added $i_1$ to $F$ before adding $i_2$. 
+Let us also say that $\bar{F}$ is the set $F$ in the algorithm just before $i_2$ is added. 
+
+We know that $\forall j \in V, d(j, F) \leq d(j, \bar{F})$ since $\bar{F} \subseteq F$.
+We also know that $d(j, \bar{F}) \leq d(i_2, \bar{F})$ since the algorithm chose to add $i_2$ to $\bar{F}$.
+
+Since $i_1 \in \bar{F}$, we know that $d(i_2, \bar{F}) \leq d(i_1, i_2)$.
+Finally, because $i_1, i_2 \in C(\bar{i})$, from Lemma \ref{lem:same_cluster_2opt} we know that $d(i_1, i_2) \leq 2 \cdot \opt$. 
+
+Chaining these inequalities together shows
+\[ d(j, F) \leq d(j, \bar{F}) \leq  d(i_2, \bar{F}) \leq d(i_1, i_2) \leq 2\cdot \opt.\]
+
+Thus in both cases, our solution has cost at most $2\cdot \opt$.
+\end{proof}
+
+\begin{theorem}\label{thm:greed_best_possible}
+If there is a c-approximation for the \kcentre problem for some $c<2$, then $\P = \NP$.
+\end{theorem}
+\begin{proof} 
+Given a graph $G=(V,E)$ with no isolated vertices, and integer $k$ such that $1 \leq k \leq n$, deciding if there is a vertex cover of size $k$ is $\NP$-complete. 
+
+Define a metric over $V \cup V'$ where $V' = \{v_e, e \in E\}$ is a new set of vertices (one for each edge $e \in E$).
+The distances $d(u,v)$ in this metric are defined as follows. For every $u,v \in V$ with $(u,v) \in E$, set $d(u,v) = 1$.
+For every edge $e = (u,v) \in E$ set $d(u,v_e) = d(v, v_e) = 1$. Every other pair of nodes $(u,v) \in V \cup V'$ has $d(u,v) = 2$.
+
+\begin{lemma}\label{lem:VCequiv}
+$G$ has a vertex cover of size $k$ if and only if the \kcentre instance has optimal value 1.
+\end{lemma}
+\begin{proof}
+	
+{\bf Proof for $G$ has a vertex cover of size $k$ $\implies$ the \kcentre optimal value is 1}:
+
+Let $S \subseteq V$ be a vertex cover of size $k$ in $G$.
+
+Consider any $v \in (V-S) \cup V'$: \\
+{\bf Case 1}: $v \in V - S$. \\
+Since $v$ is not an isolated vertex in $G$, there is some edge $(u,v) \in E$. Since $S$ is a vertex cover in $G$ and $v \not\in S$, then $u \in S$.
+Then $d(v,S) = d(u,v) = 1$. \\
+{\bf Case 2}: $v \in V'$ (say $v = v_e$). \\
+Since $S$ covers $e$ in $G, d(v,S) = 1$.
+
+So we have $d(v,S) \leq 1$ for all $v \in V \cup V'$.
+
+{\bf Proof for \kcentre optimal value is 1 $\implies$ $G$ has a vertex cover of size $k$}:
+
+Let $F$ be a \kcentre solution of cost 1. 
+If $\exists v_e \in V'\cap F$, say $e= (u,w)$, then replace $F$ with $(F - \{v_e\})\cup \{u\}$. Notice that $|F| \leq k$ and that $d(v,F) = 1$ for all $v \in V \cup V'$.
+Repeat this until there are no more vertices from $V'$ in $F$. For every $e \in E$, since $d(v_e, F) = 1$ then $F$ must cover $e$ in $G$. So, $F$ is a vertex cover in $G$ of size at most $k$.
+\end{proof}
+
+By Lemma \ref{lem:VCequiv}, we can see that if a $c<2$ approximation for \kcentre existed then it could be used to distinguish between $\opt = 1$ and $\opt = 2$ cases in the above reduction.
+This would allow us to decide the \textsc{Vertex Cover} problem in polynomial time.
+\end{proof}
+
+The first 2-approximation for \kcentre was presented in \cite{G85} and the lower bound in Theorem \ref{thm:greed_best_possible} was proven in \cite{HN79}.
+
+\section{\setcover Problem}
+
+\begin{definition}
+Given:
+\begin{itemize}
+\item set $X$ of items
+\item a collection 	$\fancyS$ of subsets of $X$
+\item costs $c(S) \geq 0, \forall S \in \fancyS $
+\end{itemize}
+
+Find the cheapest $\fancyC \subseteq \fancyS$ that covers $X$ (i.e. $X = \superunion{S \in \fancyC} S$)
+\end{definition}
+
+\begin{algorithm*}
+\caption{A greedy approximation for the \setcover Problem}
+{\bf Input}: A set $X$ of items, collection $\fancyS$ of subsets of $X$, and costs $c(S) \geq 0, \forall S \in \fancyS$.\\
+{\bf Output}: A collection $\fancyC \in \fancyS$ that covers $X$
+\begin{algorithmic}\label{alg:setcov}
+\STATE{$\fancyC \gets \emptyset$} (sets we choose)
+\STATE{$Y \gets \emptyset$} (items covered by $\fancyC$)
+\WHILE{$Y \neq X$}
+\STATE{select any $S \in \fancyS$ which minimizes $\frac{c(S)}{|S-Y|}$}
+\STATE{$\fancyC \gets \fancyC \cup \{ S\}$} 
+\STATE{$Y \gets Y \cup S$}
+\ENDWHILE
+\RETURN $\fancyC$
+\end{algorithmic}		
+\end{algorithm*}
+
+\begin{theorem}\label{thm:scbound}
+Algorithm \ref{alg:setcov} is an $H_k$-approximation of the \setcover problem, where:
+\begin{itemize}
+\item{$k = \mymax{S \in \fancyS} |S|$}
+\item{$\displaystyle H_k = \sum_{d=1}^k \frac{1}{d} = \ln(k) + \bigO(1)$}
+\end{itemize}  
+\end{theorem}
+
+\begin{theorem}\label{thm:sctight}
+Unless $\P = \NP$, there is no $c\cdot \log n$-approximation for \setcover for any constant $c < 1$.
+\end{theorem}
+
+Theorem \ref{thm:scbound} was first proven in \cite{C79} and Theorem \ref{thm:sctight} in \cite{DS14}, though the same hardness lower bound under the stronger assumption
+that $\NP \not\subseteq \DTIME(2^{O(\log\log n)})$ was earlier proven in \cite{F98}.
+The proof of Theorem \ref{thm:scbound} will be presented next class. We will not prove Theorem \ref{thm:sctight}, but we will prove a slightly weaker lower bound near the end of the term.
+
+\section*{References}
+
+\begin{itemize}
+\item[C79] {\sc V.~Chv\'{a}tal},
+A greedy heuristic for the set-covering problem,
+{\em Mathematics of Operations Research}, 4:233--235, 1979.
+
+\item[DS14] {\sc I.~Dinur and D.~Steurer},
+An analytic approach to parallel repetition,
+{\em in proceedings of ACM Symposium on the Theory of Computing}, 2014.
+
+\item[F98] {\sc U.~Feige},
+A threshold of $\ln n$ for set cover,
+{\em Journal of the ACM}, 45:634--652, 1998.
+
+\item[G85] {\sc T.~F.~Gonzales},
+Clustering to minimize the maximum intercluster distance,
+{\em Theoretical Computer Science}, 38:293--306, 1985.
+
+\item[HN79] {\sc W.-L.~Hsu and G.~L.~Nemhauser},
+Easy and hard bottleneck problems,
+{\em Discrete Applied Mathematics}, 1:209--215, 1979.
+
+\end{itemize}
+
+
+\end{document}

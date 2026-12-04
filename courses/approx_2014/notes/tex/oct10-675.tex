@@ -1,0 +1,291 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+% For .eps figures
+\usepackage{graphicx}
+\usepackage{epstopdf}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{16}{Oct 10}{\textsc{Multicut} in Trees}{Zachary Friggstad}{Nikos Fasarakis-Hilliard}
+
+
+\section{Relaxed Complementary Slackness}
+
+In previous lectures, the concept of \emph{duality} was introduced for linear programs (LPs). A general form of a LP along with its dual is shown bellow: 
+
+\begin{minipage}{0.4\textwidth}
+\begin{align}
+\text{minimize:} & ~~\mathbf{c}^T \mathbf{x} \tag{{\bf Primal}} \label{primal}\\
+\text{subject to:} & ~~\mathbf{Ax} \geq \mathbf{b},  \label{cnst1_primal} \\
+& ~~\mathbf{x} \geq \mathbf{0}. \label{cnst2_primal}
+\end{align}
+\end{minipage}
+\begin{minipage}{0.5\textwidth}
+\begin{align}
+\text{maximize:} & ~~\mathbf{b}^T \mathbf{y} \tag{{\bf Dual}} \label{dual}\\
+\text{subject to:} & ~~\mathbf{A}^T\mathbf{y} \leq \mathbf{c},  \label{cnst1_dual} \\
+& ~~\mathbf{y} \geq \mathbf{0}. \label{cnst2_dual}
+\end{align}
+\end{minipage}
+
+We also saw a property of optimal primal \& dual LP solutions called \emph{complementary slackness}. It provides a connection between the optimal solutions of both the primal and the dual problem. Complementary slackness can also be utilized in the context of approximation algorithms.
+
+\begin{theorem}
+(Relaxed Complementary Slackness): Suppose $\bar{\mathbf{x}}$ and $\bar{\mathbf{y}}$ are feasible primal and dual solutions and suppose $\alpha$ and $\beta$ are values
+such that
+\begin{itemize}
+\item[(1)] $\bar{x}_j = 0$ or $\sum_i \mathbf{A}_{ij} \bar{y}_i \geq c_j/\alpha$, for each $j$, 
+\item[(2)] $\bar{y}_i = 0$ or $\sum_j \mathbf{A}_{ij} \bar{x}_j \geq \beta b_i$, for each $i$,
+\end{itemize}
+then $\mathbf{c}^T \bar{\mathbf{x}} \leq \alpha\beta\cdot \text{OPT}_{\text{LP}}$ and $\mathbf{b}^T \bar{\mathbf{y}} \geq {\text{OPT}_{\text{LP}}}/{\alpha\beta}$.
+\end{theorem}
+ 
+\begin{proof}
+\begin{align}
+\text{OPT}_{\text{LP}} &\leq \mathbf{c}^T\bar{\mathbf{x}} 
+= \sum_{j}c_j \bar{x}_j 
+\tag{Since $\bar{\mathbf{x}}$ is feasible} 
+\nonumber \\
+&\leq \sum_j \big( \alpha \sum_i \mathbf{A}_{ij} \bar{y}_i \big) \bar{x}_j
+\tag{Condition \it{(1)} and $\bar{\mathbf{x}} \geq \mathbf{0}$}
+\nonumber \\
+&= \alpha \sum_i \big( \sum_j \mathbf{A}_{ij} \bar{x}_j \big) \bar{y}_i
+\nonumber \\
+&\leq \alpha \sum_i \beta b_i \bar{y}_i 
+\tag{Condition \it{(2)} and $\bar{\mathbf{y}} \geq \mathbf{0}$}
+\nonumber \\
+&= \alpha \beta\cdot \mathbf{b}^T \bar{\mathbf{y}}
+\nonumber \\
+&\leq \alpha \beta\cdot \text{OPT}_{\text{LP}}
+\tag{By weak duality and feasibility of ${\bf y}$} 
+\nonumber
+\end{align}
+\end{proof}
+
+\section{Multicut in Trees}
+
+In the \textsc{Mutlicut} problem \emph{in trees}, we are given 
+a tree $T=(V,E)$, edge costs $c_e \geq 0$ for each edge $e \in E$, and $k$ pairs of vertices $(s_1,t_1),~(s_2,t_2),~\ldots (s_k,t_k)$. The goal is to find the cheapest $F \subseteq E$ such that all 
+$(s_i,t_i)$ pairs are disconnected in $(V, E-F)$ (i.e no 
+$s_i-t_i$ path in $(V, E-F)$). We studied this problem in general graphs in lecture 13.
+
+As in lecture 13, we introduce variable $x_e$ which indicates whether or not edge $e\in E$ is cut in the solution. Let $P_i$
+denote the set of edges in the unique path between vertices 
+$s_i$ and $t_i$ in $T$. The following is a valid LP relaxation:
+\begin{align}
+\text{minimize:} & ~~\underset{e \in E}{\sum} c_e x_e  
+\tag{{\bf MT-Primal}} \label{MT_primal}\\
+\text{subject to:} & ~~\underset{e \in P_i}{\sum} x_e \ge 1, ~1\leq i \leq k,  \label{MT1_primal} \\
+& ~~\mathbf{x} \geq \mathbf{0}, \label{MT2_primal}
+\end{align}
+with corresponding dual 
+\begin{align}
+\text{maximize:} & ~~\sum_{i=1}^k f_i \tag{{\bf MT-Dual}} \label{MT_dual}\\
+\text{subject to:} & ~~\underset{i:e\in P_i}{\sum} f_i \leq c_e,~\text{for each edge } e\in E,  \label{MT1_dual} \\
+& ~~\mathbf{f} \geq \mathbf{0}. \label{MT2_dual}
+\end{align}
+
+Suppose $T$ is rooted at an arbitrary vertex (Fig.~\ref{fig: MulticutTree}). For each $1\leq i \leq k$, let $v(i)$ be the deepest common ancestor of $s_i,t_i$.
+The following algorithm is a 2-approximation for the \textsc{Mutlicut} problem on trees.
+
+\begin{algorithm}
+\caption{\textsc{Mutlicut} on Trees}
+\begin{algorithmic}\label{alg:MT}
+\STATE $F \gets \emptyset$
+\STATE $\bar{\mathbf{f}} \gets \mathbf{0}$ \\
+\textit{\textsc{Step 1}: Initialization Phase} \\
+\FOR{$i$ in decreasing order of the depth $v(i)$}
+\IF{$F \cap P_i = \emptyset$}
+\STATE{raise $f_i$ until some dual constraint goes tight.}
+\STATE{add all $e\in P_i$ whose dual constraint goes tight to $F$.}
+\ENDIF
+\ENDFOR \\
+\textit{\textsc{Step 2}: Pruning Phase}
+\FOR{each $e \in F$ in \emph{reverse} order of when it was added to $F$}
+\IF{$F-\{e\}$ is feasible}
+\STATE{$F \gets F-\{e\}$.}
+\ENDIF
+\ENDFOR
+\RETURN $F$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{theorem}\label{thrm: thrm2}
+cost($F$) $\leq 2 \text{OPT}_{\text{LP}}$.
+\end{theorem}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[scale=0.4]{Figures/MulticutTree2.eps}
+\caption{\small{Left: Tree $T=(V,E)$ with $5$ $s_i,t_i$ pairs. Note that $s_i = t_j$ is allowed for some $i \neq j$. 
+The deepest common ancestor of $s_i,t_i$, denoted as $v_i$, is also depicted. Right: Graphical illustration of proof of Theorem \ref{thrm: thrm2}. }}
+\label{fig: MulticutTree}
+\end{figure}
+
+\begin{proof}\label{proof: approx_ratio}
+Let $\bar{\mathbf{x}}$ be the integer solution
+\begin{align}
+\bar{x}_e = 
+\left\{ 
+        \begin{array}{lcl}
+        1, ~~e\in F, \\
+        0, ~~e\not\in F.
+        \end{array}
+      \right.
+\end{align}
+for the set $F$ returned by the algorithm.
+
+\textit{Note}: Due to step 1 of the algorithm, $\bar{x}_i = 1$ if $\sum_{i:e\in P_i} \bar{f}_i = c_e$, so the relaxed complementary slackness condition $\it{(1)}$ holds with $\alpha=1$.
+All that is left to show is that
+\begin{align}\label{eq: note1}
+\bar{f}_i > 0 \Rightarrow \lvert P_i \cap F \rvert \leq 2,
+\end{align}
+i.e., $\sum_{e \in P_i} x_e \leq 2$. If so, the relaxed complementary slackness condition $\it{(2)}$ holds with $\beta=2$.
+
+\begin{claim}\label{claim: claim1}
+For each $i$ such that $f_i > 0$, there is at most one edge in $F$ on the $s_i$-$v(i)$ path and and most one edge on the $v(i)$-$t_i$ path.
+\end{claim}
+
+To see this, suppose the $s_i$-$v(i)$ path has two edges 
+$e, e'\in F$ and that $e$ lies bellow $e'$ (see Fig.~\ref{fig: MulticutTree}-right). Since $F-\{e\}$ is not feasible when it is considered in step 2 of the algorithm (or else we could have removed it), there is some $1\leq j\leq k$ such that 
+$\lvert P_j \cap F \rvert = \{e\}$.
+
+\textit{Note}: $v(j)$ is deeper than $e'$ and $e$ is deeper than
+$v(j)$ since $e\in P_j$ but $e' \not\in P_j$.  
+
+Since $\bar{f}_i>0$ and $v(j)$ is deeper that $v(i)$, $e$ was not in 
+$F$ just after the iteration in step 1 of the algorithm that considered $j$. So, some other $\bar{e}\in P_j$ was in $F$ after iteration $j$. Therefore, $e$ is added to $F$ \emph{after}
+$\bar{e}$. 
+
+The pruning considered $e$ before $\bar{e}$ due to reverse order processing. But this contradicts the fact that $e$ was the only edge in $\lvert P_j \cap F \rvert$ at this time.
+
+Therefore Claim \ref{claim: claim1} holds and so does \eqref{eq: note1}, concluding the proof.
+\end{proof}
+
+
+
+\end{document}

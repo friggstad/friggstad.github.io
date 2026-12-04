@@ -1,0 +1,392 @@
+%\documentstyl{\rm E}[10pt,twoside]{article}
+%\documentstyl{\rm E}[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+
+
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{{\rm P}}
+\def\NP{{\rm NP}}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\cost}{{\rm cost}}
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{22}{Oct 27}{Colouring 3-Colourable Graphs}{Zachary Friggstad}{Bradley Hauer}
+
+% **** YOUR NOTES GO HERE:
+
+In this lecture, we consider the following problem. Suppose we have a graph $G = (V,E)$ that we know
+is 3-colourable but we are not given the colouring. The goal is to colour $G$ with the fewest possible colours.
+
+It may come as a surprise that the state of the art in this topic seems quite bad. The best algorithm
+will colour $G$ with $O(n^\delta)$ colours for some constant (see the discussion below). We will see how to
+colour $G$ using at most $O(n^{0.387})$ colours.
+
+\section{Using $O(\sqrt n)$ Colours}
+We begin with some definitions.
+
+\begin{definition}
+For every vertex $v$ of a graph $G = (V,E)$, let $N_G(v) = \{u \in V : (u,v) \in E\}$ be the {\em neighbourhood} of $v$.
+\end{definition}
+
+\begin{definition}
+For $V' \subseteq V$, $G[V']$ is the graph with nodes $V'$
+and edges $\{ (i,j) \in E : i,j \in V' \}$.
+\end{definition}
+
+The following lemma describes one of the key structures of 3-colourable graphs we will exploit.
+\begin{lemma}\label{lem:nbrs}
+Let $G = (V,E)$ be a 3-colourable graph. For every $v \in V$, the graph $G[N(v)]$ is 2-colourable.
+\end{lemma}
+\begin{proof}
+Consider a colouring $\chi : V \rightarrow \{1,2,3\}$ of a graph $G$. For every $u \in N_G(v)$ we have $\chi(u) \neq \chi(v)$,
+so $G[N(v)]$ can be coloured with the two colours $\{1,2,3\} - \{\chi(v)\}$.
+\end{proof}
+
+This will be very helpful because, as you will recall, there is a simple linear-time algorithm that
+either 2-colours a graph or else determines the graph is not 2-colourable.
+
+The colouring algorithms we cover in this lecture come in two phases. The first uses some colours to reduce the degree of uncoloured nodes to some quantity $\Delta$
+and the second will colour the degree-$\Delta$ bounded graph.
+
+\begin{theorem}
+\label{thm1}
+Given a 3-colourable graph and any integer $\Delta \geq 1$, we can efficiently colour a set of nodes $S$ using $\le 3 \cdot \frac{n}{\Delta}$ colours
+such that the graph of uncoloured nodes $G[V-S]$ has degree at most $\Delta$.
+\end{theorem}
+
+\begin{proof}
+Algorithm \ref{alg:step1} described below accomplishes this.
+\begin{algorithm}
+\caption{}
+\begin{algorithmic}\label{alg:step1}
+  \STATE $S \gets \emptyset$
+  \WHILE{$G[V-S]$ has a vertex $i$ with $|N_{G[V-S]}(i)| \ge \Delta + 1$}
+    \STATE Use 3 new colours to colour $i$ and $N_{G[V-S]}(i)$. (c.f. Lemma \ref{lem:nbrs})
+    \STATE $S \leftarrow N_{G[V-S]}(i) \cup \{i\}$
+  \ENDWHILE
+\end{algorithmic}
+\end{algorithm}
+Each iteration uses 3 new colours.
+Since each iteration removes at least $\Delta+2$ vertices from $G$ (namely, $i$ and $N_{G[V-S]}(i)$)
+then there are at most $\frac{n}{\Delta+2} \leq \frac{n}{\Delta}$ iterations. Overall, the algorithm uses at most $3 \frac{n}{\Delta}$ colours.
+
+When the while loop terminates, the graph of uncoloured nodes $G[V-S]$ has degree at most $\Delta$.
+\end{proof}
+
+Next we describe a simple algorithm to colour a degree-bounded graph.
+\begin{theorem}
+\label{thm2}
+Any graph with degree $\le \Delta$ can be efficiently coloured with $\le \Delta+1$ colours.
+\end{theorem}
+
+\begin{proof}
+Process $i \in V$ in any order.
+Colour $i$ with any of the $\Delta+1$ colours not yet used by a node in $N_G(i)$.
+\end{proof}
+
+These two algorithms are combined to colour $G$ with $\sqrt n$ colours.
+\begin{algorithm}
+\caption{``Final'' Algorithm}
+\begin{algorithmic}\label{alg:final}
+  \STATE $\Delta \gets \sqrt{n}$
+  \STATE Colour some nodes with $\le 3 \cdot \frac{n}{\Delta} = 3 \cdot \sqrt{n}$ colours
+  s.t. the degree of the uncoloured nodes is $\le \sqrt{n}$
+  \STATE Colour the rest with $\Delta+1 = \sqrt{n}+1$ colours
+\end{algorithmic}
+\end{algorithm}
+
+Note that this algorithm is guaranteed to succeed if $G$ is 3-colourable. It would also succeed if $G[N(i)]$ was 2-colourable for every $i \in V$ (even if $G$ itself was not 3-colourable).
+
+If we are given a graph $G$ without even the 3-colourability guarantee then we can still either determine that $G$ is not 3-colourable or else colour $G$ with $O(\sqrt n)$ colours.
+That is, first test to see if $G[N(i)]$ was 2-colourable for every $i \in V$ before running Algorithm \ref{alg:final}. Note that this does not decide the 3-colouring problem because
+it may still colour a non-3-colourable graph with $O(\sqrt n)$ colours.
+
+\section{A Better Algorithm}
+
+Theorem \ref{thm2} works for any graph, but we can use even fewer colours in a degree-bounded, 3-colourable graph $G$.
+\begin{theorem}
+\label{thm3}
+Given a 3-colourable graph G with degree $\le \Delta$,
+there is a randomized polynomial time algorithm that colours $G$
+with at most $4 \cdot \Delta^{\log_3 2} \cdot \log_2 n$ colours. 
+\end{theorem}
+By ``randomized polynomial time'', we mean it always uses as many colours as stated and the running time is polynomial with high probability.
+
+Before proving this, let us see how it leads to a better colouring algorithm for arbitrary 3-colourable graphs.
+\begin{theorem}
+There is a randomized polynomial-time algorithm that colours a graph $G$ with $O(n^{\log_6 2} \cdot \log n) \approx O(n^{0.387})$ colours.
+\end{theorem}
+\begin{proof}
+Replace the third line in Algorithm \ref{alg:final}, above,
+with the algorithm described in Theorem \ref{thm3}.
+Next, select a value $\Delta$ that minimizes the number of colours used between the two parts.
+For simplicity, we select $\Delta$ so that $n/\Delta = \Delta^{\log_3 2}$ or $n = \Delta^{\log_3 6}$.
+That is, we use $\Delta = n^{\log_6 3}$.
+
+The number of colours used in the first step is at most $3 \frac{n}{\Delta} = 3 n^{1-\log_6 3} = 3 \cdot n^{\log_6 2}$.
+The number of colours used in the second step is bounded by
+\[4 \cdot \Delta^{\log_3 2} \cdot \log_2 n = 4\cdot n^{\log_6 3 \cdot \log_3 2} \cdot \log_2 n = 4 \cdot n^{\log_6 2} \log_2 n.\]
+\end{proof}
+
+The proof of Theorem \ref{thm3} follows from iteration the following process $\log_2 n$ times. Since the number of uncoloured
+nodes decreases by a factor of 2, this will colour all nodes using at most $4 \cdot \Delta^{\log_3 2} \cdot \log_2 n$ colours.
+\begin{theorem}
+\label{thm4}
+There is a randomized polynomial time algorithm
+that colours at least $n/2$ nodes with at most $4 \cdot \Delta^{\log_3 2}$ colours.
+\end{theorem}
+\begin{proof}
+We use semidefinite programming.
+For each $i \in V$, we will have a vector ${\bf v}_i \in \mathbb{R}^n$ where $n = |V|$.
+
+The feasible solutions are those where, for each $(i,j) \in E$,
+${\bf v}_i \circ {\bf v}_j = -1/2$.
+There is nothing in particular we want to minimize here,
+we just want a feasible solution to use in our algorithm.
+If you want to implement this using an SDP solver,
+you can simply have it minimize the constant 0 function.
+
+\begin{lemma}
+The SDP has a feasible solution if $G$ is 3-colourable.
+\end{lemma}
+
+\begin{proof}
+Say the colours are 0, 1, and 2, 
+and $\alpha(i) \in \{ 0,1,2 \}$ is the colour of $i \in V$.
+Let $\overline{{\bf v}_i} = 
+(\cos(\alpha(i) \cdot \frac{2\pi}{3}), \sin(\alpha(i) \cdot \frac{2\pi}{3}), 0, \ldots, 0)$ for every $i \in V$.
+So $\overline{{\bf v}_i} \circ \overline{{\bf v}_j} = \cos(2\pi/3) = -\frac{1}{2}$ for any edge $(i,j) \in E$ because $\alpha(i) \neq \alpha(j)$.
+\end{proof}
+
+Set $t = 2 + \log_3 \Delta$ and uniformly and independently sample $t$ random unit vectors ${\bf r}_1, \ldots, {\bf r}_t \in \mathbb R^n$.
+For $1 \le j \le t$ let
+\[ S_j = \{ i \in V : {\bf r}_j \circ \overline{{\bf v}_i} \ge 0 \}.\]
+
+For each $t$-dimensional boolean vector $(b_1, \ldots, b_t) = \underline{b}$,
+let $S_{\underline b}$ be the nodes $i$ such that,  for each $1 \le j \le t$,  $i \in S_j$ iff $b_j = 1$.
+Finally we prune these sets a bit: while some $(i,i') \in E$ has $i, i' \in S_{\underline{b}}$ for some $\underline{b}$,
+discard both $i$ and $i'$ from $S_{\underline{b}}$.
+
+Note that assigning colour $\underline{b}$ to each $i \in S_{\underline{b}}$ is a valid colouring of the nodes that were not discarded
+simply because no edge has both endpoints in the same $S_{\underline{b}}$ set.
+
+
+\begin{claim}
+\[
+\Pr\left[\displaystyle\sum\limits_{\underline b} | S_{\underline{b}} | \ge \frac{n}{2}\right] 
+\ge 
+\frac{1}{2}
+\]
+\end{claim}
+
+We prove this in a few steps. First, we show the probability that an edge $(i, i')$ has both $i, i'$ in the same set $S_{\underline b}$
+is small. Let $\theta = 2\pi/3$ denote the angle between ${\bf v}_i$ and ${\bf v}_{i'}$.
+Recall from previous lectures that for a random unit vector ${\bf r}$ we have that exactly one of ${\bf r} \circ {\bf v}_i$ and ${\bf r} \circ {\bf v}_{i'}$
+is negative is $\theta/\pi = 2/3$. That is, $\Pr[S_j \cap \{i,i'\} = 1] = 2/3$ from which we get
+
+\[
+\begin{array}{rcl}
+& & \Pr[i, i' \text{ in same } S_{\underline b}] \\
+& = & \displaystyle\prod\limits_{j=1}^{t} \Pr[|S_j \cap \{ i, i' \}| \neq 1] ~~~(\text{because the vectors } {\bf r}_j \text{ are sampled independently}) \\
+& = & (1/3)^t \\
+\end{array}
+\]
+
+We use this to bound the probability that $i$ is discarded.
+\[
+\begin{array}{rcl}
+\Pr[i, i' \text{ in same } S_{\underline b} \text{ for some neighbour $i'$ of $i$}]
+& \le & \displaystyle\sum\limits_{i' \in N_G(i)}
+        \Pr[(i,i') \text{ in same } S_b]\\
+& \le & \Delta \cdot \left( \frac{1}{3} \right)^t \\
+& =   & \Delta/9 \cdot 3^{- \log_3 \Delta} \\
+& =   & 1/9
+\end{array}
+\]
+The first inequality is by the union bound and the second is by the fact that every vertex has at most $\Delta$ neighbours.
+In other words, we have
+\[ \Pr[i \text{ not coloured}] \le \Pr[i, i' \text{ in same } S_{\underline b} \text{ for some neighbour $i'$ of $i$}] \le 1/9. \]
+
+We conclude by noting that $\text{E}[\# i \in V \text{ not coloured}] \le n/9$.
+So:
+\[
+\Pr[\# i \in V \text{ not coloured } \le n/2]
+\le
+\frac{\text{E}[\# \text{ not coloured}]}{n/2}
+\le
+\frac{2}{9}.
+\]
+The first inequality is justified by Markov's inequality.
+So, we will likely get the desired colouring from running this algorithm a few times;
+better still, we can easily check when we have succeeded in colouring at least $n/2$ nodes
+so we know exactly when to stop.
+
+To be precise, the probability that we have to iterate this process more than $n$ times is at most $(2/9)^n$, so with extremely high probability the algorithm
+runs in polynomial time.
+\end{proof}
+
+\section{Discussion}
+The algorithm that uses $O(\sqrt{n)}$ colours is an old algorithm by Wigderson~\cite{W83}. The improved algorithm that uses $O(n^{0.387})$ was given by Karger, Motwani, and Sudan~\cite{KMS94}. They actually obtain
+an even better algorithm that uses $\sim O(n^{1/4})$, which is also described in the Williamson and Shmoys text.
+The best algorithm so far is by Kawarabayashi and Thorup and uses $O(n^{0.19996})$ colours~\cite{KT14}. Obtaining an algorithm that uses $O(\log^c n)$ colours for some constant $c$
+or even $O(n^\epsilon)$ colours for any constant $\epsilon > 0$ is an interesting and important open problem.
+
+From the hardness perspective, unless P = NP any efficient algorithm that colours a 3-colourable graph must use at least 6 colours \cite{GK04,KLS00}.
+Under some still-unresolved complexity-theoretic conjecture (that is somewhat related to the Unique Games Conjecture),
+it is hard to colour a 3-colourable graph using any constant number of colours \cite{DMR09}.
+
+\section*{References}
+
+\begin{itemize}
+\item[DMR09]
+I.~Dinur, E.~Mossel, O.~Regev,
+Conditional hardness for approximate coloring,
+{\em SIAM Journal on Computing}, 39(3):843--873, 2009.
+
+\item[GK04]
+V.~Guruswami and S.~Khanna,
+On the hardness of 4-coloring a 3-colorable graph,
+
+\item[KMS94]
+D.~R.~Karger, R.~Motwani, and M.~Sudan,
+Approximate graph coloring by semidefinite programming,
+{\em Journal of the ACM}, 45(2):246--265, 1998.
+
+\item[GW05]
+K.~Kawarabayashi and M.~Thorup,
+Coloring 3-colorable graphs with $o(n^{1/5})$ colors,
+In Proceedings of Symposium on Theoretical Aspects of Computer Science, 2014.
+
+\item[KLS00]
+S.~Khanna, N.~Linial, and S.~Safra,
+On the hardness of approximating the chromatic number,
+{\em Combinatorica}, 20(3):393--415, 2000.
+
+\item[W83]
+A.~Wigderson,
+Improving the performance guarantee for graph coloring,
+{\em Journal of the ACM}, 30(4):729--735, 1983.
+\end{itemize}
+
+\end{document}

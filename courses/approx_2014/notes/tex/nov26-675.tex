@@ -1,0 +1,436 @@
+%\documentstyl{\rm E}[10pt,twoside]{article}
+%\documentstyl{\rm E}[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,algorithm,enumerate,ifthen,algorithmic,hyperref}
+
+
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{observation}{Observation}
+\newtheorem{remarka}{Remark} 
+
+\def\P{{\rm P}}
+\def\NP{{\rm NP}}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\cost}{{\rm cost}}
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{31}{Nov 26}{\textsc{Maximum Independent Set} Hardness}{Zachary Friggstad}{Zachary Friggstad}
+
+% **** YOUR NOTES GO HERE:
+\section{Constant-Factor Hardness}
+
+Our ultimate goal will be to show that there is some constant $\delta$ such that there is no $1/n^\delta$ approximation for \textsc{Maximum Independent Set}
+unless {\bf P} = {\bf NP} where $n$ is the number of nodes in the graph. We start by proving a weaker result, after one important definition.
+
+\begin{definition}\label{def:agree}
+Consider an $(r(n), q(n))$-restricted verifier $V$.
+For $b \in \{0,1\}^{r(n)}, y \in \{0,1\}^{q(n)}$ and a proof string $\pi$, say $(b,y)$ agrees with $\pi$ if $\pi_{i^b_j} = y_j$ for each $1 \leq j \leq q(n)$
+where $i^b_1, \ldots, i^b_{q(n)}$ are the indices of $\pi$ that will be queried when $V$ is supplied with random bit string $b$.
+
+For $b,b' \in \{0,1\}^{r(n)}, y,y' \in \{0,1\}^{q(n)}$, say that $(b,y)$ agrees with $(b',y')$ if there is some proof string $\pi$ such that both $(b,y)$ and $(b',y')$
+agree with $\pi$.
+\end{definition}
+
+In other words, we think of the tuple $(b,y)$ as being an actual assignment to the proof string bits that will be queried when $V$ is given random string $b$.
+Saying $(b,y)$ agrees with a proof string $\pi$ simply means that the contents of $\pi$ at the queried bits are exactly the bits in the $y$-vector.
+
+{\bf Important Observation}\\
+Note that if $S$ is a subset of pairs $(b,y)$ such that every two agree according to Definition \ref{def:agree}, then there is some proof string $\pi$ such that every $(b,i) \in S$ agrees with $\pi$. In particular, the string $\pi$
+defined by 
+\[ \pi_i = \left\{
+\begin{array}{rl}
+y_{i^b_j} & \text{if some } (b,y) \in S \text{ is such that } i^b_j = i \text{ for some } j \\
+0 & \text{otherwise }
+\end{array}
+\right.
+\]
+The first part of the definition of $\pi$ is independent of the choice $(b,y) \in S$ (if there is more than one) because no two $(b,y), (b',y') \in S$
+disagree on any bit of the proof. The value 0 in the second part of the definition is arbitrary.
+
+
+\begin{theorem}\label{thm:const_hard}
+For any $c > 1/2$, there is no $c$-approximation for \textsc{Maximum Independent Set} unless {\bf P} = {\bf NP}.
+\end{theorem}
+
+Recall that in assignment 1 you were asked to show that if there is an $\alpha$-approximation for some constant $\alpha$, then there is in fact a $\sqrt{\alpha}$-approximation.
+A corollary of Theorem \ref{thm:const_hard} is that there is no constant-factor approximation for the \textsc{Maximum Independent Set} problem unless {\bf P} = {\bf NP}, otherwise
+we could apply the above ``$\alpha \Rightarrow \sqrt\alpha$'' result a constant number of times to this constant-factor approximation to get a $c'$-approximation for some $c' > 1/2$.
+
+\begin{proof}
+Let $L \in {\bf NP}$ and, by the PCP Theorem, let $V$ be a $(r \cdot \log_2 n, q)$-restricted verifier with completeness 1 and soundness 1/2 for $L$ where $r,q$ are constants.
+
+In polynomial time, we will reduce an instance of the decision problem $x \in L?$ to a graph $G = (U,E)$ with $|U| = |x|^r \cdot 2^q$ such that:
+\begin{itemize}
+\item {\bf Completeness}: If $x \in L$ then $G$ has an independent set of size $|x|$.
+\item {\bf Soundness}: If $x \not\in L$, then the largest independent set of $G$ has size at most $|x|/2$.
+\end{itemize}
+This $|x|$ vs. $|x|/2$ hardness gap shows we cannot approximate \textsc{Maximum Independent Set} within any factor better than $1/2$.
+
+The reduction is quite simple. We let
+\[ U = \{v_{b,y} : b \in \{0,1\}^{r \cdot \log_2 |x|}, y \in \{0,1\}^q\}. \]
+Here, it is useful to associate $v_{b,y} \in U$ with the random bit string $b$ and $y = (y_1, y_2, \ldots, y_q)$ with a particular setting of the bits at positions
+$i^b_1, i^b_2, \ldots, i^b_q$ of the proof string that will be queried by verifier $V$ when supplied with random bit string $b$.
+
+Let $U_{good} \subseteq U$ be the nodes $v_{b,y}$ such that $V(x,b,\pi) = \textsc{accept}$ for some proof string $\pi$ that agrees with $(b,y)$.
+This is the same as saying $V(x,b,\pi) = \textsc{accept}$ for {\em any} proof string $\pi$ that agrees with $(b,y)$ because the computation of $V(x,b,\pi)$
+is not affected by the bits of $\pi$ it does not query.
+
+The edges of $G$ are defined as follows:
+\[ E = \{ (v_{b,y}, v_{b',y'}) : |\{v_{b,y}, v_{b',y'}\} \cap U_{good}| \leq 1 \text{ or } (b,y) \text{ does not agree with } (b',y')\}. \]
+Note that $|U| = |x|^r \cdot 2^q$ (as promised) which is polynomial in $|x|$. Furthermore, we can construct $E$ in polynomial time
+by simulating $V$ (in polynomial time) on each $(b,y)$ pair to see if $v_{b,y} \in U_{good}$. The predicate $(b,y)$ agrees with $(b',y')$ can also
+be checked efficiently, simply see if they try to assign different values to the same position of the proof string.
+
+~
+
+{\bf Completeness}\\
+We claim that $G$ has an independent set of size $|x|^r$. To see this, let $\overline{\pi}$ be a proof string such that $V(x,b,\pi) = \textsc{accept}$ for any
+random bit string $b$. Consider
+\[ W = \{v_{b,y} : (b,y) \text{ agrees with } \overline{\pi}\} \]
+Clearly for every $b$ there is precisely one $y$ such that $(b,y)$ agrees with $\overline{\pi}$, so $|W| = 2^{r \cdot \log_2 |x|} = |x|^r$.
+
+Furthermore, we claim that $W$ is an independent set. Consider any two $v_{b,y}, v_{b',y'} \in W$. Both are in $U_{good}$ and agree with each other
+because $V(x,b,\overline{\pi}) = V(x,b',\overline{\pi}) = \textsc{accept}$ and $\overline \pi$ agrees with both $(b,y)$ and $(b',y')$. So, $(v_{b,y}, v_{b',y'}) \not\in E$.
+
+~
+
+{\bf Soundness}\\
+Consider any independent set $W'$ of $G$. If $W' - U_{good} \neq \emptyset$ then $|W'| = 1$ because there is an edge between $v_{b,y}$ and every other vertex
+in $U$ if $v_{b,y} \not\in U_{good}$. So, we assume that $W' \subseteq U_{good}$.
+
+
+For each $b \in \{0,1\}^{r \cdot \log_2 n}$ there is at most one $y \in \{0,1\}^q$ such that $v_{b,y} \in W'$
+because $(b,y)$ does not agree with $(b,y')$ for any $y \neq y'$. Let
+\[ B_{W'} = \{b : v_{b,y} \in W' \text{ for some } y\}\]
+and note $|B_{W'}| = |W'|$.
+
+Now, any two $(b,y), (b',y')$ such that $v_{b,y}, v_{b',y'} \in W'$ must agree (because $W'$ is an independent set)
+so, by the important observation preceding the theorem statement, there is some proof string $\pi'$
+that agrees with every $(b,y)$ such that $v_{b,y} \in W'$.
+
+Let $B' = \{b : V(x,b,\pi') = \textsc{accept}\}$.
+We have $\Pr[V(x,b,\pi') = \textsc{accept}] \leq 1/2$ (when randomly choosing $b$), which means $|B'| \leq |x|^r/2$ (i.e. $B'$ consists of at most half of the possible
+random bit strings).
+
+Finally, we have $B_{W'} \subseteq B'$ because $W' \subseteq U_{good}$ (so every string in $B_{W'}$ causes $V$ to accept $\pi'$).
+This means
+\[ |W'| = |B_{W'}| \leq |B'| \leq |x|^r/2. \]
+\end{proof}
+
+\section*{Polynomial Hardness}
+We now focus on proving the stronger statement that there is no $1/n^\delta$-approximation for some constant $\delta > 0$.
+Our starting point is yet another alternative characterization of {\bf NP}.
+\begin{theorem}\label{thm:pcp_log}
+There are constants $r',q'$ such that ${\bf NP} = {\bf PCP}_{1, 1/n}(r' \cdot \log_2 n, q' \cdot \log_2 n)$.
+\end{theorem}
+We will prove this in the next section, but let's see how it can be used to get polynomial hardness for maximum independent set.
+\begin{theorem}\label{thm:poly_hard}
+There is a constant $\delta > 0$ such there is no approximation algorithm with approximation guarantee better than $1/n^\delta$
+unless {\bf P} = {\bf NP}.
+\end{theorem}
+\begin{proof}
+Start with the $(r'\cdot \log_2 n, q' \cdot \log_2 n)$-restricted verifier $V'$ for a language $L$ in {\bf NP}
+with completeness 1 and soundness $1/n$ (as promised by Theorem \ref{thm:pcp_log}).
+
+From here, use the exact same reduction as in the proof of Theorem \ref{thm:const_hard} to get a graph $G = (U,E)$
+where $U = \{v_{b,y} : b \in \{0,1\}^{r' \cdot \log_2 n}, y \in \{0,1\}^{q' \cdot \log_2 n}\}$ and
+\[ E = \{ (v_{b,y}, v_{b',y'}) : |\{v_{b,y}, v_{b',y'}\} \cap U_{good}| \leq 1 \text{ or } (b,y) \text{ does not agree with } (b',y')\}. \]
+In this case, we have $|U| = 2^{r' \cdot \log_2 |x|} \cdot 2^{q' \cdot \log_2 |x|} = |x|^{r'+q'}$, which is polynomial in $|x|$.
+Overall, the construction of this graph $G$ still takes ${\rm poly}(|x|)$ time.
+
+We sketch the essential differences in the analysis between this reduction and the reduction in Theorem \ref{thm:const_hard}.
+
+~
+
+{\bf Completeness}\\
+Defining $W$ in the same way again yields an independent set of size $|x|^r$.
+
+~
+
+{\bf Soundness}\\
+For any independent set $W'$, we define $B_{W'}$ and $B'$ as in the proof of Theorem \ref{thm:const_hard}.
+The main difference is that $|B'|$ is only a $1/|x|$-fraction of all possible random bit strings because the soundness
+in the verifier $V'$ is the much smaller value $1/|x|$. This allows us to conclude the stronger statement
+\[ |W'| = |B_{W'}| \leq |B'| \leq |x|^r / |x| = |x|^{r-1}. \]
+
+~
+
+{\bf Putting It Together}\\
+This introduces an $|x|^r$ vs. $|x|^{r-1}$ gap, so there is no $c$approximation for any $c > |x|^{r-1} / |x|^r = 1/|x|$.
+However, we want to state this hardness in terms of the new graph $G$, which has $n := |U| = |x|^{r' + q'}$ vertices.
+Let $\delta = 1/(r'+q')$ and note that $\delta$ is a constant. Then $|x| = n^\delta$, so we cannot approximate
+\textsc{Maximum Independent Set} better than $1/n^\delta$ for this constant $\delta$.
+\end{proof}
+
+\section{Using Expanders to Amplify Hardness}
+
+In this section, we prove Theorem \ref{thm:pcp_log}. Actually, we only prove the following
+direction.
+\begin{theorem} \label{thm:one_dir}
+For some constants $q',r'$, we have ${\bf NP} \subseteq {\bf PCP}_{1,1/n}(r' \cdot \log_2 n, q' \cdot \log_2 n)$.
+\end{theorem}
+The other direction is simple and is just briefly sketched here. Since the number of queried bits is $O(\log n)$, then
+we can still use such a verifier to produce, in polynomial time, an instance of \textsc{SAT}
+that is satisfiable in the completeness case and is not satisfiable in the soundness case using essentially the same reduction
+from the PCP Theorem to an instance of \textsc{Max}-q\textsc{SAT} from the last lecture. This gives a poly-time reduction
+from any language $L \in{\bf PCP}_{1,1/n}(r' \cdot \log_2 n, q' \cdot \log_2 n)$ to \textsc{SAT}, so $L \in {\bf NP}$.
+
+Before proving Theorem \ref{thm:one_dir}, we briefly discuss its intuition. If we have a verifier as in the PCP Theorem, we can reduce
+the soundness from $1/2$ to $1/n$ simply by executing $\log_2 n$ sequential repetitions of $V$ on the supplied proof $\pi$, rejecting
+if even one repetition caused $V$ to reject. Here, we use a new sequence of $r \cdot \log_2 n$ random bits.
+
+In the completeness case, $V$ accepts some $\pi$ with probability 1 so this same $\pi$ will cause $V$ to accept in each of these $\log_2 n$ repetitions.
+In the soundness case, $V$ accepts any $\pi$ only with probability at most 1/2 so $k := \log_2 n$ sequential iterations will have all runs accepting $\pi$
+with probability only $1/2^k = 1/n$. This is almost what we need, as the number of queried bits will be $q \cdot k = q \cdot \log_2 n$.
+
+Unfortunately, running the reduction in Theorem \ref{thm:poly_hard} from a verifier that reads $\Theta(\log^2 n)$ random bits will produce a graph $G = (U,E)$
+with $|U| = |x|^{\Theta(\log^2 |x|)} = |x|^{\Theta(\log |x|)}$ which is not a polynomial-time reduction! To reduce the number of random bits to only logarithmic while maintaining
+$1/n$ soundness requires one additional tool.
+
+\begin{theorem}[and Definition]\label{thm:exp}
+There is some constant $d$ such that for every $n$, there is graph $G_n = (U_n, E_n)$ (with, perhaps, parallel edges) such that
+\begin{itemize}
+\item Every vertex of $G_n$ has degree exactly $d$.
+\item For every $S \subseteq U_n$ with $|S| \leq n/2$, $|\delta(S)| \geq |S|$.
+\end{itemize}
+Furthermore, $G_n$ can be constructed in ${\rm poly}(n)$-time.
+\end{theorem}
+Such graphs are called {\em expander graphs} (see \cite{HLW06} for a more general definition).
+
+These are rather remarkable graphs. One one hand they are very sparse since each vertex has constant degree. On the other hand, they are very well connected
+in the sense that in each cut of the graph where $S$ is the smaller side, the number of edges crossing $S$ is a constant fraction of the number of edges contained in $S$.
+In some sense, this means a random walk cannot stay contained in a small set $S$ for very long.
+
+Let's formalize this. Say that a {\em length $k$} random walk in a graph $G$ is a sequence of nodes $v_1, v_1, \ldots, v_k$ generated according to the following random process.
+\begin{itemize}
+\item The first vertex $v_1$ is chosen uniformly at random from the nodes of $G$.
+\item Iteratively for each $2 \leq i \leq k$, we choose $v_i$ uniformly at random from the neighbours of $v_{i-1}$.
+\end{itemize}
+
+A random walk in an expander has nice properties that seem similar to simply independently sampling each $v_i$ from the set of all nodes.
+That is, if $|S| \leq n/2$ then randomly choosing the $v_i$ uniformly among all nodes (not just neighbours of the previous nodes) will have all $v_i \in S$ with probability
+at most $1/2^k$. In an expander, since a constant-fraction of the edges with an endpoint in $S$ leave $S$ then one would hope that we would see similar bounds on the probability
+that a random walk stays in $S$. We do.
+
+\begin{theorem}[Expander Walks]\label{thm:walk}
+Consider a random walk $v_1, \ldots, v_k$ in one of the $G_n$ expander graphs defined above. For any subset $S \subseteq U_n$ with $|S| \leq n/2$, we have
+\[ \Pr[v_i \in S \text{ for each } 1 \leq i \leq k] \leq 2^{-k/c} \]
+where $c$ is some universal constant.
+\end{theorem}
+
+Expander walks are precisely what we need. We will ``overlay'' an expander on the set of random bit strings and perform an random walk of length $c \cdot \log_2 n$ in this graph, running $V$ with
+every random bit string/vertex we see. This will query $O(\log n)$ positions of the proof string $O(1)$ for each of the $O(\log n)$ random bit strings seen, it will stay within the ``bad'' set of accepting
+random bit strings with probability at most $1/n$ in the soundness case, but the number of random bits required to do this walk is only $O(\log n)$ as opposed to $O(\log^2 n)$ because each step after
+sampling the first vertex $v_1$ requires only $\log_2 d$ bits.
+
+~
+
+\begin{pproof}{Theorem \ref{thm:one_dir}}
+Let $L$ be a language in {\bf NP}. By the PCP Theorem, there is an $(r \cdot \log_2 n, q)$-restricted verifier $V$ for $L$ with completeness $1$ and soundness $1/2$ where $r,q$ are constants.
+We use $V$ to get an $(r' \cdot \log_2 n, q' \cdot \log_2 n)$-restricted verifier $V'$ for $L$ with completeness $1$ and soundness $1/n$ where $r',q'$ are constants.
+
+Let $N = |x|^r$ be the number of possible random bit strings of length $r \cdot \log_2 |x|$. Construct the expander graph $G_N = (U_N, E_N)$ from Theorem \ref{thm:exp}, which can be done
+in ${\rm poly}(|x|)$ time. We identify $U_N$ with the set $\{0,1\}^{r \cdot \log_2 |x|}$ in any arbitrary way, so it is useful to think of $U_N$ as the set of possible random bit strings of length $r \cdot \log_2 |x|$.
+
+Let $c$ be the constant from Theorem \ref{thm:walk} and let $k = c \cdot \log_2 |x|$. Our final verifier $V'$ simply runs the verifier $V$ with $k$ different random bit strings.
+But the random bit strings are not chosen independently in each run.
+Rather, we let $b_1, \ldots, b_k \in U_N$ be random bit strings that we construct from a length $k$ random walk in $G_N$: choose $b_1 \in U_N$ uniformly at random and then for each $i \geq 2$ we
+choose $b_i$ randomly among the $d$ neighbours of $b_{i-1}$.
+
+Verifier $V'$ accepts the proof $\pi$ of the statement $x \in L$ if and only if $V(x,b_i,\pi) = \text{accept}$ for each $1 \leq i \leq k$.
+
+~
+
+{\bf Completeness}\\
+If $x \in L$, then there is some $\pi$ such that $V(x,b,\pi) = \textsc{accept}$ for every random bit string $b$. Then with this same proof string $\pi$, we will have
+$V(x,b_i,\pi)$ for any sequence of random bit strings $b_1, \ldots, b_k$ generated by the random walk on $G_N$, so $V'$ accepts $\pi$ with probability 1.
+
+~
+
+{\bf Soundness}\\
+Consider any proof string $\pi$ and let $U_{bad} = \{b \in U_N : V(x,b,\pi) = \textsc{accept}\}$. By the soundness of $V$, $|U_{bad}| \leq |U_N|/2$.
+By Theorem \ref{thm:walk}, the probability that $b_i \in U_{bad}$ for each $b_i$ generated in length $k$ random walk is at most $2^{-k/c} = 1/|x|$.
+That is, $V'$ accepts $\pi$ with probability at most $1/|x|$.
+
+~
+
+{\bf Size of the Parameters}\\
+The total number of bits of $\pi$ that are queries is exactly $k \cdot q = c \cdot q \cdot \log_2 |x|$, so we let $q' = c \cdot q$ which is a constant.
+The random walk can be generated using only $O(\log |x|)$ random bits. In particular, $r \cdot \log_2 |x|$ random bits are used to sample the first
+vertex/bit string $b_1$. Then since $b_i$ is a random neighbour of $b_{i-1}$ for $i \geq 2$, we can sample $b_i$ given $b_{i-1}$ using only $\log_2 d$ bits.
+Overall, the number of bits used is at most $r \cdot \log_2 n + (k-1) \cdot \log_2 d \leq (r + c \cdot \log_2 d) \cdot \log_2 n$ so we let $r' = r + c \cdot \log_2 n$
+which is also constant.
+
+We have just shown $V'$ is an $(r' \cdot \log_2 n, q' \cdot \log_2 n)$-restricted verifier for $L$ with completeness 1 and soundness $1/n$.
+Also, it is easy to see that $V'$ runs in time ${\rm poly}(|x|)$.
+Therefore, $L \in {\bf PCP}_{1,1/n}(r' \cdot \log_2 n, q' \cdot \log_2 n)$.
+\end{pproof}
+
+\section{Discussion}
+The first inapproximability results for the \textsc{Maximum Independent Set} problem predate the PCP theorem~\cite{F+91}.
+H{\aa}stad shows a much stronger result, for any constant $\epsilon > 0$ there is no $1/n^{1-\epsilon}$-approximation unless {\bf NP} = {\bf ZPP}~\cite{H99}
+({\bf ZPP} is the class of languages that can be decided with a randomized algorithm has polynomial {\em expected} running time and always returns the correct solution).
+This was refined by Zuckerman, who proved the same hardness bound under the more standard assumption {\bf P} $\neq$ {\bf NP}~\cite{Z07}.
+Under even stronger (but still plausible) assumptions, Khot and Ponnuswami show that in fact it is hard to approximate better than $(2^{{\log^{3/4 + \epsilon'}(n)}})/n$ for any
+constant $\epsilon' > 0$, which is asymptotically smaller than $1/n^{1-\epsilon}$ for any constant $\epsilon > 0$.
+
+On the positive side, Feige showed that we can approximate the \textsc{Maximum Independent Set} problem within a factor of $\Omega(\log^3 n / (n \cdot (\log\log n)^2))$~\cite{F04},
+which is slightly better than the trivial $1/n$-approximation that outputs a single vertex.
+
+As suggested by these notes, expander graphs are very useful in proving hardness-of-approximation results. In fact, they play a pivotal role in Dinur's simplified proof of the PCP Theorem
+itself~\cite{D07}. An excellent introduction can be found in an article by Hoory, Linial, and Wigderson~\cite{HLW06}, and also in the text by Arora and Barak.
+
+\section*{References}
+
+\begin{itemize}
+\item[D07]
+I.~Dinur,
+The PCP theorem by gap amplification,
+Journal of the ACM, 54(3):12, 2007.
+
+\item[F04]
+U.~Feige,
+Approximating maximum clique by removing subgraphs,
+SIAM Journal on Discrete Mathematics, 18(2):219--225, 2004.
+
+\item[F+91]
+U.~Feige, S.~Goldwasser, L.~Lov\'{a}sz, S.~Safra, and M.~Szegedy,
+Approximating clique is almost NP-complete,
+In Proceedings of FOCS, 1991.
+
+\item[H99]
+J.~H{\aa}stad,
+Clique is hard to approximate within $n^{1-\epsilon}$,
+Acta Mathematica, 182:105--142, 1999.
+
+\item[HLW06]
+S.~Hoory, N.~Linial, and A.~Wigderson,
+Expander graphs and their applications,
+Bulletin of the American Mathematical Society, 43:439--561, 2006.
+
+\item[Z07]
+D.~Zuckerman,
+Linear degree extractors and the inapproximability of max clique and chromatic number,
+Theory of Computing, 3:103--128, 2007.
+
+\end{itemize}
+
+\end{document}

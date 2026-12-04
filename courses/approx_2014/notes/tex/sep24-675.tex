@@ -1,0 +1,324 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{10}{Sep 24}{\textsc{Knapsack} and \textsc{MAX SAT}}{Zachary Friggstad}{Nikos Fasarakis-Hilliard}
+
+
+\section{LP relaxation for the \textsc{Knapsack} Problem}
+
+We formulate the \textsc{Knapsack} problem as an integer program and consider the quality of its LP relaxation. The \textsc{Knapsack} problem was previously introduced in 
+Lecture 6.
+\begin{definition}
+In the \textsc{Knapsack} problem, we are given a set of items,
+$I = \{1,\ldots,n\}$, each with a weight $w_i \geq 0$,
+and a value $v_i \geq 0$. We are also given a weight capacity
+$C \geq 0$. The goal is to find a maximum-value subset 
+$X \subseteq I$ with $\sum_{i \in X} w_i \leq C.$
+\end{definition}
+
+We can formulate the problem as the following integer program, in which variable $x_i \in \{0,1\}$ for each $i \in I$, indicates whether item $i$ is chosen to be in the solution or not:
+\begin{align}
+\text{maximize:} & ~~\sum_{i \in I} v_i x_i \tag{{\bf KP-IP}} \label{ip:primal}\\
+\text{subject to:} & ~~\sum_{i \in I} w_i x_i \leq C,  \label{cnst1} \\
+& ~~x_i \in \{0,1\}, ~\text{for each } i \in I. \label{cnst2}
+\end{align}
+
+Constraint (\ref{cnst1}) ensures the total weight does not exceed the capacity and constraints (\ref{cnst2}) restrict variables $x_i$ to be binary. 
+We obtain a linear programming relaxation for problem \ref{ip:primal} by replacing the constraints $x_i \in \{0,1\}$ with linear constraints $0 \leq x_i \leq 1, ~\text{for each } i \in I$:
+\begin{align}
+\text{maximize:} & ~~\sum_{i \in I} v_i x_i \tag{{\bf KP-LP}} \label{lp:primal}\\
+\text{subject to:} & ~~\sum_{i \in I} w_i x_i \leq C,  \label{cnst3} \\
+& ~~x_i \in [0,1], ~\text{for each } i \in I. \label{cnst4}
+\end{align}
+
+This is a relaxation of problem \ref{ip:primal} in the sense that the set of feasible solutions of problem \ref{lp:primal} is a superset of the feasible solutions to problem \ref{ip:primal}. 
+
+The integrality gap of \ref{lp:primal} can be very bad. For example, suppose the \textsc{Knapsack} instance consisted of a single item $I = \{i\}$ with $v_i = w_i = 2$
+for some large value $D$. Furthermore, suppose the capacity $C$ was only 1. The the optimum integer solution is 0 since nothing fits, yet the optimum LP solution has $x_i = 1/2$ with value
+$v_i / 2 = 1$.
+
+The problem is that $i$ did not fit on its own. We will discard such items and now assume $w_i \leq C$ for each item $i$. Clearly the optimum integer solution is the same since none of the discarded
+items fit on their own. We will show the integrality gap is at least $1/2$ under this assumption. There are quite a few ways to do this; we will use the properties of extreme points.
+
+\subsection*{Extreme point characterization}
+In Lecture 9 it was shown that there is an optimum solution that is also an extreme point for any linear program that included all nonegativity constraints $\mathbf{x} \geq 0$.
+So, let $\mathbf{x}^*$ be an optimum solution that is also an extreme point and let $\mathbf{A[x^*]}$ be the matrix of tight constraints.
+Also recall that we saw that the rank of $\mathbf{A[x^*]}$ is equal to the number of variables. In this case, $\mathbf{A[x^*]} = n$.
+
+Let $A = \{i \in I: x_i^* = 1\}$ denote the set of items that are ``fully selected'' by $\mathbf{x^*}$
+$B = \{i \in I: 0 < x_i^* < 1\}$ denote the set of items that are ``fractionally selected'' by $\mathbf{x^*}$.
+
+In fact, $B$ is a very small set.
+\begin{claim}\label{claim: claim1}
+$|B| \leq 1$
+\end{claim}
+\begin{proof}
+Since rank($\mathbf{A[x^*]}$)
+= $n$, then there are at least $n$
+tight constraints. Therefore, there are at least $n-1$
+tight constraints of the form $0 \leq x_i^*$ or $x_i^* \leq 1$. Since we cannot have both $x_i^*=0$ and $x_i^*=1$ for any $i \in I$, then for at least $n-1$ items $i$, $x_i^*=0$ or $x_i^*=1$. 
+\end{proof}
+
+\begin{theorem}
+Both $A$ and $B$ are feasible and at least one of them has value at least $OPT_{\text{LP}}/2$.
+\end{theorem}
+\begin{proof}
+To see $A$ is feasible:
+\begin{align}
+\sum_{i \in A}w_i = \sum_{i \in A}w_i x_i^* \leq \sum_{i \in I}w_i x_i^* \leq C.
+\end{align}
+In addition, $B$ is feasible by Claim \ref{claim: claim1}: $\lvert B \rvert \leq 1$ and $w_i \leq C$ for each $i \in I$. 
+
+Also,
+\begin{align}
+v(A) + v(B) &\geq \sum_{i \in A} v_i x_i^* + \sum_{i \in B} v_i x_i^* \nonumber \\
+&= \sum_{i \in I} v_i x_i^* = \text{OPT}_{\text{LP}}.
+\end{align}
+Therefore, either $v(A)$ or $v(B)$ is at least $\text{OPT}_{\text{LP}}/2$.
+
+\end{proof}
+
+In other words, if we have $w_i \leq C$ for each item $i \in I$ then the integrality gap of \ref{lp:primal} is at least $\frac{1}{2}$.
+
+\section{The \textsc{MAX SAT} problem}
+
+In the maximum satisfiability problem (\textsc{MAX SAT}), we are given clauses $C_1, C_2, \ldots, C_m$, 
+each a disjunction of literals over variables $x_1, x_2, \ldots, x_n$ (e.g. $x_1\vee \bar{x}_2\vee x_3$). Each of the variables $x_i$ may be set to either true of false. The objective of the problem is to find a truth assignment that satisfies the maximum possible number of clauses.
+
+To formulate \textsc{MAX SAT} as a linear program, we will use two sets of variables:
+\begin{itemize}
+\item $z_i \in \{0,1\} \equiv$ ``Is $x_i$ set to true?''
+\item $y_C \in \{0,1\} \equiv$ ``Is clause $C$ satisfied?''
+\end{itemize}
+For a clause $C$, we say $x_i \in C$ to mean variable $i$ appears positively as a literal in $C$ and $\bar{x}_i \in C$ to mean variable $i$ appears negatively in $C$.
+For example, if $C = x_1\vee \bar{x}_2\vee x_3$ then we say $x_1, x_3 \in C$ and $\bar{x}_2 \in C$.
+
+The following is an LP relaxation for \textsc{MAX SAT}:
+\begin{align}
+\text{maximize:} & ~~\sum_{C} y_C \tag{{\bf MS-LP}} \label{lp:MAX SAT}\\
+\text{subject to:} & ~~y_C \leq \sum_{i: x_i \in C} z_i + 
+\sum_{i: \bar{x}_i \in C} (1-z_i), ~\text{for each clause } C,  \label{cnst5} \\
+&~~z_i,y_C \in [0,1], ~~\text{for each clause } C \text{ and each variable } x_i \label{cnst6}
+\end{align}
+This is a relaxation in the sense that in any $\{0,1\}$-integer solution, we can only have $y_C = 1$ (i.e. clause $C$ is satisfied) if at least one of the literals appearing in $C$
+is true under the corresponding $\{0,1\}$ assignment to the $z_i$ variables. Conversely, any truth assignment to the $x_i$ variables corresponds to a $\{0,1\}$-assignment
+to the variables of \ref{lp:MAX SAT} where we may set $y_C = 1$ if and only if $C$ under this truth assignment. In particular, $OPT_{\text{LP}} \geq OPT$.
+
+\subsection*{Algorithm}
+Let ($\mathbf{y}^*,\mathbf{z}^*$) be an optimum LP solution. Then:
+\begin{align*}
+\text{Set } x_i \text{ to } 
+\left\{ 
+        \begin{array}{lcl}
+        \text{TRUE ~with probability } z_i^*, \\
+        \text{FALSE with probability } 1-z_i^*.
+        \end{array}
+      \right.
+\end{align*}
+
+We prove the following claim:
+\begin{claim}\label{claim: claim2}
+For any clause $C$ with, say, $k$ literals, $\Pr[C \text{ is satisfied }]
+\geq \Big(1 -\big( 1-\frac{1}{k}\big)^k \Big) \cdot y_C^*$.
+\end{claim}
+\begin{proof}
+Instead of computing $\Pr[C \text{ is satisfied }]$, we will compute $\Pr[C \text{ is not satisfied }]$.
+\begin{align}
+\Pr[C \text{ is not satisfied }]
+&\overset{(a)}{=} \underset{x_i \in C}{\prod} (1-z_i^*) \underset{\bar{x}_i \in C}{\prod} z_i^* 
+\nonumber \\
+&\overset{(b)}{\leq} \left( \frac{\underset{x_i \in C}{\sum}(1-z_i^*) + \underset{\bar{x}_i \in C}{\sum}z_i^* }{k} \right)^k
+\nonumber \\
+&= \left( \frac{k-\underset{x_i \in C}{\sum}z_i^* + \underset{\bar{x}_i \in C}{\sum}(1-z_i^*) }{k} \right)^k
+\nonumber \\
+&\overset{(c)}{\leq} \left(1- \frac{y_C^*}{k} \right)^k,
+\end{align}
+where
+\begin{itemize}
+\item[(a)] follows since $x_i$'s are sampled independently.
+\item[(b)] follows from the Arithmetic-Geometric Mean Inequality: for $a_1, \ldots, a_k \geq 0$ we have $\left(\prod_i a_i\right)^{1/k} \leq \frac{1}{k} \cdot \sum_i a_i$.
+\item[(c)] follows from constraint \eqref{cnst5} in \ref{lp:MAX SAT}.
+\end{itemize}
+
+It follows that:
+\begin{align}
+\Pr[C \text{ is satisfied }] = 1 - \Pr[C \text{ is not satisfied }] \geq 
+1- \left(1- \frac{y_C^*}{k} \right)^k.
+\end{align}
+Now consider the function $g(w) \triangleq 1- \left(1- \frac{w}{k} \right)^k$ on $[0,1]$.
+Then, it can be shown that $g(w)$ is \emph{concave} on $[0,1]$ (recall $k \geq 1$). 
+For any function that is concave on $[0,1]$, the graph of $g$ lies above the line segment joining two points 
+$\big(0,g(0)\big)$ and $\big(1,g(1)\big)$, i.e.:
+\begin{align}
+g\big(t) \geq (1-t) \cdot g(0) + t\cdot g(1), ~\text{for all } t \in [0,1]. 
+\end{align}
+For $t = y_C^* \in [0,1]$, we see
+\begin{align}
+\Pr[C \text{ is satisfied }] \geq g(y_C^*) \geq 
+\Big(1- \big(1- \frac{1}{k} \big)^k \Big)\cdot y_C^*.
+\end{align}
+\end{proof}
+
+\begin{theorem}
+The expected number of satisfied clauses is at least $\left(1-\frac{1}{e} \right)\text{OPT}_{\text{LP}}\geq \left(1-\frac{1}{e} \right)\text{OPT}.$
+\end{theorem}
+\begin{proof}
+First note that $\left(1 - 1/k\right)^k \leq 1/e$ for any $k \geq 1$ where $e \approx 2.718$ is the base of the natural logarithm.
+
+Then,
+\begin{align}
+\rm{E}[\# \text{ satisfied clauses}] 
+&= \underset{C}{\sum}\Pr[C \text{ is satisfied}] 
+\nonumber \\
+&\geq \left(1 - \frac{1}{e}\right) \cdot 
+\underset{C}{\sum} y_C^* &\text{\big(Follows from Claim \ref{claim: claim2} and $(1 - 1/k)^k \leq 1/e$ \big)}
+\nonumber \\ 
+&= \Big(1- \frac{1}{e}\Big) \cdot
+\text{OPT}_{\text{LP}}
+\nonumber \\
+&\geq \Big(1- \frac{1}{e}\Big) \cdot
+\text{OPT}.
+\end{align}
+
+\end{proof}
+
+What we have just shown is that our randomized rounding algorithm finds, in expectation, at least $(1-1/e) \cdot OPT_{\text{LP}} > 0.632 \cdot OPT$ clauses.
+This may be viewed as a slightly weak statement because this is only in expectation (i.e. not guaranteed to happen).
+
+Section 5.2 of the Williamson and Shmoys text presents a technique that can be adapted to ``derandomize'' this algorithm. In particular,
+this yields a deterministic, polynomial time algorithm that rounds an optimal LP solution to satisfy at least $(1-1/e) \cdot OPT_{\text{LP}}$ constraints.
+
+Even without this derandomization, this still provides a bound on the integrality gap. That is, since the expected number of clauses is at least $(1 - 1/e) \cdot OPT_{\text{LP}}$,
+then there must be {\em some} solution that satisfies at least this many clauses. At any rate, in this class we will be happy with randomized approximation algorithms that find a solution
+whose {\em expected} cost or value is within some bound of the optimum.
+
+Finally, note that this rounding algorithm favours small clauses. That is, $1 - (1-1/k)^k$ is larger for small $k$. Next lecture, we will see an alternative algorithm for \textsc{MAX SAT}
+that favours large clauses. The worst-case ratio of this algorithm will only be $1/2$, but running these two algorithms and taking the better of the two solutions will be a 3/4-approximation, which
+is better than both $1-1/e$ and $1/2$.
+\end{document}

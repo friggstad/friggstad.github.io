@@ -1,0 +1,580 @@
+%\documentstyl{\rm E}[10pt,twoside]{article}
+%\documentstyl{\rm E}[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,algorithm,enumerate,ifthen,algorithmic,hyperref}
+\usepackage{graphicx}
+
+
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{observation}{Observation}
+\newtheorem{remarka}{Remark} 
+
+\def\P{{\rm P}}
+\def\NP{{\rm NP}}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\cost}{{\rm cost}}
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{32}{Dec 1 \& 3}{H{\aa}stad's \textsc{Max-2Lin(3)} Hardness}{Zachary Friggstad}{Zachary Friggstad}
+
+% **** YOUR NOTES GO HERE:
+\section{Hardness of \textsc{Max-2Lin(3)}}
+
+Our final lectures cover the hardness of \textsc{Max-2Lin(3)}, in which we are given linear constraints over integers modulo 2
+where each constraint only involves three variables. Naturally, the goal is to satisfy as many constraints as possible.
+
+------------------------------------------------------------------------------------------------------------------------------------------------\\
+{\bf New Notation}\\
+We will be talking a lot about bits and boolean functions. In our discussion, we will adopt the following (seeming unusual) convention. Bits are represented by the
+real numbers $-1$ or $+1$ with the notion that $-1 \equiv \textsc{True}$ and $1 \equiv \textsc{False}$. An $n$-bit boolean function is a mapping $f : \{-1,+1\}^n \rightarrow \{-1,+1\}$.\\
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+\begin{definition}[redefinition]
+In \textsc{Max-2Lin(3)}, we are given variables over the real values $\{-1,+1\}$ and a number of constraints of the form $x_i \cdot x_j \cdot x_k = 1$ or
+$x_i \cdot x_j \cdot x_k = -1$. Furthermore, each constraint $C$ comes with a weight $w_C \geq 0$ such that $\sum_C w_C = 1$.
+The goal is to assign a $\{-1, +1\}$ value to each variable to maximize the total weight of satisfied constraints.
+\end{definition}
+
+\begin{theorem}{H{\aa}stad \cite{H01}}\label{thm:hastad}
+For any constant $\epsilon > 0$ and any language $L \in {\bf NP}$, there is a reduction from a instance $x$ of the decision problem $x \in L?$ to \textsc{Max-2Lin(3)}
+such that:
+\begin{itemize}
+\item {\bf Completeness}: If $x \in L$, then at least a $(1-\epsilon)$-weight of the constraints can be satisfied.
+\item {\bf Soundness}: If $x \not\in L$, then at most a $(1/2 + \epsilon)$-weight of the constraints can be satisfied.
+\end{itemize}
+\end{theorem}
+
+This is the first time we will see a hardness reduction from the PCP Theorem to a constraint satisfaction problem that does not have perfect completeness.
+This is necessary: using Gaussian elimination we can determine if {\bf all} constraints
+can be satisfied in polynomial time by solving the system of linear equations when viewing the problem under the original ``integers mod 2'' perspective.
+So, any hardness reduction must have imperfect completeness. Given this, Theorem \ref{thm:hastad} is essentially the best possible because a random assignment
+satisfies half of the total weight of the constraints in expectation.
+
+\subsection{Preliminaries}
+\begin{definition}
+A boolean function $f : \{-1,+1\}^{n} \rightarrow \{-1,+1\}$ is {\em folded} if $f(-{\bf z}) = -f({\bf z})$ for each ${\bf z} \in \{-1,+1\}^{n}$.
+\end{definition}
+Note that a folded boolean function $f$ on $n$ bits can be completely described using a $2^{n-1}$ bit string in the following way. Say the bit string records the value
+of $f({\bf z})$ explicitly for all ${\bf z} \in \{-1,+1\}^{n}$ that have $z_1 = 1$. Then we can compute any $f({\bf z})$ value by querying this bit string once, either with ${\bf z}$
+if $z_1 = 1$ or by computing $-f(-{\bf z})$ with one query to the bit string if $z_1 = -1$.
+
+Call this string the {\bf compact representation} of the folded function $f$.
+
+\subsection{The Reduction}
+For an appropriate constant $\delta > 0$ that we will describe later,
+we first reduce an instance $x$ of the decision problem  $x \in L?$ to \textsc{Set Cover} with soundness $\delta \cdot |E|$ (so use $\ell = \log_2 1/\delta$).
+This gives us a regular graph $G = (V ; E)$ with sides $V_L, V_R$, a set of labels $\Sigma$, and constraints $\pi_e, e \in E$.
+Since $\delta$ will be chosen to be a constant, then the reduction takes polynomial time and $\Sigma$ has constant size.
+
+There are $|V| \cdot 2^{|\Sigma|-1}$ variables in the \textsc{Max-2Lin(3)} instance we construct which will be viewed in the following way. For each $w \in V$, there are
+$2^{|\Sigma|-1}$ variables that we interpret as the compact representation of a folded function $f_w : \{-1,+1\}^\Sigma \rightarrow \{-1,+1\}$. In this way, a setting of particular $\{-1,+1\}$
+values to the variables gives us one folded function for each $w \in V$.
+
+Now for the constraints.
+For two different ${\bf y,z}\in \{-1,+1\}^n$ we let ${\bf y} \cdot {\bf z} \in \{-1,+1\}^n$
+be the bit string whose $i$'th coordinate is $y_i \cdot z_i$.
+Also, for a constraint $\pi_e$ and some ${\bf y} \in \{-1, +1\}^{\Sigma}$ we let $\pi^{-1}_e({\bf y}) \in \{-1, +1\}$ be the bit string where entry $s$ is ${\bf y}_{\pi_e(s)}$.
+In other words, $\pi^{-1}_e({\bf y})$ is simply the unique bit string ${\bf y'}$ such that $y'_{\pi(s)} = y_s$ for each $s \in \Sigma$. It is helpful to think of $\pi^{-1}_e({\bf y})$
+as the {\em preimage} bit string of ${\bf y}$. See Figure \ref{fig:pre} for an illustration.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[scale=0.9]{preimage.pdf}
+\caption{Illustration of the construction of $\pi^{-1}_e({\bf y})$ for an edge $e = (u,v)$.
+The small nodes on each side represent labels in $\Sigma$ and the arrows between them represent the mapping $\pi_e$. A specific ${\bf y} \in \{-1,+1\}^\Sigma$
+is given on the right, and the bits of $\pi^{-1}_e({\bf y})$ on the left are simply the corresponding bits of ${\bf y}$ when following the $\pi_e$ mapping.}
+\label{fig:pre}
+\end{figure}
+
+Algorithm \ref{alg:sample} describes the reduction in a somewhat unusual manner. Really, it simply samples a single constraint according
+to a particular distribution. In the {\em real} reduction, a constraint $C$ is included with weight $w_C$ equal to the probability
+that $C$ is sampled by Algorithm \ref{alg:sample}. It is a simple exercise to see this can be computed in polynomial time
+(recalling that $|\Sigma|$ is a constant).
+\begin{algorithm*}
+\caption{Sampling a single constraint.}
+\label{alg:sample}
+\begin{algorithmic}
+\STATE Sample an edge $e = (u,v) \in E$ uniformly at random.
+\STATE Sample ${\bf x}, {\bf y} \in \{-1,+1\}^{\Sigma}$ independently and uniformly at random.
+\STATE Sample ${\bf z} \in \{-1,+1\}^{\Sigma}$ by setting $z_i = +1$ with probability $1-\epsilon$ and $z_i = -1$ with probability $\epsilon$.
+\STATE {\bf output} the constraint $f_u({\bf x}) \cdot f_v({\bf y}) \cdot f_u({\bf x} \cdot {\bf z} \cdot \pi^{-1}_e({\bf y}))$
+\end{algorithmic}	
+\end{algorithm*}
+
+In this algorithm, we call ${\bf z}$ an {\em $\epsilon$-noise} vector because multiplying any ${\bf w}$ by ${\bf z}$ is the same as flipping
+each entry of ${\bf w}$ with probability $\epsilon$. So, in particular, the term ${\bf x} \cdot {\bf z}$ in the last line can be viewed as a ``noisy''
+version of ${\bf x}$.
+
+Again, for emphasis, recall that the functions $f_u,f_v$ in the last step correspond to folded functions that are described by the $2^{|\Sigma|-1}$ variables associated with $u,v$.
+What this really means for $f_u$ (and similarly for $f_v$) is that for ${\bf x} \in \{-1,+1\}^\Sigma$ with $x_1 = 1$ the term $f_u({\bf x})$ really means the variable corresponding to position ${\bf x}$ in the compact representation
+and if $x_1 = -1$ then $f_u({\bf x})$ really means the negation of the variable corresponding to position $-{\bf x}$ of the compact representation. In the latter case, we multiply both
+sides of the constraint by -1 to ensure the sampled constraint is of the form $v_i \cdot v_j \cdot v_k = b$ for some $b \in \{-1,+1\}$ where $v_i,v_j,v_k$ are the appropriate variables
+in the corresponding compact representations.
+
+From now on, we ignore this low level detail and simply proceed by interpreting a variable assignment as describing folded functions $\{f_w\}_{w \in V}$.
+
+\subsection{Completeness}
+Assume $x \in L$ and let $\sigma : V \rightarrow \Sigma$ be a labelling that satisfies all constraints of the \textsc{Label Cover} instance.
+
+A good solution for the \textsc{Max-2Lin(3)} instance
+is obtained by setting each boolean function $f_w : \{-1, +1\}^\Sigma \rightarrow \{-1,+1\}$ to simply the function $f_w({\bf z}) = z_{\sigma(w)}$.
+This is called a {\em dictator function} because the function depends only one one coordinate. Note that a dictator function is folded.
+
+\begin{claim}
+The weight of satisfied constraints is at least $1-\epsilon$.
+\end{claim}
+\begin{proof}
+We simply show that with probability $1-\epsilon$, Algorithm \ref{alg:sample} will output a constraint that is satisfied by this assignment.
+
+Algorithm \ref{alg:sample} samples $z_{\sigma(u)} = 1$ with probability $1-\epsilon$. When this happens, the output constraint is satisfied because
+\begin{eqnarray*}
+f_u({\bf x}) \cdot f_v({\bf y}) \cdot f_u({\bf x} \cdot {\bf z} \cdot \pi^{-1}_e({\bf y})) 
+ & = & x_{\sigma(u)} \cdot y_{\sigma(v)} \cdot x_{\sigma(u)} \cdot z_{\sigma(u)} \cdot (\pi^{-1}_e({\bf y}))_{\sigma(u)} \\
+ & = & y_{\sigma(v)} \cdot (\pi^{-1}_e({\bf y}))_{\sigma(u)} \\
+ & = & y_{\sigma(v)} \cdot y_{\pi_e(\sigma(u))} \\
+ & = & y_{\sigma(v)} \cdot y_{\sigma(v)} \\
+ & = & 1
+\end{eqnarray*}
+The second last inequality is because $\pi_e$ is satisfied by $\sigma$.
+\end{proof}
+
+\subsection{Soundness}
+Assume $x \not\in L$, so that any labelling $\sigma$ for $G$ satisfies at most $\delta \cdot |E|$ edge constraints $\pi_e$. We will show that for an appropriately small
+constant $\delta$ that any solution to the \textsc{Max-2Lin(3)} instance satisfies at most a $\left(\frac{1}{2} + \epsilon\right)$-fraction of the total constraint weight.
+
+In some sense we want to prove a weak converse of what we saw in the completeness case. For an edge $e = (u,v)$, if a large total weight of the
+constraints of the \textsc{Max-2Lin(3)} instance
+associated with $e$ were satisfied then we hope that $f_u, f_v$ should resemble dictator functions
+whose corresponding labels satisfy $\pi_e$. If so, then we can conclude that there are not many such edges $e$ by the soundness of the \textsc{Label Cover} instance.
+
+However, without the ``$\epsilon$-noise'' ${\bf z}$ this is not true as many of the folded functions $\chi_S, S \subseteq [n]$
+could also be used for $f_u, f_v$ to have satisfy {\em all} of $e$'s associated constraints (for example, using $f_u = \chi_S, f_v = \chi_T$ where for each $t \in T$, $\pi_e(s) = t$ for exactly one $s \in S$).
+We will see that, in some sense, the noise ${\bf z}$ punishes the non-dictator functions so which eliminates cheating solutions of this kind.
+
+Also, if we did not require the functions to be folded then we could simply set each $f_w$ to be the constant boolean function that always takes the value 1, which would satisfy every constraint.
+The soundness analysis will critically rely on the fact that the functions are folded and the $\epsilon$-noise ${\bf z}$ is added when sampling a constraint in Algorithm \ref{alg:sample}.
+
+From now on, suppose $\{f_w\}_{w \in V}$ are the folded functions corresponding to a particular assignment of $\{-1,+1\}$-values to the variables.
+\begin{definition}
+Say an edge $e \in E$ is {\em good} if
+\[ \Pr[\text{Algorithm } \ref{alg:sample} \text{ outputs a satisfied constraint } | \text{Algorithm } \ref{alg:sample} \text{ samples } e] \geq \frac{1}{2} + \frac{\epsilon}{2}. \]
+Let $g_E$ be the probability of sampling a good edge in the first step of Algorithm \ref{alg:sample} (i.e. $g_E$ is the fraction of good edges).
+\end{definition}
+
+Similar to the \textsc{Set Cover} reduction, we will show that there cannot be too many good edges, thus there cannot be too many satisfied constraints.
+
+\begin{lemma}\label{lem:good}
+For an appropriate choice of constant $\delta$, $g_E \leq \epsilon/2$.
+\end{lemma}
+
+We will prove this soon, but let us see how to conclude the soundness analysis under this assumption.
+
+The weight of satisfied constraint is precisely the probability that Algorithm \ref{alg:sample} outputs a constraint
+that is satisfied by the given solution $\{f_w\}_{w \in V}$.
+Consider the following two indicator random variables (over the random choices made by Algorithm \ref{alg:sample}). Let $X_E \in \{0,1\}$
+be 1 if and only if the sampled edge $e$ is good and let $Y_C \in \{0,1\}$ be 1 if and only if the constraint that is output is satisfied by $\{f_w\}_{w \in V}$.
+\begin{eqnarray*}
+(\text{Total weight of constraints satisfied by } \{f_w\}_{w \in V}) & = & \Pr[Y_C] \\
+& = & \Pr[Y_C | X_e] \cdot \Pr[X_e] + \Pr[Y_C | \lnot X_e] \cdot \Pr[\lnot X_e] \\
+& \leq & 1 \cdot g_E + \left(\frac{1}{2} + \frac{\epsilon}{2}\right) \cdot (1-g_E) \\
+& \leq & \frac{\epsilon}{2} + \left(\frac{1}{2} + \frac{\epsilon}{2}\right) = \frac{1}{2} + \epsilon
+\end{eqnarray*}
+
+All that is left is to prove Lemma \ref{lem:good}. To do this, we need to introduce a new analysis tool.
+
+\subsection{Interlude: A Very Brief Introduction to Fourier Analysis}
+The soundness analysis is following the same basic idea behind the \textsc{Set Cover} soundness analysis we saw earlier. We identified {\em good} edges as those that contribute a lot to the weight
+of satisfied constraints. We will show that a certain random labelling $\sigma : V \rightarrow \Sigma$ will satisfy good edges with constant probability. Thus, there cannot be many good edges
+because the soundness in the \textsc{Label Cover} reduction is small.
+
+Showing that a good edge satisfies an edge constraint with constant probability (and even defining the random labelling $\sigma$)
+requires very cool machinery that we have not seen yet: {\bf Fourier analysis of boolean functions}.
+
+Unfortunately, we do not have time to explore the many fascinating applications of this tool in hardness proofs. At least we will see one here. We will only cover the very basics,
+consult the in-depth book by Ryan O'Donnell if you want to learn more~\cite{O14} (you can download the .pdf
+from the book's webpage).
+
+~
+
+{\bf Boolean functions in vector spaces}\\
+View the set of functions $f : \{-1, +1\}^n \rightarrow \mathbb R$ as a $2^n$-dimensional $\mathbb R$-vector space where $(f+g)({\bf x}) = f({\bf x}) + g({\bf x})$
+and $(\alpha \cdot f)({\bf x}) = \alpha \cdot f({\bf x})$ for $\alpha \in \mathbb R$.
+In particular, the boolean functions $\{-1,+1\}^n \rightarrow \{-1,+1\}$ are members of this vector space.
+
+Consider the following inner product for this space. For functions $f,g : \{-1,+1\}^n \rightarrow \mathbb R$ we define
+\[ \displaystyle \langle f, g \rangle = E_{\bf x}[f({\bf x}) \cdot g({\bf x})]. \]
+In this definition, ${\bf x}$ is sampled uniformly at random from $\{-1,+1\}^n$.
+It can be easily verified that $\langle \cdot , \cdot \rangle$ satisfies the properties of an inner product over this vector space.
+
+~
+
+{\bf A very nice basis}\\
+Let $[n] = \{1, \ldots, n\}$.
+We identify a special basis of this vector space called the {\em Fourier basis}.
+For any $S \subseteq [n]$ consider the boolean function
+$\chi_S : \{-1,+1\}^n \rightarrow \{-1,+1\}$ given by $\chi_S({\bf x}) = \prod_{i \in S} x_i$. To be clear, $\chi_\emptyset$
+is the constant boolean function that always takes the value 1.
+
+\begin{lemma}\label{lem:basis}
+The functions $\{\chi_S\}_{S \subseteq [n]}$ form an orthonormal basis for the space of $\{-1, +1\}^n \rightarrow \mathbb R$ functions
+with respect to this inner product $\langle \cdot, \cdot \rangle$.
+\end{lemma}
+\begin{proof}
+We have $1 = f({\bf x})^2$ for any ${\bf x}$ and any boolean function $f$, so $\langle f, f \rangle = 1$. In particular, it holds for the $\chi_S$ functions.
+
+Now consider different $S,T \subseteq \{1, \ldots, n\}$ and say $i \in S-T$ (if $S \subseteq T$ then simply swap the roles of $T$ and $S$ in this proof).
+We have $\chi_S({\bf x}) = \chi_T({\bf x})$ for exactly half of the inputs ${\bf x} \in \{-1,+1\}^n$ because if ${\bf x}'$ is obtained by negating only the $i$'th bit of ${\bf x}$
+then $\chi_S({\bf x}) \neq \chi_S({\bf x'})$ while $\chi_T({\bf x}) = \chi_T({\bf x'})$. Thus, ${\rm E}_{\bf x}[\chi_S({\bf x}) \cdot \chi_T({\bf x})] = 0$.
+
+This shows $\{\chi_S\}_{S \subseteq [n]}$ is an orthonormal collection. There are exactly $2^n$ of them (one for each $S \subseteq [n]$) and the vector space has dimension $2^n$, so they
+in fact form a basis for this space.
+\end{proof}
+
+~
+
+{\bf Fourier coefficients}\\
+By Lemma \ref{lem:basis}, every function $f : \{-1,+1\} \rightarrow \mathbb R$ can be uniquely decomposed as a linear combination of the functions $\{\chi_S\}_{S \subseteq [n]}$.
+That is, we can write $f = \sum_{S \subseteq [n]} \widehat{f}(S) \cdot \chi_S$
+where each $\widehat{f}(S) \in \mathbb R$. These $\widehat{f}(S)$ values are the {\em Fourier coefficients} of $f$.
+
+\begin{example}
+Let $f : \{-1,+1\}^2 \rightarrow \{-1,+1\}$ be the \textsc{AND} function, so $f(x_1, x_2) = \max\{x_1, x_2\}$. It is easy to verify that
+\[ f = \frac{\chi_\emptyset}{2} + \frac{\chi_{\{1\}}}{2} + \frac{\chi_{\{2\}}}{2} - \frac{\chi_{\{1,2\}}}{2},\] so $\widehat{f}(S) = \frac{1}{2}$ for $S \neq \{1,2\}$
+and $\widehat{f}(\{1,2\}) = -\frac{1}{2}$.
+\end{example}
+
+\begin{lemma}\label{lem:bilinear}
+For any $f,g : \{-1,+1\}^n \rightarrow \mathbb R$ we have $\langle f,g \rangle = \sum_{S \subseteq [n]} \widehat{f}(S) \cdot \widehat{g}(S)$.
+\end{lemma}
+\begin{proof}
+\begin{eqnarray*}
+\langle f, g \rangle & = & {\rm E}_{\bf x}[ f({\bf x}) \cdot g({\bf x})] \\
+& = & {\rm E}_{\bf x} \left[ \left(\sum_{S \subseteq [n]} \widehat{f}(S) \cdot \chi_S({\bf x})\right) \cdot \left(\sum_{T \subseteq [n]} \widehat{g}(T) \cdot \chi_T({\bf x})\right) \right] \\
+& = & \sum_{S,T \subseteq [n]} \widehat{f}(S) \cdot \widehat{g}(T) \cdot {\rm E}_{\bf x} [\chi_S({\bf x}) \cdot \chi_T({\bf x})] \\
+& = &  \sum_{S,T \subseteq [n]} \widehat{f}(S) \cdot \widehat{g}(T) \cdot \langle \chi_S, \chi_T \rangle \\
+& = & \sum_{S \subseteq [n]}  \widehat{f}(S) \cdot \widehat{g}(S)
+\end{eqnarray*}
+The last equality uses the fact that the Fourier basis is orthonormal.
+\end{proof}
+
+Finally, there is a convenient way to compute Fourier coefficients of a function.
+\begin{lemma}\label{lem:extract}
+For any $f : \{-1,+1\}^n \rightarrow \mathbb R$ and any $S \subseteq [n]$, we have $\langle f, \chi_S\rangle  = \widehat{f}(S)$. In particular,
+we have ${\rm E}_{\bf x}[f({\bf x}] = \widehat{f}(\emptyset)$.
+\end{lemma}
+\begin{proof}
+\[
+\langle f, \chi_S \rangle = \left\langle \sum_{R \subseteq [n} \widehat{f}(R) \cdot \chi_R,  \chi_S\right\rangle
+= \sum_{R \subseteq [n]} \widehat{f}(R) \cdot \langle \chi_R, \chi_S \rangle = \widehat{f}(S)
+\]
+In particular, ${\rm E}_{\bf x}[f({\bf x})] = \langle f, \chi_\emptyset \rangle = \widehat{f}(\emptyset)$.
+\end{proof}
+
+~
+
+{\bf The Fourier distribution of a boolean function}\\
+Let $f : \{-1,+1\}^n \rightarrow \{-1,+1\}$ be a boolean function. By Lemma \ref{lem:bilinear} and the fact $f({\bf x})^2 = 1$ for each ${\bf x} \in \{-1,+1\}^n$
+we have $1 = \sum_{S \subseteq [n]} \widehat{f}(S)^2$. This, plus the obvious fact that $\widehat{f}(S)^2 \geq 0$ for each $S \subseteq [n]$, suggests
+a probability distribution over subsets of $[n]$.
+\begin{definition}
+The {\em Fourier distribution} of $f$ over subsets of $[n]$ is the distribution that places weight $\widehat{f}(S)^2$ on $S \subseteq [n]$.
+\end{definition}
+
+\subsection{There Are Few Good Edges}
+We focus on proving Lemma \ref{lem:good}. To do this, we randomly construct a labelling $\sigma : V \rightarrow \Sigma$ such that every good edge $e$
+has $\pi_e$ satisfied with constant probability.
+
+The way to sample $\sigma$ is elegant. For each $w \in V$, we set $\sigma(w) \in \Sigma$ by first sampling some $S \subseteq [n]$ from
+the Fourier distribution of $f_w$ (i.e. $S$ is chosen with probability $\widehat{f_w}(S)^2$).
+By Lemma \ref{lem:extract} and the fact that $f_w$ is folded, $\widehat{f_w}(\emptyset) = 0$ so $S \neq \emptyset$.
+We then select $\sigma(w)$ to be a uniformly chosen random element of $S$.
+
+Our main technical lemma is the following.
+\begin{lemma}\label{lem:good_sat}
+If $e$ is good, then over this random construction of $\sigma$ we have $\Pr[\sigma \text{ satisfies } \pi_e] \geq \epsilon^3$.
+\end{lemma}
+
+If so, then we conclude by noting
+\[ \epsilon^3 \cdot g_E \leq {\rm E}[\text{fraction of } \pi_e \text{ satisfied by } \sigma] \leq \delta. \]
+so $g_E \leq \delta / \epsilon^3$. If we choose $\delta = \epsilon^4/2$ then we have $g_E \leq \epsilon/2$, as desired.
+
+
+
+\begin{pproof}{Lemma \ref{lem:good_sat}}
+Let $e$ be a good edge.
+For any $T \subseteq [n]$, let $\alpha_1(T) = \{s \in \Sigma : \pi_e(s') = s \text{~for~some~} s' \in T\}$. So, for any $s \in \alpha_1(T)$
+if we choose $s' \in T$ uniformly at random then $\Pr[\pi_e(s') = s] \geq \frac{1}{|T|}$. Therefore,
+\begin{equation}\label{eqn:upper}
+\Pr[\sigma \text{ satisfies } \pi_e] \geq  \sum_{\substack{T \subseteq [n]\\ S \subseteq \alpha_1(T)}} \widehat{f_u}(T)^2 \cdot \widehat{f_v}(S)^2 \cdot \frac{1}{|T|}
+\end{equation}
+We will lower bound this expression by $\epsilon^3$.
+
+Now we employ a useful trick: {\em arithmetizing} the probability that a Algorithm \ref{alg:sample} outputs a constraint that is satisfied by $f_u, f_v$, given that it samples $e$.
+The function in the first expected value statement below is 0 if the sampled constraint is not satisfied
+and is 1 if the constraint is satisfied. This, plus the fact that $e$ is good, justifies the first inequality.
+
+\begin{eqnarray*}
+\frac{1}{2} + \frac{\epsilon}{2} & \leq & {\rm E}_{{\bf x,y,z}}\left[\frac{1+f_u({\bf x}) \cdot f_v({\bf y}) \cdot f_u({\bf x} \cdot {\bf z} \cdot \pi^{-1}_e({\bf y}))}{2}\right] \\
+& = & \frac{1}{2} + \frac{1}{2} \cdot {\rm E}_{\bf x,y,z} \left[\left(\sum_{R \subseteq [n]} \widehat{f_u}(R) \cdot \chi_R({\bf x})\right) \cdot \left(\sum_{S \subseteq [n]} \widehat{f_v}(S) \cdot \chi_S({\bf y})\right)
+           \cdot \left(\sum_{T \subseteq [n]} \widehat{f_u}(T) \cdot \chi_T({\bf x} \cdot {\bf z} \cdot \pi^{-1}_e({\bf y}))\right)\right] \\
+& = & \frac{1}{2}+\frac{1}{2} \cdot \sum_{R,S,T \subseteq [n]} \widehat{f_u}(R) \cdot \widehat{f_v}(S)\cdot \widehat{f_u}(T) \cdot {\rm E}_{{\bf x,y,z}}[\chi_R({\bf x}) \cdot \chi_S({\bf y}) \cdot \chi_T({\bf x} \cdot {\bf z} \cdot \pi^{-1}({\bf y}))] \\
+& = & \frac{1}{2} + \frac{1}{2} \cdot \sum_{R,S,T\subseteq [n]} \widehat{f_u}(R) \cdot \widehat{f_v}(S)\cdot \widehat{f_u}(T) \cdot {\rm E}_{{\bf x}}[\chi_R({\bf x}) \cdot \chi_T({\bf x})]
+           \cdot {\rm E}_{\bf y}[\chi_S({\bf y}) \cdot \chi_T(\pi^{-1}_e({\bf y}))] \cdot {\rm E}_{\bf z}[\chi_T({\bf z})]
+\end{eqnarray*}
+Simply expand each $f_u$ and $f_v$ in terms of their Fourier coefficients to get the first equality. The last equality is justified because the values ${\bf x,y,z}$ are sampled independently
+and because $\chi_S({\bf x} \cdot {\bf y}) = \chi_S({\bf x}) \cdot \chi_S({\bf y})$ for any $S, {\bf x}, {\bf y}$ simply by definition of $\chi_S$.
+
+We can perform some quick simplifications. First, because ${\bf x}$ is sampled uniformly from $\{-1,+1\}^n$ we have
+\[ {\rm E}_{{\bf x}}[\chi_R({\bf x}) \cdot \chi_T({\bf x})] = \langle \chi_R, \chi_T \rangle \]
+which, by Lemma \ref{lem:basis}, is 1 if $R = T$ and 0 if $R \neq T$. This simplifies the last expression to
+\[  \frac{1}{2} + \frac{1}{2} \cdot \sum_{S,T\subseteq [n]} \widehat{f_u}(T)^2 \cdot \widehat{f_v}(S)
+           \cdot {\rm E}_{\bf y}[\chi_S({\bf y}) \cdot \chi_T(\pi^{-1}_e({\bf y}))] \cdot {\rm E}_{\bf z}[\chi_T({\bf z})]. \]
+Next, because the bits of ${\bf z}$ are set independently to 1 with probability $1-\epsilon$ and to -1 with probability $\epsilon$,
+then we have ${\rm E}_{\bf z}[\chi_T({\bf z})] = \prod_{s \in T} {\rm E}[z_i] = (1-2\epsilon)^{|T|}$ so we further simplify this expression to
+\[ \frac{1}{2} + \frac{1}{2} \cdot \sum_{S,T\subseteq [n]} \widehat{f_u}(T)^2 \cdot \widehat{f_v}(S) \cdot (1-2\epsilon)^{|T|}
+           \cdot {\rm E}_{\bf y}[\chi_S({\bf y}) \cdot \chi_T(\pi^{-1}_e({\bf y}))].\] 
+
+In other words, we have shown
+\begin{equation}\label{eqn:bound}
+\epsilon \leq \sum_{S,T\subseteq [n]} \widehat{f_u}(T)^2 \cdot \widehat{f_v}(S) \cdot (1-2\epsilon)^{|T|} \cdot {\rm E}_{\bf y}[\chi_S({\bf y}) \cdot \chi_T(\pi^{-1}_e({\bf y}))]
+\end{equation}
+
+Now we consider the term ${\rm E}_{\bf y}[\chi_S({\bf y}) \cdot \chi_T(\pi^{-1}_e({\bf y}))]$.
+We claim for each $S$ that this is 1 for precisely one $T$ and is 0 for the other $T$, but which $T$?
+
+Consider some $s \in \Sigma$. The bit $y_s$ appears some number of times in the product
+\[ \chi_S({\bf y}) \cdot \chi_T(\pi^{-1}_e({\bf y}) = \prod_{a \in S} y_a \cdot \prod_{a \in T} y_{\pi_e(a)}. \]
+Let $Q$ be the labels $s \in \Sigma$ such that $y_s$ appears an odd number of times in the last expression. Then because $y^2_s = 1$ for each $s \in \Sigma$ we have
+\[ {\rm E}_{\bf y}[\chi_S({\bf y}) \cdot \chi_T(\pi^{-1}_e({\bf y}))] = {\rm E}_{\bf y}\left[\prod_{s \in Q} y_s\right] = \prod_{s \in Q} {\rm E}[y_s] \]
+which is 1 if $Q = \emptyset$ and 0 if $Q \neq \emptyset$.
+
+For each $T \subseteq [n]$, consider the set $\alpha_2(T) := \{s \in \Sigma : \pi_e(s') = s \text{ for an odd number of } s \in T\}$.
+See Figure \ref{fig:alpha2} for an illustration of $\alpha_2(T)$.
+
+{\bf Important Note}: $\alpha_2(T) \subseteq \alpha_1(T)$ because for each 
+$s \in \alpha_2(T)$ there are an odd number of $s' \in T$ such that $\pi_e(s') = s$. In particular, there is at least one such $s' \in T$
+for each $s \in \alpha_2(T)$.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[scale=0.9]{alpha2.pdf}
+\caption{Illustration of $\alpha_2(T)$. The solid nodes on the left are the members of $T$ and the solid nodes on the right are members of $\alpha_2(T)$.
+Each $s \in \alpha_2(T)$ has an odd number of preimages (under $\pi_e$) that lie in $T$.}
+\label{fig:alpha2}
+\end{figure}
+
+
+From the above discussion, we see that ${\rm E}_{\bf y}[\chi_S({\bf y}) \cdot \chi_T(\pi^{-1}_e({\bf y}))] = 1$ if $S = \alpha_2(T)$, otherwise it is 0.
+So, (\ref{eqn:bound}) further simplifies to
+\begin{equation}\label{eqn:part2}
+\epsilon \leq  \sum_T \widehat{f_u}(T)^2 \cdot \widehat{f_v}(\alpha_2(T)) \cdot (1-2\epsilon)^{|T|} \leq  \sum_T \widehat{f_u}(T)^2 \cdot |\widehat{f_v}(\alpha_2(T))| \cdot\frac{1}{\sqrt{\epsilon \cdot |T|}}
+\end{equation}
+The last bound is justified by recalling $1-x \leq e^{-x}$ for all $x \geq 0$ and the easy-to-prove bound $\sqrt{y} \cdot e^{-2y} \leq 1$.
+
+Rearranging (\ref{eqn:part2}), we have
+\begin{equation}\label{eqn:cs} \epsilon^{3/2} \leq \sum_T \widehat{f_u}(T)^2 \cdot |\widehat{f_v}(\alpha_2(T))| \cdot \frac{1}{\sqrt{|T|}} \leq
+\left(\sum_T \widehat{f_u}(T)^2\right)^{1/2} \cdot \left(\sum_T \widehat{f_u}(T)^2 \cdot \widehat{f_v}(\alpha_2(T)))^2 \cdot \frac{1}{|T|}\right)^{1/2} \end{equation}
+where the last step uses the Cauchy-Schwarz inequality (Theorem \ref{thm:cs}, proven below).
+
+The first sum on the right-hand side is just 1 by Lemma \ref{lem:bilinear}. Squaring both sides shows
+
+\[ \epsilon^3 \leq \sum_T \widehat{f_u}(T)^2 \cdot \widehat{f_v}(\alpha_2(T)))^2 \cdot \frac{1}{|T|}.\]
+
+Because $\alpha_2(T) \subseteq \alpha_1(T)$, then by (\ref{eqn:upper}) we finally see
+$\epsilon^3 \leq \Pr[\sigma \text{ satisfies } \pi_e].$
+
+\end{pproof}
+
+\subsection{The Cauchy-Schwarz Inequality}
+
+\begin{theorem}\label{thm:cs}
+Let ${\bf a}, {\bf b} \in \mathbb R^n$ and let ${\bf a} \circ {\bf b}$ denote the usual dot product and $||{\bf a}|| = \sqrt{{\bf a} \circ {\bf a}}$ the standard norm of a vector. Then $|{\bf a} \circ {\bf b}| \leq ||{\bf a}|| \cdot ||{\bf b}||$.
+\end{theorem}
+\begin{proof}
+This is trivial if ${\bf b} = {\bf 0}$, so assume otherwise. For any $t \in \mathbb R^n$ we have
+\[ 0 \leq ({\bf a} - t \cdot {\bf b}) \circ ({\bf a} - t \cdot {\bf b}) = t^2 \cdot ({\bf b} \circ {\bf b}) - 2 \cdot t \cdot ({\bf a} \circ {\bf b}) + ({\bf a} \circ {\bf a}). \]
+Select $t$ to minimize the quadratic, rearrange the inequality, and take square roots. 
+
+This bound was applied in (\ref{eqn:cs}) by considering $a_T = \widehat{f_u}(T)$ and $b_T = \widehat{f_u}(T) \cdot |\widehat{f_v}(T)| \cdot \frac{1}{\sqrt{|T|}}$.
+\end{proof}
+
+\subsection{Summary}
+The number of variables is $|V| \cdot 2^{|\Sigma|-1}$. Since $|\Sigma| = c^{\ell}$ for some constant $c$, since $\ell = \log_2 \frac{1}{\delta}$ with $\delta = \epsilon^4/2$, and since $|V| = |x|^{O(\ell)}$, then the number
+of variables is polynomial in $|x|$. Also, it is easy to see how to generate all constraints and their weights in $|x|^{O(\ell)}$ time as well. So, the running time and size of the resulting
+instance is $|x|^{O(\log \epsilon^{-1})}$.
+
+
+There is one technicality we have to address. The reduction is to \textsc{Max-2Lin(3)} but some of the constraints that are output in Algorithm \ref{alg:sample}
+may depend on less than three different variables. This happens precisely when ${\bf x} = \pm {\bf x} \cdot {\bf z} \cdot \pi^{-1}_e({\bf y})$ (which causes the same two bits of the compact representation
+of the folded function $f_u$ to be included in the constraint) or, equivalently, when ${\bf z} = \pm \pi^{-1}_e({\bf y})$.
+
+This happens with very low probability: one way to see this is to dig into the \textsc{Label Cover} reduction a bit to see that
+the mappings $\pi_e : \Sigma \rightarrow \Sigma$ are at most $b^{\ell}$-to-1 for some constant $b < c$ (here, $c^\ell = |\Sigma|$).
+For example, the reductions to \textsc{Label Cover} in both the Williamson and Shmoys and the Vazirani text have this property.
+Then for every ${\bf z}$ the probability that $\pi^{-1}_e({\bf y}) = \pm {\bf z}$ for the random choice of ${\bf y}$ is at most $2 \cdot 2^{-(c/b)^\ell}$.
+For the same choice of $\ell$, this is very small. Certainly less than $\epsilon/2$.
+
+So, if we remove the constraints output by Algorithm \ref{alg:sample} that involve less than three different variables and renormalize the weights, the completeness
+is at least $1-\frac{3}{2} \cdot \epsilon$ and the soundness is $\frac{1/2 + \epsilon}{1-\epsilon/2} \leq \frac{1}{2} + 3 \cdot \epsilon$. To
+get the $1 - \epsilon$ vs. $1/2 + \epsilon$ hardness gap, we just have to scale $\epsilon$
+by $\frac{1}{3}$ before running the reduction and removing the bad constraints.
+
+\section{Discussion}
+In an earlier lecture, we used Theorem \ref{thm:hastad}
+to establish a $1-\epsilon$ vs. $7/8 + \epsilon$ hardness gap for \textsc{Max-3SAT}. H{\aa}stad also gives a more direct reduction from \textsc{Label Cover}
+that is in the same spirit as Algorithm \ref{alg:sample} but tailored for \textsc{Max-3SAT} and establishes a hardness gap of $1$ vs. $7/8 + \epsilon$~\cite{H99}. That is, if $x \in L$
+then the resulting \textsc{Max-3SAT} instance is satisfiable.
+
+Tools from the analysis of boolean functions and, in particular, Fourier analysis are indispensable in proving excellent (and often tight) hardness of approximation
+bounds for constraint satisfaction problems. We cannot survey the many important applications here. The interested reader is encouraged to consult O'Donnell's book~\cite{O14}
+on the topic to learn more of the foundations of boolean function analysis.
+
+A great follow-up for learning more about these techniques is the Unique-Games hardness of approximating undirected \textsc{Max Cut} better than the
+constant $\min_{\theta \in [0,\pi]} \frac{2}{\pi} \cdot \frac{\theta}{1-\cos\theta} \approx 0.878$. The original paper by Khot et al. is a good place to start~\cite{KKMO07}.
+I also found the lecture notes from a course taught by Harsha to be quite helpful~\cite{H10}.
+
+
+\section*{References}
+
+\begin{itemize}
+\item[H99]
+J.~H{\aa}stad,
+Some optimal inapproximability results,
+Journal of the ACM, 48(4):798--859, 2001.
+
+\item[KKMO07]
+S.~Khot, G.~Kindler, E.~Mossel, R.~O'Donnell,
+Optimal inapproximability results for MAX-CUT and other 2-variable CSPs?,
+SIAM Journal on Computing, 37(1):319--357, 2007.
+
+\item[H10]
+P.~Harsha,
+Unique-Games Hardness of MAXCUT, lecture notes, 2010\\
+\url{http://www.tcs.tifr.res.in/~prahladh/teaching/2009-10/limits/lectures/lec12.pdf}
+
+\item[O14]
+R.~O'Donnell,
+{\em Analysis of Boolean Functions},
+Cambridge University Press, 2014.\\
+\url{http://analysisofbooleanfunctions.org/}
+\end{itemize}
+
+\end{document}

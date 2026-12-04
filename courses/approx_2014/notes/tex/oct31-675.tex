@@ -1,0 +1,308 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen}
+\usepackage[noend]{algorithmic}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{24}{Oct 31}{Tree Metrics --- Part 2}{Zachary Friggstad}{Yifeng Zhang}
+
+% **** YOUR NOTES GO HERE:
+\section{Tree Metrics}
+
+We finish the discussion of the tree embedding algorithm in this lecture. The basic definitions are found in the previous lectures' notes. We recall the algorithm here.
+
+\begin{algorithm*}
+\caption{Partitioning Scheme for the Tree Metric}
+\label{alg:treebuild}
+\begin{algorithmic}
+\STATE Sample $r_0$ uniformly from $[ 1/2, 1)$. Set $r_i = 2^i \cdot r_0$ for $1 \leq i \leq \Delta$. (Recall that $\log_2(\Delta) = \lceil\log_2({\rm diam}(V))\rceil$)
+\STATE Let $\pi: V \rightarrow V$ be a random permutation of $V$
+\STATE $\mathcal{C}(\log_2(\Delta)) = \{V\}$
+\FOR{$i$ from $\log(\Delta)$ down to $1$}
+\STATE $\mathcal{C}(i-1) \leftarrow \emptyset$
+\FOR{each $\mathcal{S} \in \mathcal{C}(i)$}
+\STATE $S' \leftarrow S$
+\FOR{each $v \in V$ in order of $\pi$}
+\STATE $S^* \leftarrow B(v,r_{i-1}) \cap S'$
+\IF{$S^* \neq \emptyset$}
+\STATE $\mathcal{C}(i-1) \leftarrow \mathcal{C}(i-1) \cup \{S^*\}$
+\STATE $S' \leftarrow S' - S^*$
+\STATE Add an edge with distance $2^i$ connecting the vertices corresponding to $S^*$ and $S$
+\ENDIF
+\ENDFOR
+\ENDFOR
+\ENDFOR
+\end{algorithmic}	
+\end{algorithm*}
+
+
+Note that for each level $i$, $\mathcal C(i)$ is a partition of $V$ the leaves of the constructed tree.
+Furthermore, the leaf nodes are the singleton sets in $\mathcal C(1)$ and we identify $v \in V$ with the leaf node
+for set $\{v\} \in \mathcal C(1)$.
+
+For any two $u,v \in V$, we say that their least common ancestor is at level $i$ if there is some $S \in \mathcal C(i)$
+such that $u,v \in S$ but $u$ and $v$ lie in different sets of $\mathcal C(i+1)$. We prove the following lemma last class,
+which we are restating for reference.
+
+\begin{lemma}\label{lem:lca}
+For all pairs $u,v \in V$, $d(u,v) \leq T(u,v) \leq 2^{i+2}$ where the least common ancestor of $u$ and $v$ is at level $i$.
+\end{lemma}
+
+
+In this lecture, we complete the analysis of Algorithm \ref{alg:treebuild} by proving the following.
+\begin{theorem}\label{Thm:t2}
+For any pair $u,v \in V$, ${\rm E}[T(u,v)]\leq O(\log n)\cdot d(u,v)$
+\end{theorem}
+
+From now on, we fix $u$ and $v$. The following concepts will help us examine the expected stretch of $(u,v)$.
+
+\begin{definition}
+For a vertex $w \in V$, say $w$ \textbf{settles} $u,v$ at level $i$ if w is the first vertex (with respect to $\pi$) such that $B(r_{i-1},w) \cap \{u,v\} \neq \emptyset$.
+\end{definition}
+Note that for each level $i$, there is exactly one vertex $w$ that settles $u,v$ at level $i$.
+
+\begin{definition}
+For a vertex $w \in V$, $w$ \textbf{cuts} $u,v$ at level i if $|B(r_{i-1},w) \cap \{u,v\}| = 1$.
+\end{definition}
+
+In the following discussion, for a pair $u,v\in V$, we will use some $\{0,1\}$-random variables:
+
+\begin{itemize}
+\item ${\bf S}_{iw} = 1 $ if $ w $ settles $u,v$ at level $i$.
+\item ${\bf X}_{iw} = 1 $ if $ w $ cuts $u,v$ at level $i$.
+\end{itemize}
+
+
+\begin{claim}\label{claim:cut}
+If the least common ancestor of $u$ and $v$ is at level $i$, then there is some $w \in V$ that both settles and cuts $u,v$ at level $i$
+(i.e. ${\bf S}_{iw} = {\bf X}_{iw} = 1$). 
+\end{claim} 
+\begin{proof}
+Let $w$ be the vertex such that ${\bf S}_{iw} = 1$. Suppose, without loss of generality, that $u \in B(r_{i-1},w)$.
+If $v \in B(r_{i-1},w)$ as well then both $u$ and $v$ would be added to the same set in $\mathcal C(i-1)$ which contradicts
+the fact that $i$ is the level of their least common ancestor. Therefore, $v \not\in B(r_{i-1},w)$ so ${\bf X}_{iw} = 1$ as well.
+\end{proof}
+
+
+Using these tools, we complete the proof of the main result.
+
+\begin{pproof}{Theorem \ref{Thm:t2}}
+If the least common ancestor of $u$ and $v$ is at level $i$, then
+$T(u,v) \leq 2^{i+2}$ by Lemma \ref{lem:lca}. By Claim \ref{claim:cut}, there is some $w \in V$ such that ${\bf X}_{iw}=1$ and ${\bf S}_{iw}=1$. Thus,
+\[ T(u,v) \leq \sum_{i=1}^{\log_2 \Delta} \sum_{w \in V} 2^{i+1} \cdot {\bf X}_{iw} \cdot {\bf S}_{iw}. \]
+In other words, by Claim \ref{claim:cut} the latter sum includes $2^{i+2}$ where $i$ is the level of the least common ancestor of $u$ and $v$.
+
+Therefore,
+\begin{eqnarray}
+{\rm E}[T(u,v)] & \leq & \sum_{i=1}^{\log_2 \Delta} \sum_{w \in V} 2^{i+1} \cdot \Pr[{\bf X}_{iw} = {\bf S}_{iw} = 1] \nonumber \\
+ & \leq & \sum_{i=1}^{\log_2 \Delta} \sum_{w \in V} 2^{i+1} \cdot \Pr[{\bf S}_{iw} = 1 | {\bf X}_{iw} = 1] \cdot \Pr[{\bf X}_{iw} = 1]. \label{eqn:cond}
+\end{eqnarray}
+
+We simplify this sum in two ways.
+First, we will show that $Pr[{\bf S}_{iw}=1|{\bf X}_{iw}=1]$ is bounded by some value $b_w$ that is independent of level. If so, then we can bound (\ref{eqn:cond}) by 
+
+\[{\rm E}[T(u,v)] \leq \sum_{w\in V}b_w\sum\limits_{i=1}^{\log\Delta}\Pr[{\bf X}_{iw}=1]2^{i+2}.\]  
+
+More explicitly:
+\begin{lemma}\label{lm:l1}
+$Pr[{\bf S}_{iw}=1|{\bf X}_{iw}=1]\leq b_w$ for some constant that is independent of level where $\sum_{w\in V}b_w = H_n = O(\log n)$.
+\end{lemma}
+\begin{proof}
+Sort $V$ by distance to $\{u,v\}$ i.e. $V=\{w_1,w_2,...,w_n\}$ such that $d(w_j,\{u,v\})\leq d(w_{j+1},\{u,v\})$.
+
+Fix some $w_j$. Given that ${\bf X}_{iw_j} = 1$, then surely $B(r_{i-1}, w_j) \cap \{u,v\} \neq \emptyset$.
+But then $B(r_{i-1}, w_{j'}) \cap \{u,v\} \neq \emptyset$ for every $1 \leq j' < j$. So if $w_j$ both settles and cuts $u,v$ at level $i$
+then $\pi$ must order $w_j$ before $w_{j'}, 1 \leq j' < j$. The probability that $w_j$ is ordered before each $w_{j'}, j' < j$ is exactly $1/j$.
+
+Note that this also true in the conditional distribution (conditioned on the event ${\bf X}_{iw_j} = 1$) because the event that $w_j$ is ordered before
+al $w_{j'}$ is independent of the random choice of radius.
+Therefore,
+\[ b_{w_j} := \Pr[{\bf S}_{iw_j}=1 | {\bf X}_{iw_j}=1] \leq 1/j.\]
+
+Finally, we also note that
+\[\sum_{w\in V}b_w = \sum_{j=1}^n b_{w_j} = \sum_{j=1}^n \frac{1}{j} = H_n.\]
+\end{proof}
+
+
+
+\begin{lemma}\label{lm:l2}
+For any vertex $w\in V$, $\sum\limits_{i=1}^{\log\Delta}Pr[ {\bf X}_{iw}=1]\cdot 2^{i+2} \leq 16\cdot d(u,v)$.
+\end{lemma}
+\begin{proof}
+We assume $d(u,w) \leq d(v,w)$, otherwise we can exchange the roles of $u$ and $v$ in the proof.
+
+Observe ${\bf X}_{iw} =1 $ if and only $r_{i-1}=r_02^{i-1}$
+lies in the half-open interval $[d(u,w),d(v,w))$. Since $r_0$ is sampled uniformly from $[\frac{1}{2},1)$,
+then  \[\Pr[{\bf X}_{iw}=1]= \frac{|[2^{i-2},2^{i-1})\cap [d(u,w),d(v,w))|}{|[2^{i-2},2^{i-1}]|}.\]
+
+\[= \frac{|[2^{i-2},2^{i-1})\cap [d(u,w),d(v,w))|}{2^{i-2}}\]
+
+Therefore,
+\begin{eqnarray*}
+\Pr[ {\bf X}_{iw} = 1]\cdot 2^{i+2} & = & 2^{i+2}\cdot \frac{|[2^{i-2},2^{i-1})\cap [d(u,w),d(v,w))|}{2^{i-2}} \\
+& = & 16 \cdot |[2^{i-2},2^{i-1})\cap [d(u,w),d(v,w))|.
+\end{eqnarray*}
+
+This shows
+\[\sum\limits_{i=1}^{\log\Delta}\Pr[ {\bf X}_{iw}=1]2^{i+2}= 16\sum\limits_{i=1}^{\log\Delta}|[2^{i-2},2^{i-1})\cap [d(u,w),d(v,w))|\]
+
+The union of the disjoint intervals $[2^{i-2},2^{i-1})$ covers $[0,\Delta)$, so the last sum is
+\[ 16 \cdot |[d(u,w),d(w,v))| = 16 \cdot (d(w,v) - d(u,w)) \leq 16 \cdot d(u,v).\]
+The last step is justified by the triangle inequality $d(w,v) \leq d(u,v) + d(u,w)$.
+\end{proof}
+
+To wrap up, Lemma \ref{lm:l1} allows us to bound (\ref{eqn:cond}) by
+$\sum_{w\in V}b_w\sum\limits_{i=1}^{\log\Delta}Pr[{\bf X}_{iw}=1]\cdot 2^{i+2}$.
+By Lemma \ref{lm:l2}, this is at most
+\[ 16 \cdot d(u,v) \cdot \sum_{w \in V} b_w = 16 \cdot d(u,v) \cdot H_n = O(\log n) \cdot d(u,v). \]
+This is what we wanted to show.
+\end{pproof}
+
+This tree embedding algorithm was proven by Fakcharoenphol, Rao, and Talwar~\cite{FRT04}.
+
+An interesting related topic is the following. Given a (not necessarily metric or even complete) graph
+$G = (V,E)$, let $d$ denote the shortest path metric of $G$. The goal here is to find a distribution over
+{\em spanning trees} $T$ of $G$ such that ${\rm E}[T(u,v)] \leq \alpha\cdot d(u,v)$ for the smallest possible $\alpha$.
+Abraham, Bartal, and Neiman show a nearly tight bound with $\alpha = O(\log n \cdot \log\log n \cdot (\log\log\log n)^3)$~\cite{ABN08}
+(nearly tight with the known lower bound of $\Omega(\log n)$).
+
+\section*{References}
+
+\begin{itemize}
+\item[ABN08]
+I.~Abraham, Y.~Bartal, and O.~Neiman,
+Nearly tight low stretch spanning trees,
+In Proceedings of FOCS, 2008.
+
+\item[FRT04]
+J.~Fakcharoenphol, S.~Rao, and K.~Talwar,
+A tight bound on ppproximating arbitrary metrics by tree metrics,
+{\em Journal of Computer and System Sciences}, 69:485--497, 2004.
+\end{itemize}
+
+ 
+\end{document}

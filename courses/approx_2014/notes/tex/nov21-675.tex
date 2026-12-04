@@ -1,0 +1,436 @@
+%\documentstyl{\rm E}[10pt,twoside]{article}
+%\documentstyl{\rm E}[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,algorithm,enumerate,ifthen,algorithmic,hyperref}
+
+
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{observation}{Observation}
+\newtheorem{remarka}{Remark} 
+
+\def\P{{\rm P}}
+\def\NP{{\rm NP}}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\cost}{{\rm cost}}
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{30}{Nov 21 \& 24}{Introduction to Hardness}{Zachary Friggstad}{Zachary Friggstad}
+
+% **** YOUR NOTES GO HERE:
+\section{Introduction by Example: Hardness of \textsc{Max-3SAT}}
+
+We have seen a few hardness results in earlier lectures, but those techniques are not strong enough to establish hardness of approximation results
+for a number of problems including \textsc{Minimum Vertex Cover}, \textsc{MAX-SAT}, \textsc{MAX-Cut}, etc.
+The next few lectures will discuss some techniques for proving such lower bounds. We begin with an example.
+
+\begin{definition}
+In \textsc{Max-2Lin(3)}, we are given variables $x_1, \ldots, x_n$ over $\mathbb Z / 2\mathbb Z$ (i.e. integers mod 2).
+We are also given linear constraints of the form $x_i + x_j + x_k \equiv b~(\text{mod } 2)$ where $1 \leq i < j < k \leq n$
+and $b \in \{0,1\}$. The goal is to find an variable assignment that maximizes the number of satisfied constraints.
+\end{definition}
+
+A random assignment will satisfy each constraint with probability exactly $1/2$, so this is a simple $1/2$-approximation (and it can be derandomized easily).
+This is essentially the best approximation.
+
+\begin{theorem}[H{\aa}stad~\cite{H01}]\label{thm:hastad}
+For every constant $\epsilon > 0$ and every language $L \in {\bf NP}$, there is a polynomial-time reduction from $L$ to \textsc{Max-2Lin(3)} such that:
+\begin{itemize}
+\item {\em Completeness}: A {\em yes} instance of $L$ is mapped to an instance of \textsc{Max-2Lin(3)} where a $(1-\epsilon)$-fraction of clauses can be satisfied by some solution.
+\item {\em Soundness}: A {\em no} instance of $L$ is mapped to an instance of \textsc{Max-2Lin(3)} such that any solution satisfies at most a $(1/2 + \epsilon)$-fraction of clauses.
+\end{itemize}
+\end{theorem}
+Here, the $\epsilon$ factors into the running time of the reduction (in this case, the running time of the reduction is $n^{O(1/\epsilon)}$). Reductions of this sort that produce a {\em gap} between {\em yes} and {\em no} instances are helpful in establishing hardness.
+
+\begin{corollary}
+For any constant $\epsilon > 0$, there is no $(1/2 + \epsilon)$-approximation for \textsc{Max-2Lin(3)} unless {\bf P} = {\bf NP}.
+\end{corollary}
+\begin{proof}
+Suppose, for some constant $c > 1/2$, there was a $c$-approximation algorithm $\mathcal A$ for \textsc{Max-2Lin(3)}. We will use $\mathcal A$
+to solve any decision problem in {\bf NP} in polynomial time.
+
+Choose $\epsilon > 0$ such that $(1-\epsilon) \cdot c > 1/2 + \epsilon$ (choosing $\epsilon = (c-1/2)/2$ suffices).
+Reduce an instance of $L$ to \textsc{Max-2Lin(3)} using the given reduction (with this $\epsilon$) and then approximation the optimum solution
+of this \textsc{Max-2Lin(3)} instance using $\mathcal A$. Declare that the instance of $L$ is a {\em yes} instance if and only if $\mathcal A$
+satisfies more than a $(1/2 + \epsilon)$-fraction of the constraints.
+
+If we started with a {\em yes} instance of $L$, then this will find a solution where the fraction of satisfied clauses
+is at least $c \cdot (1-\epsilon) > (1/2 + \epsilon)$ so we correctly identify it is a yes instance. If we started with a {\em no} instance of $L$, then $\mathcal A$
+cannot satisfy more than a $(1/2 + \epsilon)$-fraction of clauses so we correctly identify it is a no instance. Thus, this algorithm decides $L$ in polynomial time.
+Since $L$ was an arbitrary language in {\bf NP}, we can use this technique to solve any problem in {\bf NP} in polynomial time.
+\end{proof}
+
+\subsection{General Discussion of Gap Reductions}
+This is the general recipe we will follow in the coming lectures. Suppose we can reduce any language $L \in {\bf NP}$ (or even just a single {\bf NP}-complete language) to the maximization problem $\mathcal P$
+we want to show hardness for such that:
+\begin{itemize}
+\item Completeness: starting with a {\em yes} instance of $L$ produces an instance of $\mathcal P$ with optimum value at least $\alpha$.
+\item Soundness: starting with a {\em no} instance of $L$ produces an instance of $\mathcal P$ with optimum value at most $\beta$.
+\end{itemize}
+This approach also works for minimization problems if we ensure
+where a yes instance of $L$ is reduced an instance of $\mathcal P$ with value {\em at most} $\alpha$ and a no instance of $L$ is reduced an instance of $\mathcal P$
+with value {\em at least} $\beta$.
+
+We say that such a reduction demonstrates a {\em hardness gap} of $\alpha$ vs. $\beta$. If a problem has a hardness gap of $\alpha$ vs. $\beta$, then we cannot
+approximate the problem better than $\beta / \alpha$ unless {\bf P} = {\bf NP}.
+
+The most common way to prove a (maximization) problem $\mathcal P$ has a hardness gap of $\alpha$ vs. $\beta$ for some values $\alpha, \beta$ is to take a (maximization)
+problem $\mathcal P'$ we already know a hardness
+gap of $\alpha'$ vs. $\beta'$ and reduce to the problem $\mathcal P$. This should be done so that an instance of $\mathcal P'$ with optimum value at least $\alpha'$ maps to an instance
+of $\mathcal P$ with optimum value at least $\alpha$ (i.e. the completeness is roughly preserved),
+and an instance of $\mathcal P'$ with optimum value at most $\beta'$ maps to an instance of $\mathcal P$ with optimum value at most $\beta$ (i.e. the soundness is roughly preserved).
+
+If either $\mathcal P$ or $\mathcal P'$ are minimization problems, then essentially the same strategy works except we replace ``at least'' and ``at most'' in the appropriate places.
+
+\subsection{The Gap Reduction for \textsc{Max-3SAT}}
+Let's see this technique action for \textsc{Max-3SAT}.
+\begin{theorem}[H{\aa}stad~\cite{H01}]
+For any constant $\epsilon > 0$, there is no $(7/8 + \epsilon)$-approximation for \textsc{Max-3SAT} unless {\bf P} = {\bf NP}.
+\end{theorem}
+We already saw a $7/8$-approximation for instances that contain exactly three distinct variables per clause: a random assignment satisfies each clause with probability exactly 7/8.
+This reduction will produce instances with exactly three variables per clause, so this naive algorithm cannot be improved by any constant factor.
+
+\begin{proof}
+We reduce from \textsc{Max-2Lin(3)} to demonstrate a hardness gap of $1-\epsilon$ vs. $\frac{7}{8} + \epsilon$. Consider an instance of \textsc{Max-2Lin(3)} with variables $x_1, \ldots, x_n$.
+We use the same variables in the \textsc{Max-3SAT} instance. It will be helpful to think $0 \equiv \textsc{False}$ and $1 \equiv \textsc{True}$.
+
+Consider a constraint of the form $x_i + x_j + x_k \equiv 0~(\text{mod } 2)$ of \textsc{Max-2Lin(3)}. We create four new clauses in the \textsc{Max-3SAT} instance
+that we refer to as a {\em 4-clause group}. The clauses are:
+\[ \bar{x}_i \vee \bar{x}_j \vee \bar{x}_k, ~~~~~ \bar{x}_i \vee x_j \vee x_k ~~~~~ x_i \vee \bar{x}_j \vee x_k ~~~~~ x_i \vee x_j \vee \bar{x}_k. \]
+Similarly, for a constraint of the form $x_i + x_j + x_k \equiv 1~(\text{mod } 2)$ we create the following 4-clause group:
+\[ x_i \vee x_j \vee x_k ~~~~~ x_i \vee \bar{x}_j \vee \bar{x}_k ~~~~~ \bar{x}_i \vee x_j \vee \bar{x}_k ~~~~~ \bar{x}_i \vee \bar{x}_j \vee x_k. \]
+This completes the description of the reduction.
+
+{\bf Observation}: A particular setting of variables $x$ satisfies this constraint of the \textsc{Max-2Lin(3)} instance
+if and only if all four of the clauses in the corresponding 4-clause group are satisfied.
+
+Now we invoke Theorem \ref{thm:hastad} with a small enough constant $\epsilon' > 0$ (that we specify later)
+to reduce any language in {\bf NP} to \textsc{Max-3SAT} by first using the reduction to \textsc{Max-2Lin(3)} in the statement of the theorem, and then by reducing
+this instance to a \textsc{Max-3SAT} instance using the reduction described above.
+Let $m$ be the number of constraints in the \textsc{Max-2Lin(3)} instance, so $4m$ is the number of clauses in this \textsc{Max-3SAT} instance.
+
+If we started with a {\em yes} instance, then the number of constraints that can be satisfied in this \textsc{Max-3SAT} instance is at least $4 \cdot (1-\epsilon') \cdot m$ by using
+the same assignment that satisfies at least $(1-\epsilon') \cdot m$ of the constraints in the \textsc{Max-2Lin(3)} instance.
+
+Now for the soundness, assume that the instance of $L$ was a {\em no} instance. Consider any truth assignment $x$ for the \textsc{Max-3SAT} instance
+and say that the number of 4-clause groups that have all four clauses satisfied is $\alpha \cdot m$.
+By the above observation, this $x$ satisfies $\alpha \cdot m$ constraints of the \textsc{Max-2Lin(3)} instance so, by Theorem \ref{thm:hastad}, we have $\alpha \leq 1/2 + \epsilon'$.
+
+The number of clauses satisfied by $x$ can be bounded as follows:
+\begin{eqnarray*}
+4 \cdot \alpha \cdot m + 3 \cdot (1-\alpha) \cdot m & = & (3 + \alpha) \cdot m \\
+& \leq & \left(3 + \frac{1}{2} + \epsilon'\right) \cdot m \\
+& = & \left(\frac{7}{8} + \frac{\epsilon'}{4}\right) \cdot 4 \cdot m.
+\end{eqnarray*}
+
+To summarize, if we started with a yes instance of $L$ then we can satisfy a $(1-\epsilon')$-fraction of constraints and if we started with a no instance of $L$
+then we can satisfy at most a $(7/8 + \epsilon'/4)$-fraction. For any given constant $\epsilon > 0$, we can choose $\epsilon' > 0$ small enough so that
+\[ \frac{\frac{7}{8} + \frac{\epsilon'}{4}}{1 - \epsilon'} < \frac{7}{8} + \epsilon. \]
+This establishes the hardness of approximating \textsc{Max-3SAT} with an approximation guarantee of $7/8+\epsilon$.
+\end{proof}
+
+\section{The PCP Theorem}
+The techniques above demonstrate how we can reduce from a problem with a {\em hardness gap} to another problem. However, it assumes that there is already an appropriate problem
+to reduce from that has a sufficiently large hardness gap.
+
+There must be an original problem with a {\em hardness gap} that we can use to start this process, but where does it come from?
+This is analogous to the theory of {\bf NP}-completeness you likely saw in your algorithms courses: we can reduce an {\bf NP}-complete problem to another problem in {\bf NP} to prove
+that it is also {\bf NP}-complete, but where does the first {\bf NP}-complete problem come from?
+
+In the case of {\bf NP}-completeness, the Cook-Levin theorem gives us an initial NP-complete problem: \textsc{SAT}. However, a careful examination of the proof you likely saw for this shows
+that even in the {\em no} case,  it is still possible to satisfy most clauses (probably even all except one last clause which asserts the final state is the accepting state)!
+We need a better starting point to begin demonstrating hardness gaps.
+
+The answer for hardness gaps is the {\em PCP Theorem} (discussed below), which can be seen as a robust version of the Cook-Levin theorem. We will use it to produce an instance of \textsc{Max-SAT}
+that has a constant hardness gap. This will show that there is no $c$-approximation for \textsc{Max-SAT} for some constant $c < 1$. Getting optimal constants requires a lot more work,
+but at least this shows there is no PTAS for \textsc{Max-SAT}.
+
+\subsection{Verifiers for NP}
+One way to define the class {\bf NP} is to discuss it in terms of verifiers. Informally, you know {\bf NP} to be the class of all languages where a proof of membership can be efficiently checked.
+For example, we can efficiently check that a proposed Hamiltonian cycle is indeed a Hamiltonian cycle, so the language $L$ of Hamiltonian graphs is in NP.
+
+More formally, we say that $L \in {\bf NP}$ if there is a Turing Maching $V$ that reads two inputs $x, \pi$. Here, $x$ is an instance of the decision problem $x \in L?$ and $\pi$ is a proposed
+proof of this statement. Then $V(x,\pi)$ runs in ${\rm poly}(|x|$) time and decides whether to accept the proof $\pi$ of the statement $x \in L$ or not. Furthermore, $V$ has the following properties
+for an input $x$:
+\begin{itemize}
+\item Completeness: If $x \in L$, then there is some proof string $\pi$ such that $V(x, \pi)$ = \textsc{accept}.
+\item Soundness: If $x \not\in L$, then $V(x,\pi)$ = \textsc{reject} for every proof string $\pi$.
+\end{itemize}
+
+Now consider the following alternative verifier.
+\begin{definition}
+An $(r(n), q(n))$-restricted verifier for a language $L$ with completeness $c$ and soundness $s$ is a polynomial-time Turing Machine $V$ that reads three inputs $x,b,\pi$,
+where we think of $x$ and the input string, $b$ as the random bit string, and $\pi$ as the proof string. The verifier $V$ has the following properties:
+\begin{itemize}
+\item $V$ has random access to $\pi$.
+\item $V$ runs in ${\rm poly}(|x|)$ time, reads only the first $r(|x|)$ bits of $b$, and only $q(|x|)$ bits of $\pi$ (which can be any of the bits of $\pi$, not just the first $q(|x|)$).
+\item $V$ queries $\pi$ {\em non-adaptively}: it reads the random bit string $b$ and decides which $q(n)$ bits of $\pi$ to query before looking any of them.
+\item {\em Completeness}: If $x \in L$ then there is some proof string $\pi$ such that $\displaystyle \Pr_{b \sim \{0,1\}^{r(|x|)}} [V(x,b,\pi) = \textsc{ accept}] \geq c$.
+\item {\em Soundness}: If $x \not\in L$ then $\displaystyle \Pr_{b \sim \{0,1\}^{r(|x|)}} [V(x,b,\pi) = \textsc{ accept}] \leq s$ for every proof string $\pi$.
+\end{itemize}
+Here, the probability is over choosing the random bit string $b$ uniformly from $\{0,1\}^{r(|x|)}$.
+\end{definition}
+
+So, what languages have such a verifier? It depends on the parameters $r(n), q(n), c, s$, and we define a class of languages for each such setting of parameters.
+Here, the term {\bf PCP} stands for ``probabilistically checkable proof''.
+
+\begin{definition}
+${\bf PCP}_{c,s}(r(n), q(n)$ is the class of all languages $L$ that have an $(r(n),q(n)$-restricted verifier with completeness $c$ and soundness $s$.
+\end{definition}
+Sometimes the completeness and soundness parameters are omitted from the definition, in which case we understand that ${\bf PCP}(r(n), q(n)) = {\bf PCP}_{1,1/2}(r(n), q(n))$.
+
+For example:
+\begin{itemize}
+\item ${\bf PCP}_{1,0}(0,0) = {\bf P}$
+\item ${\bf PCP}_{1,0}(0,{\rm poly}(n)) = {\bf NP}$
+\item ${\bf PCP}_{1/2,0}({\rm poly}(n),0) = {\bf RP}$ (the class of languages that can be solved with a poly-time randomized algorithm with one-sided error)
+\end{itemize}
+
+The major result that will be our starting point for gap reductions is the following celebrated theorem.
+\begin{theorem}[The PCP Theorem~\cite{AS98,A+98}]\label{thm:pcp}
+${\bf PCP}_{1,1/2}(r \cdot \log_2 n, q) = {\bf NP}$ for some constants $r,q$.
+\end{theorem}
+Sometimes this is stated simply as ${\bf PCP}(O(\log n), O(1)) = {\bf NP}$.
+
+The remarkable part of this statement is that we can write a proof for any language in {\bf NP} such that we only need to check a {\em constant} number
+of bits of the proof to decide if it is valid or not! The only sacrifice is that a no instance will only be rejected with some constant probability.
+The choice of the soundness constant of $1/2$ is a bit arbitrary; we can decrease it by simply running $V$ multiple times on the same proof $\pi$. In particular,
+for any $k \geq 1$ we have ${\bf NP} = {\bf PCP}_{1,1/2^k} (k \cdot r \cdot \log_2 n, k \cdot q)$.
+
+Unfortunately, we do not have time to see a proof of the PCP theorem in our lectures. One direction, namely ${\bf PCP}_{1,1/2}(r \cdot \log_2 n, q) \subseteq {\bf NP}$,
+is somewhat simple and will be discussed it briefly below. However, the other direction is much more difficult (and {\bf much} more interesting!). A full proof can be found in the book by Arora and Barak~\cite{AB09}
+mentioned on the class webpage.
+
+If anyone is curious, I think it would be fun running a few seminars to discuss the proof! :)
+
+\section{Hardness from PCPs}
+We show how to use the PCP theorem (Theorem \ref{thm:pcp}) to get a hardness gap in \textsc{SAT}.
+
+\begin{theorem}\label{thm:qsat}
+There is a constant $q \geq 1$ such that for any language $L \in {\bf NP}$ there is a reduction from $L$ to \textsc{Max-}q\textsc{SAT}
+such that:
+\begin{itemize}
+\item Completeness: If the instance of $L$ is a {\em yes} instance, then the \textsc{Max-}q\textsc{SAT} instance is satisfiable.
+\item Soundness: If the instance of $L$ is a {\em no} instance, then every truth assignment for the \textsc{Max-}q\textsc{SAT} instance 
+satisfies at most a $\left(1-\frac{1}{2^{q+1}}\right)$-fraction of satisfied clauses.
+\end{itemize}
+\end{theorem}
+Thus, we cannot approximate \textsc{Max-}q\textsc{SAT} within a ratio better than $1-2^{-q-1}$, which is close to the $1-2^{-q}$ approximation
+we get with the random truth assignment for instances with exactly $q$ variables per clause.
+
+\begin{proof}
+Let $V$ be an $(r \cdot \log_2 n, q)$-restricted verifier for $L$ with completeness 1 and soundness 1/2 (c.f. Theorem \ref{thm:pcp}).
+Let $x$ be an instance of the decision problem $x \in L?$ and say $n = |x|$.
+
+We have one variable in the \textsc{Max-}q\textsc{SAT} for each index into the proof string. Since there are $2^{r \cdot \log_2 n} = n^r$ random
+bit strings and since only $q$ bits are queried, then there are at most $q \cdot n^r = {\rm poly}(n)$ variables. We will think of a particular proof
+string as a setting of values to the variables of the \textsc{Max-}q\textsc{SAT} instance and vice-versa.
+
+For every $b \in \{0,1\}^{r \cdot \log_2 n}$, we simulate $V$ given random bit string $b$ to determine the indices $i^b_1, \ldots, i^b_q$ of $\pi$
+that will be queried. Consider the boolean function $f^b : \{0,1\}^q \rightarrow \{0,1\}$ over variables $\pi^b = (\pi_{i^b_1}, \ldots, \pi_{i^b_q})$ where $f^b(\pi^b) = 1$ if and only if $V$, when given random string $b$,
+accepts a proof $\pi$ that agrees with $\pi^b$ on the queried bits.
+
+It is a standard exercise from digital logic design to show that $f^b$ can be represented by a $q$-CNF formula.
+For example, if $q = 3$ and $(0,1,0), (1,1,0)$ are the only settings of values to $\pi^b$
+that cause $V$ to reject on random string $b$, then the clauses in this $q$-CNF representing $f^b$ are:
+\[ \pi_{i^b_1} \vee \overline \pi_{i^b_2} \vee \pi_{i^b_3} ~~~~\text{   and   }~~~~ \overline \pi_{i^b_1} \vee \overline \pi_{i^b_2} \vee \pi_{i^b_3} \]
+Let $C(b)$ be the clauses in the $q$-CNF representation of $f^b$. The final instance consist of clauses $\displaystyle\bigcup_{b \in \{0,1\}^{r \cdot \log_2 n}} C(b)$
+(this is a disjoint union, keep all copies of each clause).
+Let $\Phi$ denote this $q$-CNF and let $m = \sum_b |C(b)|$ denote the number of clauses in $\Phi$.
+
+Since $|C(b)| \leq 2^q$ for each $b$, then $m \leq 2^q \cdot n^r$, which is polynomial.
+Furthermore, computing $C(b)$ for a given $b$ requires only $2^q$ simulations of $V$, each of which takes polynomial time, so this construction of $\Phi$ takes polynomial time.
+
+{\bf Important Observation}\\
+For an assignment/proof string $\pi$ and for each $b \in \{0,1\}^{r \cdot \log_2 n}$, all clauses in $C(b)$ are satisfied by $\pi$ if and only if 
+$V(x,b,\pi)$ accepts. This is simply by construction of the clause sets $C(b)$.
+
+{\bf Completeness}\\
+If $x$ was a {\em yes} instance (i.e $x \in L$) then there is some $\pi$ such that $V(x,b,\pi)$ accepts for every $b \in \{0,1\}^{r \cdot \log_2 n}$. This means using $\pi$
+as the truth assignment for $\Phi$ causes every clause in every $C(b)$ to be satisfied, so all $m$ clauses of $\Phi$ are satisfied.
+
+{\bf Soundness}\\
+Now suppose that $x$ is a {\em no} instance. This means $V(x,b,\pi)$ rejects every proof $\pi$ for at least half of the random bit strings $b \in \{0,1\}^{r \cdot \log_2 n}$.
+
+Consider a truth assignment $\pi$ for $\Phi$ and let $\alpha \cdot n^r$ be the number of $b$ such that all clauses in $C(b)$ are satisfied by $\pi$.
+This means the number of satisfied clauses is at most $m - (1-\alpha) \cdot n^r$.
+Since $V$ accepts $\pi$ with probability $\leq 1/2$ and since there are $n^r$ possible random strings, then the above observation means $\alpha \leq 1/2$.
+
+We observed above that $m \leq 2^q \cdot |C(b)| = 2^q \cdot n^r$. Thus, the number of satisfied clauses is at most
+\[ m - (1-\alpha) \cdot n^r \leq m - n^r/2 \leq m - \frac{m}{2^{q+1}} = \left(1 - \frac{1}{2^{q+1}}\right) \cdot m. \]
+\end{proof}
+
+Note the importance of the various parameters in the PCP verifier. If we can ensure fewer bits are queried by the verifier, then we prove a stronger hardness bound using the same reduction.
+Also, we used the simple bound $m \leq 2^q \cdot n^r$, but a sharper bound (i.e. showing that even fewer clauses are in $C(b)$) produces a better hardness lower bound.
+For example, we can at least make the small observation that $|C(b)| \leq 2^q-1$, otherwise $V$ does not accept any proof after reading the random bit string $b$.
+(in which case we certainly know that $x \not\in L$). This leads to a slightly better gap of $1-1/(2^{q+1}-2)$, which is better than $1-1/2^{q+1}$ for this constant $q$.
+What I'm trying to stress here is that many aspects of how the verifier works are very important to understand the best hardness results we can prove.
+
+Finally, as an interesting side note we can show the easy part of the PCP Theorem: for any constants $r,q$ we have ${\bf PCP}_{1,1/2}(r \cdot \log_2 n, q) \subseteq {\bf NP}$.
+Just use the reduction from the proof of Theorem \ref{thm:qsat} starting with a verifier $V$ for a language $L \in {\bf PCP}_{1,1/2}(r \cdot \log_2 n, q)$.
+This produces a \textsc{SAT} instance that is satisfiable if and only if the original instance is a {\em yes} instance. Since we have reduced $L$ to a problem in {\bf NP} in polynomial time,
+$L \in {\bf NP}$.
+
+\section{Discussion}
+The proof of the PCP Theorem as stated in Theorem \ref{thm:pcp} initially appeared in a paper by Arora, Lund, Motwani, Sudan, and Szegedy~\cite{A+98} (it first appeared
+in 1992). The result is traditionally credited to this work and a slightly earlier work of Arora and Safra~\cite{AS98} (again, this first appeared in 1992).
+
+This proof builds on a series of interesting
+ideas that we do not have time to summarize here. A survey by Ryan O'Donnell gives a great historical overview of the literature leading up to the proof~\cite{O05}.
+Likewise, H{\aa}stad's tight hardness bounds for \textsc{Max-2Lin(3)} and \textsc{Max-3SAT} are products of many innovative ideas used to refine the PCP Theorem~\cite{H01}.
+
+A much simpler proof of the PCP theorem was discovered by Dinur~\cite{D07} and can also be found in the book by Arora and Barak~\cite{AB09}.
+This book also contains most of the proof of H{\aa}stad's theorems mentioned in these lectures.
+
+\section*{References}
+
+\begin{itemize}
+\item[AB09]
+S.~Arora and B.~Barak,
+{\em Computational Complexity: A Modern Approach},
+Cambridge University Press, 2009.
+
+\item[A+98]
+S.~Arora, C.~Lund, R.~Motwani, M.~Sudan, M.~Szegedy,
+Proof verification and the hardness of approximation,
+Journal of the ACM, 45(3):501-555, 1998.
+
+\item[AS98]
+S.~Arora and S.~Safra,
+Probabilistic checking of proofs: a new characterization of NP,
+Journal of the ACM, 45(1):70-122, 1998.
+
+\item[D07]
+I.~Dinur,
+The PCP theorem by gap amplification,
+Journal of the ACM, 54(3), 2007.
+
+\item[H01]
+J.~H{\aa}stad,
+Some optimal inapproximability results,
+Journal of the ACM, 48(4):798--859, 2001.
+
+\item[O05]
+R.~O'Donnell,
+A history of the PCP theorem,\\
+\url{http://courses.cs.washington.edu/courses/cse533/05au/pcp-history.pdf}
+\end{itemize}
+
+\end{document}

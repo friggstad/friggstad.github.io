@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html>
+<title>CMPUT 675 - Approximation Algorithms</title>
+
+<body>
+
+
+<h2>CMPUT 675 - Approximation Algorithms - Fall 2014</h2>
+
+<b>Instructor</b>: Zachary Friggstad <br>
+<b>Contact Information</b>: <a href="http://webdocs.cs.ualberta.ca/~zacharyf">Click Here</a><br>
+<b>Lecture</b>: MWF 1:00 - 1:50 pm, CSC B 41<br>
+<b>Office Hours</b>: 2:00 - 3:00 pm on Monday and Tuesday<br>
+
+<br>
+
+<a href="675_f14_syllabus.pdf">Syllabus</a>
+
+<br><br>
+
+<b>Resources</b>: There is no required textbook, but many lectures will cover topics from the following.
+<ul>
+<li><a href="http://www.designofapproxalgs.com/">The Design of Approximation Algorithms</a>,
+David P. Williamson and David B. Shmoys, Cambridge University Press, 2011.</li>
+</ul>
+It is available at the bookstore.
+
+<br><br><hr>
+
+<h3>Scribe Notes</h3>
+
+Template: <a href="notes/tex/template.tex">.tex</a> and <a href="notes/template.pdf">.pdf</a>
+
+<br><br>
+
+<a href="schedule.html">Schedule</a> <br>
+Eventually, each student should provide notes for 3 lectures. You can sign up for a lecture at any time,
+but if you want to reserve your place in advance then pick an empty slot and send me an email. I will
+enter your name on the schedule.
+
+<br><br>
+
+<style type="text/css">
+td.shade {
+	background-color: #EEEEEE; color: black;
+}
+</style>
+<style>
+table,th,td
+{
+border:1px solid black;
+border-collapse:collapse
+}
+</style>
+
+<b>WS</b> = the Williamson and Shmoys textbook<br>
+<b>LRS</b> = the Lau, Ravi, and Singh text mentioned below<br>
+<b>V</b> = the Vazirani text mentioned below<br>
+<b>AB</b> = the Arora and Barak text mentioned below
+
+<br><br>
+
+Please point out any typos in the notes.
+
+<br><br>
+
+<table>
+  <tr>
+    <th>Date</th>
+    <th>Topic</th>
+    <th>Reference</th>
+    <th>Scribe</th>
+    <th>Notes</th>
+  </tr>
+
+  <tr>
+    <td class="shade">&nbsp;Sep 3,5&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/sep03-675.pdf">Intro, Vertex Cover, Steiner Tree</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>WS</b> - Chapter 1.1&nbsp;</td>
+    <td class="shade">&nbsp;Mohammad Salavatipour&nbsp;</td>
+    <td class="shade">&nbsp;Lectured by Mohammad Salavatipour&nbsp;</td>
+  </tr>
+
+  <tr>
+    <td>&nbsp;Sep 8&nbsp;</td>
+    <td>&nbsp;<a href="notes/sep08-675.pdf">Steiner Tree, Traveling Salesman Problem</a>, <a href="notes/tex/sep08-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>WS</b> - Exercise 2.5, Chapter 2.4&nbsp;</td>
+    <td>&nbsp;Zac Friggstad&nbsp;</td>
+    <td></td> 
+  </tr>
+
+  <tr>
+    <td class="shade">&nbsp;Sep 10&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/sep10-675.pdf">Traveling Salesman Problem</a>, <a href="notes/tex/sep10-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>WS</b> - Chapter 2.4&nbsp;</td>
+    <td class="shade">&nbsp;Antonio Carlos Salzvedel Furtado Junior&nbsp;</td>
+    <td class="shade"></td>
+  </tr>
+
+  <tr>
+    <td>&nbsp;Sep 12&nbsp;</td>
+    <td>&nbsp;<a href="notes/sep12-675.pdf">k-Centre and Set Cover</a>, <a href="notes/tex/sep12-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>WS</b> - Chapters 2.2, 1.6&nbsp;</td>
+    <td>&nbsp;Leah Hackman&nbsp;</td>
+    <td></td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Sep 15&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/sep15-675.pdf">Set Cover and Knapsack</a>, <a href="notes/tex/sep15-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>WS</b> - Chapters 1.6, 3.1&nbsp;</td>
+    <td class="shade">&nbsp;Bradley Hauer&nbsp;</td>
+    <td class="shade"></td>
+  </tr>
+  
+  <tr>
+    <td>&nbsp;Sep 17&nbsp;</td>
+    <td>&nbsp;<a href="notes/sep17-675.pdf">Minimizing Makespan on Identical Parallel Machines</a>, <a href="notes/tex/sep17-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>WS</b> - Chapter 3.2&nbsp;</td>
+    <td>&nbsp;Chris Martin&nbsp;</td>
+    <td></td>
+  <tr>
+
+
+  <tr>
+    <td class="shade">&nbsp;Sep 19&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/sep19-675.pdf">Bin Packing Asymptotic PTAS</a>, <a href="notes/tex/sep19-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>WS</b> - Chapter 3.3&nbsp;</td>
+    <td class="shade">&nbsp;Yifeng Zhang&nbsp;</td>
+    <td class="shade"></td>
+  </tr>
+
+  <tr>
+    <td>&nbsp;Sep 22&nbsp;</td>
+    <td>&nbsp;<a href="notes/sep22-675.pdf">Linear Programming Introduction</a>, <a href="notes/tex/sep22-675.tex">.tex</a>, <a href="notes/tex/lp_1.pdf">figure</a>&nbsp;</td>
+    <td></td>
+    <td>&nbsp;Zac Friggstad&nbsp;</td>
+    <td>&nbsp;See also <b>LRS</b> - Chapter 2.1.&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Sep 24&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/sep24-675.pdf">Knapsack and MAX SAT</a>, <a href="notes/tex/sep24-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>WS</b> - Chapter 5.3&nbsp;</td>
+    <td class="shade">&nbsp;Nikos Fasarakis-Hilliard&nbsp;</td>
+    <td class="shade"></td>
+  </tr>
+
+  <tr>
+    <td>&nbsp;Sep 26&nbsp;</td>
+    <td>&nbsp;<a href="notes/sep26-675.pdf">MAX SAT and Random Variables</a>, <a href="notes/tex/sep26-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>WS</b> - Chapters 5.4, 5.5&nbsp;</td>
+    <td>&nbsp;Antonio Carlos Salzvedel Furtado Junior&nbsp;</td>
+    <td></td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Sep 29&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/sep29-675.pdf">Chernoff Bounds and Minimizing Congestion</a>, <a href="notes/tex/sep29-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>WS</b> - Chapters 5.10, 5.11&nbsp;</td>
+    <td class="shade">&nbsp;Bradley Hauer&nbsp;</td>
+    <td class="shade"></td>
+  </tr>
+
+  <tr>
+    <td>&nbsp;Oct 1&nbsp;</td>
+    <td>&nbsp;<a href="notes/oct01-675.pdf">Separation Oracles and Multicut (Part 1)</a>, <a href="notes/tex/oct01-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>WS</b> - Chapter 8.3&nbsp;</td>
+    <td>&nbsp;Chris Martin&nbsp;</td>
+    <td></td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 3&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/oct03-675.pdf">Multicut (Part 2)</a>, <a href="notes/tex/oct03-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>WS</b> - Chapter 8.3&nbsp;</td>
+    <td class="shade">&nbsp;Leah Hackman&nbsp;</td>
+    <td class="shade"></td>
+  </tr>
+
+  <tr>
+    <td>&nbsp;Oct 6,8&nbsp;</td>
+    <td>&nbsp;<a href="notes/oct06-675.pdf">LP Duality and Facility Location</a>, <a href="notes/tex/oct06-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>WS</b> - Chapter 4.5&nbsp;</td>
+    <td>&nbsp;Zac Friggstad&nbsp;</td>
+    <td>&nbsp;See also <b>V</b> - Chapter 12&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 10&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/oct10-675.pdf">Multicut in Trees</a>, <a href="notes/tex/oct10-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>V</b> - Chapter 18&nbsp;</td>
+    <td class="shade">&nbsp;Nikos Fasarakis-Hilliard&nbsp;</td>
+    <td class="shade"></td>
+  </tr>
+
+  <tr>
+    <td>&nbsp;Oct 15&nbsp;</td>
+    <td>&nbsp;<a href="notes/oct15-675.pdf">Steiner Forest</a>, <a href="notes/tex/oct15-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>WS</b> - Chapter 7.4&nbsp;</td>
+    <td>&nbsp;Yifeng Zhang&nbsp;</td>
+    <td>&nbsp;&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 17&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/oct17-675.pdf">Steiner Forest and k-Median</a>, <a href="notes/tex/oct17-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>V</b> - Chapters 7.4, 9.2&nbsp;</td>
+    <td class="shade">&nbsp;Nikos Fasarakis-Hilliard&nbsp;</td>
+    <td class="shade"></td>
+  </tr>
+
+  <tr>
+    <td>&nbsp;Oct 20&nbsp;</td>
+    <td>&nbsp;<a href="notes/oct20-675.pdf">k-Median</a>, <a href="notes/tex/oct20-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>WS</b> - Chapter 9.2&nbsp;</td>
+    <td>&nbsp;Zac Friggstad&nbsp;</td>
+    <td>&nbsp;&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 22&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/oct22-675.pdf">Semidefinite Programming and Max Cut</a>, <a href="notes/tex/oct22-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>WS</b> - Chapter 6.1, 6.2&nbsp;</td>
+    <td class="shade">&nbsp;Zac Friggstad&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Oct 24&nbsp;</td>
+    <td>&nbsp;<a href="notes/oct24-675.pdf">Nearly-Tight Max Cut SDP Gap and Max 2SAT</a>, <a href="notes/tex/oct24-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>V</b> - Example 26.12, Ch. 26.5&nbsp;</td>
+    <td>&nbsp;Chris Martin&nbsp;</td>
+    <td>&nbsp;&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 27&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/oct27-675.pdf">Colouring 3-Colourable Graphs</a>, <a href="notes/tex/oct27-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>WS</b> - Chapter 6.5&nbsp;</td>
+    <td class="shade">&nbsp;Bradley Hauer&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Oct 29&nbsp;</td>
+    <td>&nbsp;<a href="notes/oct29-675.pdf">Tree Metrics - Part I</a>, <a href="notes/tex/oct29-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>WS</b> - Chapter 8.5&nbsp;</td>
+    <td>&nbsp;Leah Hackman&nbsp;</td>
+    <td>&nbsp;&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 31&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/oct31-675.pdf">Tree Metrics - Part II</a>, <a href="notes/tex/oct31-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>WS</b> - Chapter 8.5&nbsp;</td>
+    <td class="shade">&nbsp;Yifeng Zhang&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Nov 3,5&nbsp;</td>
+    <td>&nbsp;<a href="notes/nov03-675.pdf">Group Steiner Tree</a>, <a href="notes/tex/nov03-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<a href="http://www2.tepper.cmu.edu/andrew/ravi/public/gst.ps">GKR Paper</a>&nbsp;</td>
+    <td>&nbsp;Zac Friggstad&nbsp;</td>
+    <td>&nbsp;We used simplifications from <a href="http://arxiv.org/abs/1111.5473">Rothvoss' Paper</a>&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Nov 7,12&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/nov07-675.pdf">k-MST and Prize-Collecting Steiner Tree</a>, <a href="notes/tex/nov07-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<a href="http://theory.stanford.edu/~tim/papers/kmst.pdf">CRW Paper</a>&nbsp;</td>
+    <td class="shade">&nbsp;Zac Friggstad&nbsp;</td>
+    <td class="shade">&nbsp;Also Exercise 14.1 and 14.2 in <b>WS</b>&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Nov 14&nbsp;</td>
+    <td>&nbsp;<a href="notes/nov14-675.pdf">Scheduling on Unrelated Machines</a>, <a href="notes/tex/nov14-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>LRS</b> - Section 3.2&nbsp;</td>
+    <td>&nbsp;Antonio Carlos Salzvedel Furtado Junior&nbsp;</td>
+    <td>&nbsp;A different proof is Section 11.1 of <b>WS</b>&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Nov 17,19&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/nov17-675.pdf">Bounded Degree Spanning Trees</a>, <a href="notes/tex/nov17-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>LRS</b> - Section 4.4&nbsp;</td>
+    <td class="shade">&nbsp;Zac Friggstad&nbsp;</td>
+    <td class="shade">&nbsp;Also Section 11.2 in <b>WS</b>&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Nov 21,24&nbsp;</td>
+    <td>&nbsp;<a href="notes/nov21-675.pdf">Introduction to Hardness</a>, <a href="notes/tex/nov21-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>V</b> - Sections 29.1 to 29.3&nbsp;</td>
+    <td>&nbsp;Zac Friggstad&nbsp;</td>
+    <td>&nbsp;Also Chapter 16 of <b>WS</b>&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Nov 26&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/nov26-675.pdf">Maximum Independent Set Hardness</a>, <a href="notes/tex/nov26-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>V</b> - Section 26.9&nbsp;</td>
+    <td class="shade">&nbsp;Zac Friggstad&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Nov 28&nbsp;</td>
+    <td>&nbsp;<a href="notes/nov28-675.pdf">Set Cover Hardness</a>, <a href="notes/tex/nov28-675.tex">.tex</a>&nbsp;</td>
+    <td>&nbsp;<b>WS</b> - Sections 16.4&nbsp;</td>
+    <td>&nbsp;Zac Friggstad&nbsp;</td>
+    <td>&nbsp;Also Section 29.7 of <b>V</b>&nbsp;</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Dec 1,3&nbsp;</td>
+    <td class="shade">&nbsp;<a href="notes/dec01-675.pdf">Håstad's Max-2Lin(3) Hardness</a>, <a href="notes/tex/dec01-675.tex">.tex</a>&nbsp;</td>
+    <td class="shade">&nbsp;<b>AB</b> - Section 26.9&nbsp;</td>
+    <td class="shade">&nbsp;Zac Friggstad&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp;</td>
+  <tr>
+
+</table>
+
+<br><br><hr>
+
+<h3>Assignments</h3>
+
+<ul>
+<li><a href="assignments/675_f14_a0.pdf">Assignment 0</a>: Optional - <a href="assignments/sol/a0_sol_675.pdf">Solution</a></li>
+<li><a href="assignments/675_f14_a1.pdf">Assignment 1</a>: Due Sep 24 - <a href="assignments/sol/a1_sol_675.pdf">Solution</a></li>
+<li><a href="assignments/675_f14_a2.pdf">Assignment 2</a>: Due Oct 8  - <a href="assignments/sol/a2_sol_675.pdf">Solution</a></li>
+<li><a href="assignments/675_f14_a3.pdf">Assignment 3</a>: Due Oct 29 - <a href="assignments/sol/a3_sol_675.pdf">Solution</a></li>
+<li><a href="assignments/675_f14_a4.pdf">Assignment 4</a>: Due Nov 14 - <a href="assignments/sol/a4_sol_675.pdf">Solution</a></li>
+<li><a href="assignments/675_f14_a5.pdf">Assignment 5</a>: Due Dec 5 - <a href="assignments/sol/a5_sol_675.pdf">Solution</a></li>
+</ul>
+
+<br><hr>
+
+<h3>Announcements</h3>
+<ul>
+<li><B>Dec 8</b>: The last of the scribe notes have been added, assignment 5 solutions are available, and I added some pointers to further reading on expander graphs
+to the Nov 26 lecture notes.</li><br>
+<li><b>Dec 1</b>: The first part of the Max-2Lin(3) hardness notes are available. Please study them to get familiar with the ideas before next lecture.</li><br>
+<li><b>Nov 20</b>: Assignment 3 and 4 solutions are available.</li><br>
+<li><b>Nov 18</b>: Assignment 5 (the last one) is available.</li><br>
+<li><b>Nov 4</b>: An error in the illustration of N<sub>i</sub> in Figure 1 on Assignment 4 has been corrected.</li><br>
+<li><b>Oct 29</b>: Assignment 4 is available.</li><br>
+<li><b>Oct 20</b>: There was a discrepancy in assignment 3 on the weight of question 1. This has been corrected.</li><br>
+<li><b>Oct 16</b>: Assignment 2 solutions are available now.</li><br>
+<li><b>Oct 15</b>: The project information is up. I will add more suggestions in the next few days.</li><br>
+<li><b>Oct 15</b>: A typo in question 1 part 3 of assignment 3 was fixed.</li><br>
+<li><b>Oct 13</b>: Assignment 3 is up. The background for the last question will be presented on either the 15th or 17th.</li><br>
+<li><b>Sep 29</b>: Assignment 1 solutions are available.</li><br>
+<li><b>Sep 22</b>: Assignment 2 is up. Good luck!</li><br>
+<li><b>Sep 19</b>: Solutions for assignment 0 are up. They are password protected, email me if you want the password.</li><br>
+<li><b>Sep 17</b>: Assignment 1, option 2 typo: "the odd degree nodes of D-{s,t}" should be "the odd degree nodes of V-{s,t}". The description is updated.</li><br>
+<li><b>Sep 13</b>: A brief description of Eulerian tours in directed graphs was added to Option 1 in Assignment 1.</li><br>
+<li><b>Sep 13</b>: The scribe template has been slightly updated to include an example of referencing a paper. Also, please let me know if you find any errors in the notes.</li><br>
+<li><b>Sep 9</b>: A scribe note schedule is up (link above). Sign up for a free slot by sending me an email (first come, first serve basis).
+</li><br>
+<li><b>Sep 9</b>: The syllabus was slightly updated again to indicate my office hours end at 3:00 pm on both days.
+</li><br>
+<li><b>Sep 9</b>: Assignment 1 is up. You get a couple of extra days to complete it since the necessary background will not be covered until tomorrow. Sorry it is slightly late, I had trouble uploading it from home last night.
+</li><br>
+<li><b>Sep 8</b>: I'm back from my trip. See you in class!
+</li><br>
+<li><b>Sep 4</b>: The lecture hours in the syllabus were incorrect. This is fixed.</li>
+</ul>
+
+<br><hr>
+
+<h3>Project Information</h3>
+Can be found <a href="project.html">here</a>. Feel free to ask me for more project suggestions.
+
+<br><br><hr>
+
+<h3>Additional Resources</h3>
+
+
+Some texts that are related to topics we will cover. They are useful for further study in this field.
+<ul>
+<li><a href="http://research.microsoft.com/en-us/um/people/mohits/book.html">Iterative Methods in Combinatorial Optimization</a>, Lap Chi Lau, R. Ravi, and Mohit Singh, Cambridge University Press, 2011.</li>
+
+<li><a href="http://www.cs.princeton.edu/theory/complexity/">Computational Complexity: A Modern Approach</a>, Sanjeev Arora and Boaz Barak, Cambridge University Press, 2009.</li>
+
+<li><a href="http://www.cc.gatech.edu/fac/Vijay.Vazirani/book.pdf">Approximation Algorithms</a>, Vijay V. Vazirani, Springer-Verlag, Berlin, 2001.
+</ul>
+
+
+Similar courses with nice scribe notes.
+<ul>
+<li><a href="http://webdocs.cs.ualberta.ca/~mreza/courses/Approx13/index.html">Approximation Algorithms and Approximability</a> by Mohammad R. Salavatipour</li>
+
+<li><a href="https://courses.engr.illinois.edu/cs598csc/sp2011/">Approximation Algorithms</a> by Chandra Chekuri</li>
+
+<li><a href="http://www.cs.cmu.edu/afs/cs/academic/class/15854-f05/www/">Approximation Algorithms</a> by Anupam Gupta and R. Ravi</li>
+
+<li><a href="http://www.cs.cmu.edu/~anupamg/adv-approx/">Advanced Approximation Algorithms</a> by Anupam Gupta and Ryan O'Donnell</li>
+</ul>
+
+Courses on related material with nice scribe notes.
+<ul>
+<li><a href="https://courses.engr.illinois.edu/cs598csc/sp2010/">Topics in Combinatorial Optimization</a> by Chandra Chekuri</li>
+
+<li><a href="http://courses.cs.washington.edu/courses/cse533/05au/">The PCP Theorem and Hardness of Approximation</a> by Venkatesan Guruswami and Ryan O'Donnell</li>
+
+<li><a href="http://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15859-f11/www/">Linear and Semidefinite Programming</a> by Anupam Gupta and Ryan O'Donnell</li>
+</ul>
+
+
+</body>
+</html>

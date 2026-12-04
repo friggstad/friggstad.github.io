@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#1c7720">
+  <title>UofA Contest</title>
+
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <!-- CSS EXTERNAL -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+  <!-- CSS Internal-->
+  <link href="../css/paper.css" type="text/css" rel="stylesheet" media="screen,projection"/>
+  <link href="../css/style.css" type="text/css" rel="stylesheet" media="screen,projection"/>
+
+  <!-- Math Jax -->
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+  <style>
+    table, th, td { border: 1px solid black; border-collaplse: collapse; }
+    th, td { padding: 10px; }
+  </style>
+</head>
+
+<body>
+  <!-- Nav Bar-->
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <!-- Brand and toggle get grouped for better mobile display -->
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a href="../">
+          <img src="../assets/img/1.png" height="64" width="64">
+        </a>
+      </div>
+
+      <!-- Collect the nav links, forms, and other content for toggling -->
+      <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="../aboutus/">About Us</a></li>
+          <li><a href="../gettingstarted/">Getting Started</a></li>
+          <li><a href="https://github.com/UAPSPC/Code-Archive">Code Archive</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Pages <span class="caret"></span></a>
+	    <ul class="dropdown-menu">
+	      <li><a href="http://webdocs.cs.ualberta.ca/~contest/repositories/">UVa Tutorial</a></li>
+	    </ul>
+	  </li>
+	  <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Resources <span class="caret"></span></a>
+            <ul class="dropdown-menu">
+              <li><a href="https://uva.onlinejudge.org/">UVa Online Judge</a></li>
+              <li><a href="http://www.spoj.com/">Sphere Online Judge</a></li>
+              <li><a href="#">Outside Link Here</a></li>
+              <li role="separator" class="divider"></li>
+              <li><a href="http://en.cppreference.com/w/">CPP Reference</a></li>
+              <li><a href="#">Outside Link Here</a></li>
+              <li><a href="#">Outside Link Here</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div><!-- /.navbar-collapse -->
+    </div><!-- /.container-fluid -->
+  </nav>
+  <!-- End Nav -->
+
+
+
+  <!-- CONTENT -->
+  <div class="container bs-docs-container">
+
+    <div class="page-header main-header">
+      <h2 class="page-top">CMPUT 403: Practical Algorithmics</h2>
+    </div>
+
+    <p>
+      Winter 2015 <br>
+      Friday, CSC B-41, 3-5pm <br><br>
+      
+
+      <b>Instructor</b> <br>
+      <a href="http://webdocs.cs.ualberta.ca/~zacharyf/">Zachary Friggstad</a> <br>
+      email: zacharyf <br>
+      Office Hours: MW 3-4pm <br><br>
+
+      
+      <b>TA</b> <br>
+      <a href="http://webdocs.cs.ualberta.ca/~machado/">Marlos Machado</a> <br>
+      email: machado <br><br>
+
+      <b>Instructor/TA Email</b><br>
+      <a href="mailto:cmput-403-winter-2015@googlegroups.com">
+	cmput-403-winter-2015@googlegroups.com</a><br>
+      Use this to contact both Zac and Marlos, for faster response time.
+      Contact us individually only if your question is specific to one
+      of us. <br><br>
+
+      <b>Prerequisites</b> <br>
+      One of CMPUT 204 or CMPUT 275.<br>
+      At least one 300-level CMPUT course.<br>
+      CMPUT 304 is recommended but not required.
+    </p>
+
+    <div class="page-header">
+      <h3>Updates</h3>
+    </div>
+    <ul>
+      <li> <b>Mar 4</b>: Project proposal brief description added.
+      <li> <b>Jan 28</b>: Started the schedule for presenters.
+      <li> <b>Jan 27</b>: Added instructions on how to submit via astep from home using a terminal. </li>
+      <li> <b>Jan 23</b>: Started meeting notes. Slides from the lectures can be found <a href="http://webdocs.cs.ualberta.ca/~contest/meetingnotes/">here</a>.</li>
+      <li> <b>Jan 20</b>: Added instructor/TA email address and modified project description. </li>
+    </ul>
+
+    <div class="page-header">
+      <h3>Course Overview</h3>
+    </div>
+    <p>
+      Get credit for solving programming challenges!
+    </p>
+
+    <p>
+      This course is for anyone interested in designing and implementing efficient algorithms, such as (but certainly not limited to)
+      those taught in CMPUT 204, 275, and 304. The problems you solve are the same type as you would see on an <a href="https://icpc.baylor.edu/">ACM-ICPC</a>
+      programming contest. As a bonus, mastering these challenges will help you ace the technical portions of job interviews!
+    </p>
+
+    <p>
+      Though the course is associated with our <a href="http://webdocs.cs.ualberta.ca/~contest/">problem solving club</a>,
+      participation in an actual contest is not required. Your marks are earned individually.
+    </p>
+
+    <p>
+      This is largely a self-guided course. We meet with the programming club to discuss problem solving strategies, but you are mostly on your own for
+      solving the problems. As such, this course is best suited for those who are willing to invest <b>considerable</b> time and effort outside of the meetings.
+    </p>
+
+    <p>
+      Students are expected to know either C, C++ or Java. Otherwise you cannot solve some problems. You may use other languages on some other problems.
+    </p>
+
+    <div class="page-header">
+      <h3>Grading</h3>
+    </div>
+    <ul>
+      <li> 75% of the marks are earned from simply solving problems. Here is the list of requirements to get full marks in this category. More details
+      are given below in the <a href="#problem_grades">problem requirements</a> section.
+      <ul>
+	<li> Each problem is worth 1 or 2 marks, depending on its difficulty. You must earn 60 marks in total. </li><br>
+	<li> You must meet the problem requirements from the given categories. Your penalty for each category is the number
+	  of problems left to fulfil the requirements times 0.5% <br><br>
+
+	  Example: you solved GATTACA and two other string problems, but not Musical Plagiarism. Your deduction for this category is
+	  0.5% because you need to solve Musical Plagiarism to finish the category. <br><br>
+
+	  Example: you solved two string problems, but neither GATTACA nor Musical Plagiarism. Your deduction for this cateogory is 1%
+	  because you need to solve at least two more problems to finish off the category.
+      </ul>
+      </li>
+      
+
+      <br>
+
+      <li>
+	10% of the marks are earned from <a href="#champion">championing</a> a problem in a meeting.
+      </li>
+      
+      <br>
+
+      <li>
+	15% of the marks are earned from your <a href="#final_project">final project</a>.
+      </li>
+
+      <br>
+
+      <li>
+	Additionally, you must meet three milestones and attend most meetings. Each failed milestone results in a 10% deduction in your overall grade.
+	You are allowed to miss three meetings over the term. Missing any further meeting results in an additional 10% deduction.
+
+	<br><br>
+
+	Overall, if you miss all milestones and skip more than three meetings, the total deduction will be 40%!
+      </li>
+
+      <br>
+      <li>
+	<b>Summary</b><br>
+	P - number of points earned from problems (maximum 60) <br>
+	H - grade for championing a problem (out of 100) <br>
+	F - final project grade (out of 100) <br>
+	D - total deficiency of all problem categories <br>
+	M - # of missed milestones <br>
+	C - 1 mark if more than three club meetings are missed, 0 otherwise <br>
+
+	<br>
+
+	<pre><code>Final Grade = [P/60 * 75%] + [H/100 * 10%] + [F/100 * 15%] - [D * 0.5%] - [(M + C) * 10%]</pre></code>
+      </li>
+    </ul>
+
+    <p>
+      The grades are not scaled, the cutoffs are absolute. <br>
+      <ul>
+	<li> &ge; 95 A+ &nbsp;&nbsp; &ge; 90 A &nbsp;&nbsp; &ge; 85 A- </li>
+	<li> &ge; 80 B+ &nbsp;&nbsp; &ge; 75 B &nbsp;&nbsp; &ge; 70 B- </li>
+	<li> &ge; 65 C+ &nbsp;&nbsp; &ge; 60 C &nbsp;&nbsp; &ge; 55 C- </li>
+	<li> &ge; 50 D+ &nbsp;&nbsp; &ge; 45 D &nbsp;&nbsp; &lt; 45 F </li>
+      </ul>
+    </p>
+
+    <div class="page-header">
+      <h3>Course References</h3>
+    </div>
+    <p>
+      <b>Main Textbook:</b> <a href="http://cpbook.net/">Competitive Programming 3: The New Lower Bound of Programming Contests</a> by Steven and Felix Halem.
+
+      <br><br>
+
+      It can only be ordered through lulu.com (links are provided from the book's website). Check <a href="http://www.lulu.com/home">this page</a> for
+      discount offers.
+    </p>
+    
+    <p>
+      <b>Helpful Resources:</b>
+
+      <ul>
+	<li><a href="https://github.com/UAPSPC/Code-Archive">Our code archive</a> <br>
+	  Feel free to use any algorithm implemented here. This was all created by current and former participants and still needs
+	  some organizing.</li>
+	<li><a href="http://webdocs.cs.ualberta.ca/~contest/repositories/">UVA Tutorial</a></li>
+	<li><a href="https://skatgame.net/mburo/courses/403/ArtOfProgrammingContest.pdf">Art of Programming Contests</a>
+	  by Arefin (free .pdf)</li>
+	<li><a href="http://www.mif.vu.lt/~valdas/ALGORITMAI/LITERATURA/Cormen/Cormen.pdf">Introduction to Algorithms</a>
+	  by Cormen, Lieserson, Rivest, and Stein (free .pdf of 2nd edition)</li>
+	<li><a href="http://www.stroustrup.com/C++.html">Stroustrup's C++ page</a></li> 
+	<li><a href="https://github.com/UAPSPC/Code-Archive">UAPSC Code Archive</a></li>
+	<li><a href="http://www.cs.uleth.ca/~cheng/contest/hints.html">Howard Cheng's Problem Classification</a> including some hints</li>
+	<li><a href="http://uvatoolkit.com/problemssolve.php">UVa Toolkit</a> - look up problem type by keyword</li>
+      </ul>
+    </p>
+
+    <div class="page-header">
+      <a name="problem_grades"></a>
+      <h3>Problem Requirements</h3>
+    </div>
+    <p>
+      You may solve problems on either <a href="http://uva.onlinejudge.org/">The UVa Online Judge</a>
+      or on <a href="https://open.kattis.com/">Kattis</a>. The only supported languages on UVa are C, C++, Pascal and Java.
+      Kattis supports many other languages, but you can only earn some of the 75% of this grade category from Kattis.
+    </p>
+
+    <p>
+      The rules are simple. A problem is "solved" once you submit a solution and get the verdict <font color="green"><b>ACCEPTED</b></font> from the online judge.
+      Otherwise you get no credit for the problem, don't bother handing it in.
+
+      <br><br>
+      
+      Additionally, you must submit your code through astep. Organize your solution like
+      <a href="solutions.tgz">this file</a> and submit via ASTEP from a lab machine.
+
+      <br><br>
+      
+      <pre><code>astep -c c403 -p problems solutions.tgz</code></pre>
+
+      Include and fill out <a href="header.txt">this template</a>
+      at the start of each source code file.
+
+      <br><br>
+
+      Adjust the comment format to whatever language the code is written in. In principle, we should be able to submit
+      this file as it is and get <font color="green"><b>ACCEPTED</b></font>.
+
+      <br><br>
+
+      <a href="https://uofa.ualberta.ca/computing-science/links-and-resources/teaching-learning/astep-assignment-submissions">
+	Department ASTEP information page</a>
+
+      <br><br>
+
+      To submit from home using ssh, first transfer your submission to you CSID space and then SSH to a ugrad machine and run astep.
+      Example, using a terminal on your machine go to the directory containing the file solutions.tgz you will submit.
+
+      <br><br>
+
+      <b>Transfer</b>: will place the file in your root folder.
+      <pre><code>scp solutions.tgz CSID@ohaton.cs.ualberta.ca:~</code></pre>
+      <b>SSH</b>
+      <pre><code>ssh CSID@ohaton.cs.ualberta.ca</code></pre>
+      In both cases, you will be prompted for your CSID password.
+    </p>
+
+    <br>
+
+    <p>
+      <h4>Problem Criteria</h4>
+      UVa:
+      <ul>
+	<li> At least 100 people must have attempted the problem (total users column).
+	  Ask me if you want to use a particular problem that does not meet this criteria.
+	  This requirement is so that there is enough data to get a sense of the problem's difficulty. </li>
+	<li> <b>Simple Problem (1 point)</b>: solved percentage (last column) &ge; 80%. </li>
+	<li> <b>Challenging Problem (2 points)</b>: solved percentage &lt; 80. </li>
+      </ul>
+      Kattis:
+      <ul>
+	<li> At least 100 people must have attempted the problem.
+	  Again, ask me if you want to use a particular problem for this criteria.
+	</li>
+	<li> <b>Simple Problem (1 point)</b>: difficulty rating &lt; 5.0. </li>
+	<li> <b>Challenging Problem (2 points)</b>: difficulty rating &ge; 5.0. </li>
+      </ul>
+
+      Some problems appear on both UVa and Kattis. No double-dipping. They may even be classified differently (e.g. simple on UVa and challenging on Kattis).
+      Such is the way of things...
+
+      <br><br>
+
+      The difficulty classification may seem strange on some problems. How is a bipartite matching problem considered easier than a line-line intersection problem?
+      The difficulty is more a reflection of how hard it is to solve if one is given access to the standard toolkit of algorithms, so even a difficult problem
+      seems quite easy if the algorithm is already available.
+    </p>
+    
+    <br>
+
+    <p>
+      <h4>Problem Categories</h4>
+      All required problems are from UVa. You cannot use one problem to fulfil two categories.
+      For example, some problems could be viewed as either a string
+      problem or a dynamic programming problem. You can only use it to fulfil one requirement.
+
+      <br><br>
+
+      As some problems are close to the threshold of 1 vs 2 points, I am explicitly assigning points to the required problems
+      now in case they change. The number of points is indicated in parenthesis just after the UVa number.
+
+      <br><br>
+
+      If you are ever unsure whether a problem falls within a certain category, just ask me.
+
+      <br><br>
+
+      <table style=width"100%">
+	<tr>
+          <th>Category</th>
+          <th>Required Problems</th>
+          <th>Extra Requirements</th>
+        </tr>
+
+	<tr>
+	  <td>Arithmetic</td>
+	  <td>Repeating Decimals <font color="red">202</font> (2),
+	    Binomial Theorem <font color="red">11955</font> (1)</td>
+	  <td>+1 more</td>
+	</tr>
+
+	<tr>
+	  <td>Backtracking</td>
+	  <td>Another n-Queen Problem <font color="red">11195</font> (2),
+	    Informants <font color="red">11659</font> (1)</td>
+	  <td>+1 more</td>
+	</tr>
+
+	<tr>
+	  <td>Binary Search</td>
+	  <td>Copying Books <font color="red">714</font> (2),
+	    Number Sequence <font color="red">10706</font> (2)</td>
+	  <td>-</td>
+	</tr>
+
+	<tr>
+	  <td>Bipartite Graphs</td>
+	  <td>
+	    The Joys of Farming <font color="red">11331</font> (2),
+	    SAM I AM <font color="red">11419</font> (1)
+	      (<a href="https://en.wikipedia.org/wiki/K%C5%91nig%27s_theorem_(graph_theory)">hint</a>)</td>
+	  <td>-</td>
+	</tr>
+
+	<tr>
+	  <td>Combinatorics</td>
+	  <td>Andy's Shoes <font color="red">11330</font> (2),
+	    Rubik Cycle <font color="red">12492</font> (1)</td>
+	  <td>+1 more</td>
+	</tr>
+
+	<tr>
+	  <td>Data Structures</td>
+	  <td>Friends <font color="red">10608</font> (1),
+	    Hoax or What <font color="red">11136</font> (1)</td>
+	  <td>+1 more</td>
+	</tr>
+
+	<tr>
+	  <td>Dynamic Programming</td>
+	  <td>Coin Change <font color="red">674</font> (1),
+	    Partitioning by Palindromes  <font color="red">11584</font> (1)</td>
+	  <td>+1 more</td>
+	</tr>
+
+        <tr>
+          <td>Geometry</td>
+          <td>Chocolate Chip Cookies <font color="red">10136</font> (2),
+	    Useless Tile Packers <font color="red">10065</font> (1),
+	    Pipe <font color="red">303</font> (2)</td>
+          <td>+1 more</td>
+        </tr>
+
+	<tr>
+	  <td>Graphs</td>
+	  <td>Freckles <font color="red">10034</font> (2),
+	    Component Placement <font color="red">11765</font> (1),
+	    Fire Station <font color="red">10278</font> (2),
+	    Marbles on a Tree <font color="red">10672</font> (1)</td>
+	  <td>-</td>
+	</tr>
+
+	<tr>
+	  <td>Number Theory</td>
+	  <td>Big Mod <font color="red">374</font> (1),
+	    Enumerating Rational Numbers <font color="red">11327</font> (1)</td>
+	  <td>+1 more</td>
+	</tr>
+
+	<tr>
+	  <td>State Space Search</td>
+	  <td>Curious Fleas <font color="red">11329</font> (2)</td>
+	  <td>-</td>
+	</tr>
+
+	<tr>
+	  <td>Sorting</td>
+	  <td>Shoemaker's Problem <font color="red">10026</font> (2),
+	    Flip Sort <font color="red">10327</font> (1)</td>
+	  <td>-</td>
+	</tr>
+
+	<tr>
+	  <td>String</td>
+	  <td>GATTACA <font color="red">11512</font> (1),
+	    Musical Plagiarism <font color="red">11837</font> (1)</td>
+	  <td>+1 more</td>
+	</tr>
+
+      </table>
+    </p>
+    
+    <br>
+
+    <p>
+      <h4>Milestones</h4>
+      <ul>
+	<li>Jan 22: at least 4 problems completed with at least 1 challenging. </li>
+	<li>Feb 5: at least 10 problems completed with at least 5 challenging. </li>
+	<li>Mar 11: at least 20 problems completed with at least 10 challenging. </li>
+	<li>Apr 11: last day to submit problems through astep. <b>CONTEST IS OVER!</b> </li>
+      </ul>
+    </p>
+
+
+    <div class="page-header">
+      <a name="champion"></a>
+      <h3>Championing a Problem</h3>
+      </div>
+    <p>
+      Each student is expected to present a <i>challenging</i> (i.e. 2 points) problem to the programming club. This consists of a ~15 minute presentation
+      where you will present the problem statement, give us some time to discuss it, and then present your solution. You will
+      also display your code, which should be cleaned up for the presentation.
+      I may ask some questions at the end of the demonstration.
+
+      <br><br>
+
+      At most 3 students can champion in a meeting, so we will have to start early-to-mid February.
+      Email me by the Wednesday of the week you want to champion. If most students put off championing until
+      the end of the semester, then I will start picking people myself!
+    <p>
+
+    <p>
+      <table style=width"100%">
+        <tr>
+          <th>Date</th>
+          <th>Presenter 1</th>
+          <th>Presenter 2</th>
+	  <th>Presenter 3</th>
+        </tr>
+
+        <tr>
+          <td>Feb 5</td>
+          <td>Boyuan Gu</td>
+	  <td>Dylan Ashley</td>
+	  <td></td>
+        </tr>
+
+        <tr>
+          <td>Feb 12</td>
+          <td>Elyse Hill</td>
+          <td>Jesse Huard</td>
+	  <td></td>
+        </tr>
+
+        <tr>
+          <td>Feb 26</td>
+          <td>Yuwei Duan</td>
+          <td>Aedan Burnett</td>
+          <td>Christopher Solinas</td>
+        </tr>
+
+        <tr>
+          <td>Mar 4</td>
+          <td>Morgan Redshaw</td>
+          <td>Noah Weninger</td>
+	  <td></td>
+        </tr>
+
+        <tr>
+          <td>Mar 11</td>
+          <td>Tianyu Zhang</td>
+          <td></td>
+	  <td></td>
+        </tr>
+
+        <tr>
+          <td>Mar 18</td>
+          <td>Weijie Sun</td>
+          <td>Bo Zhou</td>
+	  <td>Seann Murdock</td>
+        </tr>
+
+        <tr>
+          <td>Apr 1</td>
+          <td>Alain Clark</td>
+          <td>Cole Evans</td>
+	  <td>Stephen Andersen</td>
+        </tr>
+
+        <tr>
+          <td>Apr 8</td>
+          <td>Youdong Ma</td>
+          <td>Shawn Anderson</td>
+	  <td></td>
+        </tr>
+
+      </table>
+    </p>
+
+    <div class="page-header">
+      <a name="final_project"></a>
+      <h3>Final Project</h3>
+    </div>
+    You will provide an efficient implementation of an algorithm or data structure that is not "standard" in the contest setting
+    but still falls under the general algorithms umbrella (i.e. one that could be taught in an "algorithms" course in either
+    an upper-level undergraduate or graduate course). You will also write a short report explaining your project: what task does the algorithm/data structure solve, how fast does it run, etc. <br><br>
+
+    Examples of acceptable topics include, but are certainly not limited to, the following:
+
+    <br><br>
+
+    <pre><code>faster heaps, minimum-cost branchings, randomized algorithms and/or data structures,
+3D convex hulls, faster minimax algorithms (e.g. alpha/beta pruning), matchings in general
+graphs, simplex methods, finding 2-player Nash equilibria, faster matching or network flow
+algorithms, integer factorization/primality testing methods, planarity testing</code></pre>
+
+    Examples of algorithms that are not in line with this topic:
+    
+    <br><br>
+
+    <pre><code>classication algorithms from machine learning, sub-optimal "heuristics", anything already in
+the code archive, image processing algorithms</code></pre>
+
+    <br>
+
+    <h4>Proposal Structure</h4>
+    Your project proposal should begin with a brief description of the algorithm or data structure you want to implement.
+    Also describe what sort of tests you plan on including with your final submission, these are tests that I will be able
+    to run to see your implementation in action. Overall, the proposal should not exceed one page in length.
+
+    <br>
+
+    <h4>Deliverables</h4>
+    <ul>
+      <li>A project proposal by Mar 11. You should be thinking about the topic well before this date. </li>
+      <li>A full implementation with appropriate documentation and tests by April 11.</li>
+    </ul>
+    
+    Submit your presentation as a .pdf file and all relevant files for your implementation and tests through astep.
+    
+    <br><br>
+
+    <pre><code>astep -c c403 -p project project.tgz</code></pre>
+
+
+    <div class="page-header">
+      <h3>Collaboration</h3>
+    </div>
+    <p>
+      You can talk to anyone else in person about the problems, but you have to write up your own solution.
+      Do not work out code or even pseudocode with anyone else, all collaboration should be verbal only.
+      <b>All collaborations must be cited</b>.
+
+      <br><br>
+
+      <b>Do not consult</b> internet resources for solving particular problems. That is, do not look up code or even discussion for particular problems online.
+      You may use online resources to learn about algorithms and programming challenges in general, but not for solutions to specific problems.
+      Again, cite any sources you consult.
+      
+      <br><br>
+
+      Failure to give proper credit is considered plagiarism. In general, academic dishonesty is a serious offence and can result in suspension or expulsion from the University.
+
+      <br><br>
+      
+      The instructor reserves the right to give you an oral and/or written exam to determine the degree that you participated in the making of the deliverable,
+      and how well you understand what was submitted. This may impact the mark you receive for the deliverable.
+    </p>
+    
+
+
+  </div>
+
+  <!--  Scripts-->
+  <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+  <script src="../assets/js/init.js"></script>
+</body>
+</html>

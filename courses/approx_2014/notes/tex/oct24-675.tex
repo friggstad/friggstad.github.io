@@ -1,0 +1,330 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{21}{Oct. 24}{Max Cut SDP Gap and Max 2-SAT}{Zachary Friggstad}{Chris Martin}
+
+% **** YOUR NOTES GO HERE:
+
+\section{Near-Tight Analysis of the \textsc{Max Cut} SDP}
+
+Recall the \textsc{Max Cut} problem. Given an undirected graph $G = (V, E)$ with edge weights $w(e), e \in E$, find $S \subseteq V$ that maximizes $\sum_{e \in \delta(S)} w(e)$. The following strict quadratic program was presented for this problem in the previous lecture. For each $i \in V$, we use the interpretation that $v_i = 1$ means $i \in S$ and $v_i = -1$ means $i \not\in S$.
+\begin{alignat}{3}
+\text{maximize:} & \quad & \sum_{(i,j) \in E} w(i,j) \cdot \frac{1 - v_i v_j}{2}\tag{{\bf MAXCUT-QP}} \label{qp:maxcut} \\
+\text{subject to:} && v_i v_i = 1, \quad \forall i \in V
+\end{alignat}
+
+We relaxed this to an SDP by replacing each $v_i$ with a vector ${\bf v}_i \in \mathbb R^n$ and replacing the multiplication of variables with the dot product $\circ$.
+\begin{alignat}{3}
+\text{maximize:} & \quad & \sum_{(i,j) \in E} w(i,j) \cdot \frac{1 - {\bf v}_i \circ {\bf v}_j}{2}\tag{{\bf MAXCUT-SDP}} \label{sdp:maxcut} \\
+\text{subject to:} && {\bf v}_i \circ {\bf v}_i = 1, \quad \forall i \in V \label{cnst:unit}
+\end{alignat}
+We saw a simple randomized rounding algorithm that rounds an optimal solution to (\ref{sdp:maxcut}) to an integer solution with expected value at least $\alpha \cdot OPT_{\text{SDP}}$
+where
+\[
+	\alpha := \min_{0 \leq \theta \leq 2\pi} \frac{2 \theta}{\pi (1 - \cos(\theta)}
+			\geq 0.87856.
+\]
+
+There is a simple example for \textsc{Max Cut} that shows our analysis is \emph{nearly} tight.
+
+Consider $G = C_5$, the cycle on 5 nodes $\{0, 1, 2, 3, 4\}$, with all edge weights being 1. The optimum solution is 4 with an optimum cut being, say, $S = \{1,3\}$ with $\delta(S) = \{(0,1), (1,2), (2,3), (3,4)\}$
+(we can do no better because $C_5$ is not bipartite).
+Next we define a feasible SDP solution with value greater than 4.
+
+Let $\theta = 4 \pi / 5$. For $0 \leq i \leq 4$, let ${\bf \overline v}_i = ( \cos(i \theta), \sin(i \theta), 0, 0, 0)$. Note that ${\bf \overline v}_i \circ {\bf \overline v}_i = 1$ for all $i$, since $\cos^2(i \theta) + \sin^2(i \theta) = 1$.
+So, this is a feasible solution to \ref{sdp:maxcut}. The angle between any two nodes corresponding to an edge $(i,i+1)$ is $\theta$, so
+${\bf \overline v}_i \circ {\bf \overline v}_{i+1} = ||{\bf \overline v}_i|| \cdot ||{\bf \overline v}_{i+1}|| \cdot \cos(\theta) = \cos(\theta)$.
+Thus,
+\begin{align*}
+	OPT_{SDP} &\geq \sum_{i=0}^4 \frac{1 - \cos(\theta)}{2} \\
+			&= \frac{5}{2}\cdot \bigg(1 - \cos\Big(\frac{4\pi}{5}\Big) \bigg) \\
+			&\geq 4.52254.
+\end{align*}
+Therefore,
+\[
+	\frac{OPT}{OPT_{SDP}} \leq \frac{4}{\frac{5}{2}\cdot \bigg(1 - \cos\Big(\frac{4\pi}{5}\Big) \bigg) } \leq 0.88445
+\]
+which is very close to $\alpha$. So, we know that our analysis of the integrality gap is nearly tight.
+
+In fact, our initial integrality gap analysis is tight. There are more sophisticated examples showing that for any constant $c > \alpha$ that the integrality gap is at most $c$ \cite{FS02}.
+
+
+\section{Max 2-SAT}
+
+The \textsc{Max 2-SAT} problem is as follows. Given 2-CNF clauses $C_1, \cdots, C_m$ over variables $x_1, \cdots x_n$, and weights for each clause $w(C)$, choose a boolean assignment of the variables that maximizes the total weight of satisfied clauses. An interesting aspect of this problem is that there is a polynomial-time algorithm that determines if all clauses can be satisfied \cite{APT79}.
+However, if an instance is not satisfiable then the algorithm in \cite{APT79} does not give us much of an idea on the maximum number that can be satisfied; this remains NP-hard.
+
+Converting this problem into a strict quadratic program takes a bit of insight. For example, we cannot simply associate a variable $v_i$ for each $x_i$ and say $v_i = 1$ corresponds to $x_i = \textsc{True}$.
+This is because a quadratic term of the form $v_i \cdot v_j$ cannot distinguish between the value $v_i \cdot v_j$ or $(-v_i) \cdot (-v_j)$. This was not a problem with \textsc{Max Cut} because, intuitively,
+negating all variables simply swapped the solution $S$ to $V-S$ (which cut the same edges).
+
+We will add a special variable which we call $v_0$ and define a truth assignment relative to $v_0$. That is, in any setting of the values $v_0, v_1, \ldots, v_n \in \{-1,+1\}$ we will
+set $x_i = \textsc{True}$ iff $v_0 = v_i$. Thus, negating all $v_i$ variables does not change the associated truth assignment.
+
+With the understanding that each $v_i$ will take $\{-1, +1\}$ values, we can model the clause $(x_1 \lor \overline{x_2})$ with the following expression:
+\begin{equation}
+	1 - \frac{1 - v_0 v_1}{2} \cdot \frac{1 + v_0 v_2}{2}
+\end{equation}
+Note that this is 1 iff $(v_0 = v_1 \lor v_0 \neq v_2)$, as desired. Expanding this gives the following:
+\begin{align}
+	&= 1 - \frac{1}{4}(1 - v_0 v_1 + v_0 v_2 - v_0^2 v_1 v_2) \\
+	&= 1 - \frac{1}{4}(1 - v_0 v_1 + v_0 v_2 - v_1 v_2) \label{eq:removev0_2} \\
+	&= \frac{1}{4}(1 - v_0 v_1) + \frac{1}{4}(1 + v_0 v_2) + \frac{1}{4}(1 - v_1 v_2).\label{eq:clause}
+\end{align}
+Note that (\ref{eq:removev0_2}) holds because $v_0 \in \{1, -1\}$. Summing (\ref{eq:clause}) over all clauses (some of the $\pm$ signs in front of the quadratic terms may differ, depending
+on whether the literals in the clause appear positively or negatively) with weights multiplied through gives the weight of satisfied clauses being expressed by
+\[	\sum_{0 \leq i < j \leq n} a_{ij}(1 + v_i v_j) + b_{ij}(1 - v_i v_j) \]
+where the values $a_{ij}, b_{ij}$ are constants $\geq 0$. This will become our objective function for the quadratic program.
+\begin{alignat}{3}
+\text{maximize:} & \quad & \sum_{0 \leq i < j \leq n} a_{ij}(1 + v_i v_j) + b_{ij}(1 - v_i v_j) \tag{{\bf MAX-2SAT-QP}} \label{qp:max2sat} \\
+\text{subject to:} && v_i v_i = 1, \quad 0 \leq i \leq n
+\end{alignat}
+As in the SDP for \textsc{Max Cut}, we will replace the variables $v_i$ with vectors ${\bf v}_i \in \RR^{n+1}$ and replace the products with vector dot products to get the following SDP.
+\begin{alignat}{3}
+\text{maximize:} & \quad & \sum_{0 \leq i < j \leq n} a_{ij}(1 + {\bf v}_i \circ {\bf v}_j) + b_{ij}(1 - {\bf v}_i \circ {\bf v}_j) \tag{{\bf MAX-2SAT-SDP}} \label{sdp:max2sat} \\
+\text{subject to:} && {\bf v}_i \circ {\bf v}_i = 1, \quad 0 \leq i \leq n
+\end{alignat}
+
+We round \ref{sdp:max2sat} using an algorithm similar to the one presented in the previous lecture for \textsc{Max Cut}.
+\begin{enumerate}
+\item Solve \ref{sdp:max2sat} to get vectors ${\bf v}_i^*$, $0 \leq i \leq n$.
+\item Let ${\bf r} \in \RR^{n+1}$ be a random unit vector.
+\item Define values $y_i, 0 \leq i \leq n$ by
+\[ y_i = \left\{\begin{array}{rl}
+1 & \text{if } {\bf v}^*_i \circ {\bf r} \geq 0 \\
+-1 & \text{if } {\bf v}^*_i \circ {\bf r} < 0
+\end{array}\right.
+\] 
+\item For each $1 \leq i \leq n$, set
+\[
+x_i := \left\{\begin{array}{rl}
+\textsc{True} & \text{if } y_0 \cdot y_i = 1 \\
+\textsc{False } & \text{if } y_0 \cdot y_i = -1
+\end{array}\right.
+\]
+\end{enumerate}
+
+\begin{claim}
+The expected weight of satisfied clauses is $\alpha \cdot OPT_{SDP}$.
+\end{claim}
+\begin{proof}
+A clause of the form, say, $x_i \vee \overline{ x_j}$ is satisfied if and only if $\frac{1}{4}(1 + y_0 \cdot y_i) + \frac{1}{4}(1 - y_0 \cdot y_j) + \frac{1}{4}(1 - y_i \cdot y_j) = 1$
+(otherwise the expression is 0) where the $y_i$ are the values constructed in the algorithm. Thus, by how we collected the quadratic terms we have that the value
+of the truth assignment is exactly
+\[ \sum_{0 \leq i < j \leq n} a_{ij} (1 + y_i \cdot y_j) + b_{ij} (1 - y_i \cdot y_j). \]
+
+Let $\theta_{ij}$ be the angle between ${\bf v}^*_i$ and ${\bf v}^*_j$.
+From the \textsc{Max Cut} analysis, we know $\Pr[y_i \cdot y_j = -1] = \frac{\theta_{ij}}{\pi}$.
+This also shows $\Pr[y_i \cdot y_j = 1] = 1 - \frac{\theta_{ij}}{\pi}$.
+Therefore,
+\[ {\rm E}[y_i \cdot y_j] = \Pr[y_i \cdot y_j = 1] \cdot 1 + \Pr[y_i \cdot y_j = -1] \cdot (-1) = \left(1 - \frac{\theta_{ij}}{\pi}\right)\cdot 1 + \left(\frac{\theta_{ij}}{\pi}\right) \cdot (-1) = 1 - \frac{2\theta_{ij}}{\pi}. \]
+
+By linearity of expectation, the expected weight of satisfied clauses is exactly
+\begin{eqnarray}
+& & {\rm E} \left[ \sum_{0 \leq i < j \leq n} a_{ij} \cdot (1 + y_i \cdot y_j) + b_{ij} \cdot (1 - y_i \cdot y_j) \right] \notag\\
+& = & \sum_{0 \leq i < j \leq n} a_{ij} (1 + {\rm E}[y_i \cdot y_j]) + b_{ij} (1 - {\rm E}[y_i \cdot y_j]) \notag\\
+& = & \sum_{0 \leq i < j \leq n} a_{ij} \cdot \left(2 - \frac{2\theta_{ij}}{\pi}\right) + b_{ij} \cdot \frac{2\theta_{ij}}{\pi} \notag \\
+& = & \sum_{0 \leq i < j \leq n} 2\cdot a_{ij} \cdot \left(1 - \frac{\theta_{ij}}{\pi}\right) + 2\cdot b_{ij} \cdot \frac{\theta_{ij}}{\pi} \label{eqn:close}
+\end{eqnarray}
+
+Recall that for any $\theta \in [0,\pi]$ we have
+\[	\frac{\theta}{\pi} \geq \alpha\cdot \frac{1 - \cos(\theta)}{2} \]
+where $\alpha > 0.87856$ is the constant in the \textsc{Max Cut} analysis.
+One can also show that for $\theta \in [0,\pi]$ we also have
+\[	1 - \frac{\theta}{\pi} \geq \alpha\cdot \frac{1 + \cos(\theta)}{2}. \]
+
+Using these bounds, the fact that $\cos(\theta_{ij}) = {\bf v}^*_i \circ {\bf v}^*_j$, and that all $a_{ij}$ and $b_{ij}$ coefficients are nonnegative
+we conclude by bounding expression (\ref{eqn:close}) as follows:
+\[ \sum_{0 \leq i < j \leq n} 2\cdot a_{ij} \cdot \left(1 - \frac{\theta_{ij}}{\pi}\right) + 2\cdot b_{ij} \cdot \frac{\theta_{ij}}{\pi}
+\geq 
+\sum_{0 \leq i < j \leq n} a_{ij} \cdot \alpha \cdot (1 + {\bf v}^*_i \circ {\bf v}^*_j) + b_{ij} \cdot \alpha \cdot (1 - {\bf v}^*_i \circ {\bf v}^*_j)
+= \alpha \cdot OPT_{\textsc{SDP}}.
+\]
+\end{proof}
+
+\section{Discussion}
+One can better with \textsc{Max-2SAT}. There is a $0.94$-approximation via SDP techniques \cite{LLZ02} and this is nearly tight. Under the Unique Games Conjecture,
+there is no 0.943-approximation \cite{K+07}. Assuming only P $\neq$ NP, there is no 21/22 $\approx$ 0.954 approximation for \textsc{Max-2SAT} \cite{H01}.
+
+In general, SDPs perform very well for Constraint Satisfiaction Problems where each clause is over only two variables (i.e. a 2-CSP) and where the variables take values from a constant-size domain.
+For example, \textsc{Max-2SAT} and \textsc{Max Cut} are two such problems. Another is the the 3-colouring variant where we must colour each vertex one of three colours
+and the goal is to maximize the number of edges that whose endpoints are coloured differently. This is a 2-CSP with domain size 3. A random colouring satisfies each constraint
+with probability 2/3, leading to a randomized 2/3-approximation. However, SDP-based techniques approximate this problem within a constant better than 2/3. In general, any 2-CSP over a constant-size domain can be
+approximated better than the random assignment using SDPs \cite{H08}.
+
+Finally, under the Unique Games Conjecture (UGC) we have a complete characterization of constraint satisfaction problems of constant constraint size over constant domains (including problems like \textsc{Max-3SAT}).
+Namely, Raghavendra describes an SDP relaxation for such CSPs and proves, in some sense, that the if integrality gap for this relaxation is $\gamma$
+then it is UGC-hard to approximate the problem within any constant better than $\gamma$ \cite{R08}. He also describes an algorithm that rounds the SDP and obtains an approximation guarantee 
+essentially equal to the integrality gap $\gamma$.
+
+
+
+
+% If you need to add references, use the following format:
+
+\section*{References}
+
+\begin{itemize}
+\item[APT79] {\sc B.~Aspvall}, {\sc M.~Plass} and {\sc R.~Tarjan}, 
+A linear-time algorithm for testing the truth of certain quantified boolean formulas,
+{\em Information Processing Letters 8(3)}, 121--123, 1979.
+
+\item[FS02]
+U.~Feige and G.~Schechtman,
+On the optimality of the random hyperplane rounding technique for MAX-CUT,
+{\em Random Structures and Algorithms}, 20:403--440, 2002.
+
+\item[H01]
+J.~H{\aa}stad,
+Some optimal inapproximability results,
+{\em Journal of the ACM}, 48:798--869, 2001.
+
+\item[H08]
+J.~H{\aa}stad,
+Every 2-CSP allows nontrivial approximation,
+{\em Computational Complexity}, 17(4):549--566, 2008.
+
+\item[K+07]
+S.~Khot, G.~Kindler, E.~Mossel, and R.~O'Donnell,
+Optimal inapproximability results for MAX-CUT and Other 2-Variable CSPs?,
+{\em SIAM Journal on Computing}, 37(1):319--357, 2007.
+
+\item[LLZ02]
+M.~Lewin, D.~Livnat, and U.~Zwick,
+Improved rounding techniques for the MAX-2SAT and MAX-DICUT problems.
+In Proceedings of IPCO, 2002.
+
+\item[R08]
+P.~Raghavendra,
+Optimal algorithms and inapproximability results for every CSP?,
+In Proceedings of STOC, 2008.
+
+\end{itemize}
+
+\end{document}

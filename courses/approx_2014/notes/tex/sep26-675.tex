@@ -1,0 +1,451 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic,float}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{11}{Sep 26}{\textsc{MAX SAT} and Random Variables}{Zachary Friggstad}{Antonio Carlos Salzvedel Furtado Junior}
+
+% **** YOUR NOTES GO HERE:
+
+\section{\textsc{MAX SAT}}
+In the previous lecture, we defined the \textsc{MAX SAT} problem. We used the following LP relaxation, where saying $x_i \in C$ means
+literal $x_i$ appears in $C$ and saying $\bar{x}_i \in C$ means literal $\bar{x}_i$ appears in $C$.
+\[
+\begin{array}{rrcll}
+{\rm maximize}: & \displaystyle \sum_C y_C & & \\
+{\rm subject~to}: & y_C & \leq & \displaystyle \sum_{x_i \in C} z_i + \sum_{\bar{x}_i \in C} (1 - z_i) & \text{ for each clause } C \\
+& y_C, z_i & \in & [0,1] & \text{ for each clause } C \text{ and each variable } x_i
+\end{array}
+\]
+
+We considered the following simple randomized algorithm and proved Claim \ref{claim1}.
+
+\begin{algorithm}[H] \caption{Randomized Rounding}
+\label{alg:1}
+\begin{algorithmic}\label{alg:a1}
+\STATE Solve the LP to get an optimal solution $(\mathbf{y}^*, \mathbf{z}^*)$.
+\STATE Independently for each $i$, set \[ x_{i} = \left\{
+  \begin{array}{l l}
+    True & \quad \text{with probability $z_{i}^{*}$}\\
+    False & \quad \text{with probability $1-z_{i}^{*}$}
+  \end{array} \right.\]
+\end{algorithmic}
+\end{algorithm}
+
+\begin{claim}\label{claim1}
+For any clause $C$ with, say, $k$ literals,
+\[ \Pr[C \text{ is satisfied }] \geq \left[1-\left(1-\frac{1}{k}\right)^{k}\right] \cdot y_{c} \geq \left( 1 - \frac{1}{e} \right) \cdot y_{c}.\]
+\end{claim}
+
+Now consider the following simple alternative algorithm.
+
+\begin{algorithm}[H] \caption{Flipping Coins}
+\begin{algorithmic}\label{alg:a2}
+\STATE Independently for each $i$, set \[ x_{i} = \left\{
+  \begin{array}{l l}
+    True & \quad \text{with probability $\frac{1}{2}$}\\
+    False & \quad \text{with probability $\frac{1}{2}$}
+  \end{array} \right.\]
+\end{algorithmic}
+\end{algorithm}
+
+\begin{claim}\label{claim2}
+For each clause $C$ with, say, $k$ literals,
+\[ \Pr[C \text{ is satisfied }] = 1 - \frac{1}{2^k}. \]
+\end{claim}
+\begin{proof}
+Simply put, each literal in $C$ is false with probability exactly $1/2$. Since the $x_i$ values are sampled independently, $C$ is not satisfied with probability $1/2^k$.
+\end{proof}
+
+This shows that Algorithm \ref{alg:a2} is a $1/2$-approximation for this problem since each clause has $k \geq 1$ literals. Therefore, in expectation we satisfy at least half of the clauses.
+This is tight; consider the \textsc{MAX SAT} instance with a single clause $C = (x_1)$.
+
+Observe that the randomized rounding algorithm (Algorithm \ref{alg:a1}) favours small clauses while the algorithm that flips unbiased coins (Algorithm \ref{alg:a2}) favours large clauses.
+We can exploit this fact to devise an even better algorithm.
+
+Here is the high level idea. The functions $g(k) = 1 - (1-1/k)^k$ and $h(k) = 1-1/2^k$ are, respectively, bounded by at least $1-1/e$ and $1/2$ for positive integers $k$.
+However, their ``average'' $(g(k) + f(k))/2$ is in fact bounded by at least $3/4$ for every positive integer $k$. So, if we tried both rounding techniques then on average (between the two rounding algorithms),
+a clause should be satisfied with probability at least $3/4 \cdot y^*_C$.
+
+\begin{algorithm}[H] \caption{Best of both worlds.}
+\begin{algorithmic}\label{alg:a3}
+\STATE  \[ \text{run} \left\{
+  \begin{array}{l }
+    \text{Algorithm 1 with probability $\frac{1}{2}$}\\
+    \text{Algorithm 2 with probability $\frac{1}{2}$}
+  \end{array} \right.\]
+\end{algorithmic}
+\end{algorithm}
+
+\begin{lemma}\label{lem:both}
+For any clause $C$, $\Pr[C \text{ is satisfied}] \geq \frac{3}{4}\cdot y_{c}^{*}$
+\end{lemma}
+
+\begin{proof}
+\begin{eqnarray*}
+\Pr[C \text{ is satisfied}] & = &\Pr[\text{Run Algorithm 1}] \cdot \Pr[C \text{ is satisfied} | \text{Algorithm 1 is run}] + \\
+					& &\Pr[\text{Run Algorithm 2}] \cdot \Pr[C \text{ is satisfied} | \text{Algorithm 2 is run}] \\
+&=& \frac{1}{2} \cdot Pr[C \text{ is satisfied} | \text{Algorithm 1 is run}] + \frac{1}{2} \cdot Pr[C \text{ is satisfied} | \text{Algorithm 2 is run}] \\
+&\geq& \frac{1}{2} \cdot \left(1-\left(1-\frac{1}{k}\right)^{k}\right) \cdot y_{c}^{*} + \frac{1}{2} \cdot \left( 1 - \frac{1}{2^{k}} \right) \cdot y_{C}^{*}\\
+&=& \frac{g(k) + h(k)}{2} \cdot y^*_C
+\end{eqnarray*}
+where $g(k)$ and $h(k)$ are defined as above (just before the description of Algorithm \ref{alg:a3}).
+Note that while Algorithm \ref{alg:a2} does not use an LP solution, it is still valid to say that it satisfies a clause $C$ of length $k$
+with probability at least $(1 - 1/2^k) \cdot y^*_C$.
+
+Let $f(k) = (g(k) + h(k))/2$. It is straightforward to verify $f(1) = f(2) = 3/4$. For $k \geq 3$, we have $g(k) \geq 1-1/e$ and $h(k) \geq 7/8$
+so
+\[ f(k) \geq \frac{1-1/e + 7/8}{2} \approx 0.753 > 3/4. \]
+That is, for every $k \geq 1$ we have $f(k) \geq 3/4$, meaning clause $C$ is satisfied with probability at least $3/4 \cdot y^*_C$.
+
+\end{proof}
+
+By Lemma \ref{lem:both}, ${\rm E}[\text{\# clauses satisfied}] \geq \frac{3}{4} \cdot OPT_{LP}$.
+
+The tightness of this bound can be demonstrated through the following example:
+\[
+(x_{1}\vee x_{2}),(x_{1}\vee \bar{x}_{2}),(\bar{x}_{1}\vee x_{2}),(\bar{x}_{1}\vee \bar{x}_{2})
+\]
+Any truth assignment satisfies exactly three clauses so the optimum integer solution is 3. However,
+setting $z_1 = z_2 = 1/2$ and $y_C = 1$ for every clause $C$ is a feasible LP solution with value 4, so
+$OPT/OPT_{\text{LP}} = 3/4$.
+
+\subsection{Other Progress}
+The current best approximation for \textsc{MAX SAT} is a $\approx 0.7968$-approximation \cite{ABZ05}
+and uses a tool called {\em semidefinite programming}, a generalization of linear programming that we can still
+solve in polynomial time. We will cover this tool later in the course.
+
+The problem \textsc{MAX $k$SAT} is the restriction of \textsc{MAX SAT} to instances where each clause involves exactly $k$ literals
+(from distinct variables). Two particularly interesting versions are \textsc{MAX 2SAT} and \textsc{MAX 3SAT}.
+For \textsc{MAX 3SAT}, the random coins algorithm (Algorithm \ref{alg:a2}) provides a $7/8$-approximation. Note that this is
+an oblivious algorithm that does not even look at the clauses! Surprisingly, this is the best possible.
+
+\begin{theorem}[\cite{H01}]
+Unless P = NP, there is no $c$-approximation for \textsc{MAX 3SAT} for any constant $c > 7/8$.
+\end{theorem}
+
+\textsc{MAX 2SAT} is also interesting. The decision problem \textsc{3SAT} is NP-complete, but the decision problem \textsc{2SAT} is
+in fact polynomial time solvable. However, \textsc{MAX 2SAT} is NP-hard; if we cannot satisfy all clauses then it is still hard to determine the maximum number
+that can be satisfied. This should not be too surprising, consider the following analogous situation. We can efficiently determine if a given set of linear equations can
+be satisfied using Gaussian elimination. However, if they cannot all be satisfied then it is not at all clear how to satisfy ``the most'' from this method.
+
+Using either Algorithm \ref{alg:a1} or \ref{alg:a2} on \textsc{MAX 2SAT} still only results in a 3/4-approximation.
+It is natural to wonder if this is the best we can do, as
+was the case with \textsc{MAX 3SAT}. The answer is no; we can do better using semidefinite programming. We may see this algorithm later
+in the course. Will certainly see a similar algorithm for a problem closely related to \textsc{MAX 2SAT}.
+
+
+\section{Random Variables}
+
+We briefly recalled a few definitions and basic facts about random variables in the lecture. Most of the proof were omitted from
+the lecture, but they are included here for the curious.
+
+Let $X$ be a {\em discrete} random variable.
+In particular, for every real number $a$, there is some value $\Pr[X = a]$
+that says what is the total probability of all events where $X$ takes value $a$. These values satisfy:
+\[ \Pr[X = a] \geq 0 \text{ for all values } a \in \mathbb R, ~~~ \sum_{a \in \mathbb R} \Pr[X = a] = 1. \]
+Saying that $X$ is discrete means $\Pr[X = a] > 0$ for only finitely (or countably) many values $a$.
+Most every time we use random variables in this course, there are only finitely many possible outcomes in the probability
+space so the random variables will be discrete.
+
+For example, Algorithm \ref{alg:a1} defines a distribution over truth assignments to the variables. One random variable
+could be the number of satisfied clauses. Call this random variable $X$. Claim \ref{claim1} says that on average, the
+value of $X$ is at least $(1-1/e) \cdot OPT_{\text{LP}}$. Note that $\Pr[X = a]$ can only be positive for integers $a$ from 0 to the number of clauses.
+
+What, precisely, does the expected value of $X$ mean? It is simple.
+\begin{definition}
+${\rm E}[X] = \sum_{a} a \cdot \Pr[X = a]$
+\end{definition}
+Again, this should be read as the average value of $X$, where average is weighted by the probability distribution.
+
+One subtle but powerful fact is the following.
+\begin{proposition}
+There is some outcome such that $X$ takes value $\geq {\rm E}[X]$. Similarly, there is some outcome such that $X$ takes value $\leq {\rm E}[X]$.
+\end{proposition}
+\begin{proof}
+Suppose the only values $a$ with $\Pr[X = a] > 0$ satisfy $a < {\rm E}[X]$. Then
+\[ {\rm E}[X] = \sum_a a \cdot \Pr[X = a] < \sum_a {\rm E}[X] \cdot \Pr[X = a] = {\rm E}[X] \cdot \sum_a \Pr[X = a] = {\rm E}[X]. \]
+This is impossible. The second statement is similar.
+\end{proof}
+
+For example, while the randomized algorithm Algorithm \ref{alg:a3} does not {\em guarantee} at least $3/4 \cdot OPT_{\text{LP}}$
+clauses are satisfied, the simple fact that this is a bound on the expected number of satisfied clauses means that there {\em must exist}
+some truth assignment satisfying at least this many clauses. So, it constitutes a proof that $OPT \geq 3/4 \cdot OPT_{\text{LP}}$.
+
+We can construct new random variables from old ones. For example, if $X$ and $Y$ are random variables then so to is $X+Y$. It is the random variable
+that takes the value of $X$ plus the value of $Y$ on each outcome.
+\begin{proposition}[Linearity of Expectation]
+For two random variables $X,Y$, over the same probability space, we have
+\[ {\rm E}[X+Y] = {\rm E}[X] + {\rm E}[Y]. \]
+Furthermore, for a random variable $X$ and a constant $\alpha$ we have
+\[ {\rm E}[\alpha X] = \alpha {\rm E}[X]. \]
+\end{proposition}
+\begin{proof}
+For the first statement:
+\begin{eqnarray*}
+{\rm E}[X+Y] & = & \sum_{a,b \in \mathbb R} (a + b) \cdot \Pr[X = a \text{ and } Y = b] \\
+& = & \left(\sum_{a,b} a \cdot \Pr[X = a \text{ and } Y = b]\right) + \left(\sum_{a,b} b \cdot \Pr[X = a \text{ and } Y = b]\right) \\
+& = & \sum_a a \cdot \Pr[X = a] + \sum_b b \cdot \Pr[X = b] \\
+& = & {\rm E}[X]
+\end{eqnarray*}
+For the second statement:
+\[ {\rm E}[\alpha X] = \sum_a \alpha \cdot a \cdot \Pr[X = a] = \alpha \cdot \sum_a a \cdot \Pr[X = a] = \alpha \cdot {\rm E}[X].\]
+The first equality is because the random variable $\alpha X$ takes value $\alpha \cdot a$ exactly when the random variable $X$
+takes the value $a$ (assuming $\alpha \neq 0$, if $\alpha = 0$ then everything is 0 and the proof is trivial).
+\end{proof}
+
+
+It is important to know when random variables are independent. For example, we used this fact when proving the performance
+guarantees of the above algorithms.
+\begin{definition}
+$X$ and $Y$ are independent if for all $a,b \in \mathbb R$,
+$$
+\Pr[X = a] \cdot \Pr[Y = b] = \Pr[X = a \text{ and }Y=b]
+$$
+\end{definition}
+
+\begin{proposition}
+If $X$ and $Y$ are independent, then
+$$
+{\rm E}[X \cdot Y] = {\rm E}[X] \cdot {\rm E}[Y].
+$$
+More generally, if $X_1, \ldots, X_n$ are independent (meaning any two of them are independent)
+then ${\rm E}[\prod_i X_i] = \prod_i {\rm E}[X_i]$.
+\end{proposition}
+\begin{proof}
+\begin{eqnarray*}
+{\rm E}[X \cdot Y] & = & \sum_{a,b} a \cdot b \cdot \Pr[X = a \text{ and } Y = b] \\
+& = & \sum_{a,b} a \cdot b \Pr[X = a] \cdot \Pr[Y = b] \\
+& = & \left(\sum_a a \cdot \Pr[X = a]\right) \cdot \left(\sum_b b \cdot \Pr[Y = b] \right) \\
+& = & {\rm E}[X] \cdot {\rm E}[Y].
+\end{eqnarray*}
+The second statement follows using this argument in an inductive fashion, along with the
+simple observation that the two random variables $\prod_{i=1}^{n-1} X_i$ and $X_n$ are
+also independent.
+\end{proof}
+
+Say that a random variable is {\em nonnegative} if $\Pr[X = a] > 0$ only for $a \geq 0$.
+\begin{theorem}[Markov's Inequality]
+
+If $X$ is a nonnegative random variable, then for any $\alpha > 0$ we have
+\[\Pr[X \geq \alpha \cdot {\rm E}[X]] \leq \frac{1}{\alpha}.\]
+Equivalently,
+\[\Pr[X \geq \alpha] \leq \frac{{\rm E}[X]}{\alpha}. \]
+\end{theorem}
+
+\begin{proof}
+The first statement follows immediately from the second statement. To see the first,
+\begin{eqnarray*}
+{\rm E}[X] & = & \sum_{a \geq \alpha} a \cdot \Pr[X = a] + \sum_{0 \leq a < \alpha} a \cdot \Pr[X = a] \\
+& \geq & \sum_{a \geq \alpha} \alpha \cdot \Pr[X = a] + 0 \\
+& = & \alpha \cdot \Pr[X \geq \alpha].
+\end{eqnarray*}
+\end{proof}
+
+We say that $X$ is a $\{0,1\}$ random variable if $\Pr[X = a] > 0$ only for $a \in \{0,1\}$.
+For instance, a $\{0,1\}$ random variable can ``signal'' if a certain event occurs.
+Sometimes, we identify $\{0,1\}$ random variables with the property itself.
+
+For example, in the \textsc{MAX SAT} problem we implicitly used a $\{0,1\}$ random variable for each clause $C$ to signal
+when it was satisfied by the assignment. That is, the event ``$C \text{ is satisfied}$'' can also be viewed as a $\{0,1\}$
+random variable that is 1 precisely when $C$ is satisfied.
+
+Sometimes we want to avoid a collection of bad events that may not be independent. The following bound is near trivial but it is quite useful in some
+cases (e.g. next lecture). It says that the probability that {\em some} bad event happens is upper bounded by
+the sum of the individual probabilities of the bad events.
+\begin{theorem}[Union Bound]
+\label{thm:bound}
+Consider any collection $X_{1},X_{2},...,X_{n}$ of \{0,1\} random variables. Then
+\[\Pr[X_i = 1 \text{ for some } 1 \leq i \leq n] \leq \sum_{i=1}^{n} \Pr[X_{i} = 1]. \]
+\end{theorem}
+\begin{proof}
+By induction. For $n = 2$ we have
+\[ \Pr[X_1 = 1 \text{ or } X_2 = 1] = \Pr[X_1 = 1] + \Pr[X_2 = 1] - \Pr[X_1 = 1 \text{ and } X_2 = 1] \leq \Pr[X_1 = 1] + \Pr[X_2 = 1]. \]
+The first equality uses the principle of inclusion/exclusion.
+
+For general $n$,
+\[ \Pr[X_j = 1 \text{ for some } 1 \leq j \leq n] \leq \Pr[X_i = 1 \text{ for some } 1 \leq i \leq n-1] + \Pr[X_n = 1] \leq \sum_{i=1}^n \Pr[X_i = 1]\]
+The first inequality uses the fact that the union bound is true for 2 random variables and the last follows by induction on first $n-1$ random variables.
+\end{proof}
+
+Finally, we state one of the so-called {\em Chernoff Bounds}. It asserts that for independent $\{0,1\}$ random variables
+that the probability of deviating from the expectation decreases exponentially with the deviation. It is a much sharper bound than Markov's inequality,
+but it requires additional assumptions on the random variables. In fact, it's proof (next lecture) involves using Markov's inequality
+in a clever way.
+
+\begin{theorem}[Chernoff Bound]
+\label{thm:cherf}
+Let $X_{1},\ldots,X_{n}$ be independent $\{0,1\}$ random variables.
+Then for all $\delta > 0$ and all $U \geq {\rm E}[\sum_i X_i]$,
+
+$$
+Pr\left[\sum_{i}X_{i} > (1 + \delta)\cdot U\right] \leq \left( \frac{e^{\delta}}{(1+\delta)^{1+\delta}}\right)^{U}.
+$$
+
+If $\delta \leq 1$, the latter quantity is bounded by $\leq e^{-U \cdot \delta^2 /3}$.
+
+\end{theorem}
+
+There are similar bounds on the ``lower tail'' of the distribution (i.e. bounds on $\Pr[\sum_i X_i < (1 - \delta) \cdot L]$ for $L \leq {\rm E}[\sum_i X_i]$). They can be found,
+for example, in the Williamson and Shmoys text.
+
+For a concrete example, consider $n$ unbiased, independent random ``coins''. That is, each $X_i$ is a $\{0,1\}$ random variable with $\Pr[X_i = 0] = \Pr[X_i = 1] = 1/2$.
+Then ${\rm E}[\sum_i X_i] = n/2$. Consider $\Pr[\sum_i X_i > \frac{2}{3} \cdot n]$. Using Markov's inequality, the best we can say is that this is at most $3/4$.
+
+However, using this Chernoff bound with $U = {\rm E}[\sum_i X_i]$ and $\delta = 1/3$ we can bound this probability by $e^{-n/54}$ (using the latter bound for $\delta \leq 1$)
+which is a much tighter bound for large enough $n$. Using the first bound gives something slightly sharper: the probability is at most $e^{-n / 40}$ (roughly).
+Even though the first bound is more cumbersome to deal with, in some cases we can use it to get an asymptotically better bound when analyzing approximation algorithms.
+
+\subsection{Extensions of \textsc{MAX SAT}}
+Consider the following slight generalization of \textsc{MAX SAT}. The input is the same except each clause $C$ now has a value $v_C \geq 0$.
+The goal is to satisfy the maximum {\em total value} of clauses.
+
+Consider the LP relaxation that is identical to what we used, except the objective function is
+\[ {\rm maximize}: \sum_C v_C \cdot y_C.\]
+Running Algorithm \ref{alg:a1} on this instance yields the same approximation ratio.
+
+That is, Claim \ref{claim1} shows $\Pr[C \text{ is satisfied}] y^*_C \geq (1-1/e) \cdot y^*_C$.
+Let $Y_C$ be a $\{0,1\}$ random variable that signals when clause $C$ is satisfied.
+By linearity of expectation, the expected total {\em value} of satisfied clauses is bounded as:
+\[ {\rm E}\left[\sum_C v_C \cdot Y_C\right] = \sum_C v_C \cdot {\rm E}[Y_C] = \sum_C v_C \cdot \Pr[C \text{ is satisfied}] \geq (1 - 1/e) \cdot \sum_C v_C \cdot y^*_c = (1 - 1/e) \cdot OPT_{\text{LP}}. \]
+Essentially the same arguments also show that the performance guarantees of Algorithms \ref{alg:a2} and \ref{alg:a3} extend to this weighted generalization.
+
+\section*{References}
+
+\begin{itemize}
+\item[ABZ05]
+A.~Avidor, I.~Berkovitch, and U.~Zwick,
+Improved approximation algorithms for max nae-sat and max sat,
+In Proceedings of {\em Workshop on Approximation and Online Algorithms}, 2005.
+\item[H01]
+J.~H{\aa}stad,
+Some optimal inapproximability results,
+Journal of the ACM, 48(4):798--859, 2001.
+
+\end{itemize}
+
+\end{document}

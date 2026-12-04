@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>CMPUT 675: Topics in Combinatorics and Optimization</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="Description" lang="en" content="Course webpage for CMPUT 675: Topics in Combinatoris and Optimization">
+	<meta name="author" content="Zachary Friggstad">
+	<meta name="robots" content="index, follow">
+
+	<!-- icons -->
+	<link rel="apple-touch-icon" href="assets/img/petersen.png">
+	<link rel="shortcut icon" href="assets/img/petersen.png">
+
+	<!-- Override CSS file - add your own CSS rules -->
+	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="assets/css/styles.css">
+	<script src="assets/scripts/jquery.min.js"></script>
+	<script src="assets/scripts/bootstrap.min.js"></script>
+
+	<!-- Math Jax -->
+	<script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+	<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+	<style type="text/css">
+		#wrap {
+			margin: 0 auto;
+		}
+
+		#left_col {
+			width: 70%;
+			float: left;
+		}
+
+		#right_col {
+			width: 30%;
+			float: right;
+		}
+	</style>
+</head>
+
+<body>
+	<a name="top"></a>
+	<div class="container">
+		<div class="block">
+			<div class="col-left">
+
+				<div class="header">
+					<h1 class="header-heading">CMPUT 675<br>Topics in Combinatorics and Optimization</h1>
+				</div>
+
+				<div class="header">
+					<h2 class="header-heading display:inline">Exploring Efficient Algorithms</h2>
+				</div>
+			</div>
+
+			<div class="col-right">
+				<img src="assets/img/graph.png" alt="Payley graph of order 9" class="img-responsive">
+			</div>
+
+		</div>
+
+
+		<div class="nav-bar">
+			<ul class="nav">
+				<li><a href="#info">Course Information</a></li>
+				<li><a href="#notes">Lecture Notes</a></li>
+				<li><a href="#assignments">Assignments</a></li>
+				<li><a href="#project">Project</a></li>
+				<li><a href="#resources">External Resources</a></li>
+				<li><a href="#policies">Course Policies</a></li>
+			</ul>
+		</div>
+		<div class="content">
+			<div class="main">
+				<h1><a name="info" href="#top">Course Information</a></h1>
+				<hr>
+
+				<p>
+					<b>Instructor</b>: Zachary Friggstad
+					<br>
+					<b>Contact Information</b>: <a href="http://webdocs.cs.ualberta.ca/~zacharyf/">click here</a>
+					<br>
+					<b>Lecture</b>: MWF 1:00-1:50pm in CSC B-41
+					<br>
+					<b>Office Hours</b>: Tuesday 1:00-1:50pm, Wednesday 2:00 - 2:50 in ATH 3-06
+				</p>
+
+				<h2>Outline</h2>
+				<p>
+					One of the main goals of algorithm design is to be more clever than brute-force search. For example, there are often exponentially many paths between two vertices in a graph. Despite this, one can find the shortest path in polynomial time by leveraging
+					the structure of the problem. Many of these important algorithms are covered in undergraduate classes, but what can we do beyond these basic results?
+				</p>
+
+				<p>
+					We will further explore what combinatorial problems can be solved (or "nearly solved") in polynomial time, we will see algorithms for classic problems that run faster than "textbook" algorithms, and we will explore connections between combinatorics and
+					convex optimization.
+				</p>
+
+				<h3>Background</h3>
+				<p>
+					Students are expected to have a background in algorithms at the level of a 3rd year undergraduate course. You should know what a graph is, but most concepts will be reviewed as we proceed. Basic linear algebra is also required.
+				</p>
+
+				<h3>References</h3>
+				<p>
+					There is no required textbook. Lectures notes will be provided throughout the term. Additional resources that may help supplement the notes or provide more information on related topics are listed at the
+					<a href="#resources">
+						<font color="royalblue">bottom of this page</font>
+					</a>.
+
+					<h3>Topics</h3>
+					<p>
+						The course consists mostly of core concepts but there may be time for some extra topics. A list of topics that <b>will</b> be covered follows. Click on an entry for a brief summary.
+					</p>
+					<ul class="topic">
+						<li class="topic"><a href="#matching" data-toggle="collapse">Matchings</a>
+							<div id="matching" class="collapse">
+								Maximum cardinality matchings (bipartite and general); minimum-weight perfect matchings; certificates of optimality.
+							</div>
+						</li>
+						<li class="topic"><a href="#flow" data-toggle="collapse">Flows and Cuts</a>
+							<div id="flow" class="collapse">
+								Single commodity flows; max-flow/min-cut theorem; circulations; Hoffman's circulation theorem; minimum-cost flows; Gomery-Hu trees.
+							</div>
+						</li>
+						<li class="topic"><a href="#matroids" data-toggle="collapse">Matroids</a>
+							<div id="matroids" class="collapse">
+								A generalization of the seemingly unrelated concepts of spanning trees and linear independence for vector spaces. If a problem admits a matroid structure, then some optimization tasks to be performed efficiently.
+							</div>
+						</li>
+						<li class="topic"><a href="#convex" data-toggle="collapse">Convex Optimization</a>
+							<div id="convex" class="collapse">
+								A discrete optimization problem can usually be cast as an integer or quadratic program. These are <b>NP-hard</b> to solve, but their linear or semidefinite relaxations can be solved optimally in polynomial time. This can be helpful in designing
+								efficient exact or approximation algorithms.
+								<br>
+								<br> Topics: the ellipsoid method, separation oracles, geometry of polyhedra, linear programming duality.
+							</div>
+						</li>
+						<li class="topic"><a href="#integral" data-toggle="collapse">Integral Polytopes</a>
+							<div id="integral" class="collapse">
+								With many problems we can solve in polynomial time, we can write a linear program whose optimum solutions turn out to be integral. This is also useful for designing approximation algorithms. We will explore total unimodularity and the uncrossing technique.
+							</div>
+						</li>
+						<li class="topic"><a href="#perfect" data-toggle="collapse">Perfect Graphs</a>
+							<div id="perfect" class="collapse">
+								Perfect graphs generalize many graph classes for which we know how to solve some <b>NP-hard</b> problems in polynomial time. We can colour perfect graphs with the fewest possible colours in polynomial time, but the only techniques known (so far)
+								use semidefinite programming. Their independent sets also have a very interesting polyhedral characterization.
+							</div>
+						</li>
+						<li class="topic"><a href="#submodular" data-toggle="collapse">Submodular Optimization</a>
+							<div id="submodular" class="collapse">
+								Classic optimization problems ask for a min-weight or max-value feasible set. Usually these are the sums of weights/values of individual items. A submodular function generalizes this: values of solutions satisfy a "diminishing returns" property. We can
+								find a minimizer of a submodular function in polynomial time. A maximizer is hard to find, but simple approximation algorithms are known.
+							</div>
+						</li>
+						<li class="topic"><a href="#approx" data-toggle="collapse">Approximation Algorithms</a>
+							<div id="approx" class="collapse">
+								Though the main emphasis is on designing polynomial-time algorithms to solve problems exactly, we will see a few approximation algorithms along the way (algorithms that find provably near-optimum solutions to <b>NP-hard</b> problems). There will
+								be only miniscule overlap with my
+								<a href="http://webdocs.cs.ualberta.ca/~zacharyf/courses/approx_2014/">
+									<font color="royalblue">previous course on approximation algorithms</font>
+								</a>.
+							</div>
+						</li>
+					</ul>
+
+					<br>
+
+					<p>
+						Extra topics may include the following. Surely we cannot cover all, but we can decide as a class as we go. Anything we do not cover would make for a good project topic.
+					</p>
+					<ul class="topic">
+						<li class="topic"><a href="#random" data-toggle="collapse">Randomized Algorithms</a>
+							<div id="random" class="collapse">
+								Faster and/or simpler randomized algorithms for classic problems: minimum spanning trees, global minimum cuts, perfect matchings in general graphs.
+							</div>
+						</li>
+						<li class="topic"><a href="#edgehex" data-toggle="collapse">Edge-Based Version of Hex</a>
+							<div id="edgehex" class="collapse">
+								A popular game in our department is
+								<a href="http://webdocs.cs.ualberta.ca/~hayward/hex/">
+									<font color="royalblue">hex</font>
+								</a> which can be generalized as follows: given a graph $G=(V,E)$ with two nodes $s,t \in V$, players alternate by placing stones on empty nodes (player 1 = black, player 2 = white) on the nodes in $V-\{s,t\}$. Black's goal is to ensure there is an
+								$s-t$ path whose intermediate nodes have a black stone, white's goal is to prevent this.
+
+								<br>
+								<br> Determining who will win if both players play optimally is a <b>PSPACE-complete</b> problem. But if the players place stones on the edges and black's goal is to connect $s$ and $t$ using edges with black stones, we can determine who will
+								win in polynomial time.
+							</div>
+						</li>
+						<li class="topic"><a href="#planar" data-toggle="collapse">Planar Graphs</a>
+							<div id="planar" class="collapse">
+								<ul>
+									<li>Finding a maximum cut or (uniform) sparsest cut in polynomial time.</li>
+									<li>The planar separator theorem: how to split a planar graph into two roughly equal size parts while deleting only $O(\sqrt V)$ nodes. Applications to simple approximation schemes for NP-hard problems.</li>
+									<li>Multicommodity flow/cut gap and Klein-Plotkin-Rao decompositions.</li>
+									<li>The Okamura-Seymour theorem for integral multicommodity flows.</li>
+								</ul>
+							</div>
+						</li>
+						<li class="topic"><a href="#counting" data-toggle="collapse">Counting Problems</a>
+							<div id="counting" class="collapse">
+								We can calculate the number of spanning trees in a graph in and the number of shortest paths between two vertices polynomial time. But we cannot count the number of perfect matchings in even a bipartite graph unless <b>P</b> = <b>NP</b>.
+
+								<br>
+								<br> We can, however, efficiently estimate the number of perfect matchings within arbitrary precision with a randomized approximation scheme. We can also count the number of perfect matchings in a planar graph in polynomial time.
+							</div>
+						</li>
+						<li class="topic"><a href="#lnp" data-toggle="collapse">Lift-and-Project Techniques</a>
+							<div id="lnp" class="collapse">
+								A recently-popular method for strengthening convex relaxations of discrete optimization problems is the <i>lift-and-project</i> technique. Additional constraints and variables are added to an LP or SDP in a way such that the projection of the
+								feasible solutions back to the original variables tightenes the set of feasible solutions around the convex hull of integer solutions.
+
+								<br>
+								<br> Sometimes this can be used to get integral polytopes for some problems, more commonly it is used to get better approximation algorithms. We could discuss the basics of the Sherali-Adams or Sum-of-Squares technique.
+							</div>
+						</li>
+					</ul>
+					<br>
+
+					<h2>Grading</a></h2>
+					<h3><a href="#assignments">Assignments</a> - 60%</h3>
+					<p>
+						There will be 5 assignments in total, each worth 12%. You will have 2 weeks to complete each assignment. Each assignment will be due on a Wednesday and <b>must</b> be handed in at the start of the lecture.
+					</p>
+
+					<h3><a href="#notes">Scribe Notes</a> - 15%</h3>
+					<p>
+						Students will take turns recording notes from each lecture and typesetting them in LaTeX. Any details that were omitted or glossed over must be filled in. The notes will be due exactly one week after the start of the lecture (i.e. at 1pm 7 days later).
+						These will be posted on this page for others to reference. I will provide a .tex template and notes from the first lecture.
+					</p>
+					<p>
+						Some details during the lecture might be glossed over. You should fill out these missing details, the goal of the notes is to be a self-contained description of the lecture topic. I might edit the notes, but I will check with you regarding any edits I
+						make before posting.
+					</p>
+
+
+					<h3><a href="#project">Final Project</a> - 25%</h3>
+					<p>
+						Deliver a presentation on a topic of your choice that is relevant to this class. More information will be made available by Oct 15 on this page, including a list of suggested topics. We will find a time during the final exam period (Dec 9-21) to give
+						the presentations.
+					</p>
+
+					<h4>Grade Cutoffs</h4>
+					<p>
+						A &ge; 80% &gt; B &ge; 70% &gt; C &ge; 60% &gt; D &ge; 50% &gt; F
+					</p>
+			</div>
+
+			<hr>
+
+			<div class="main">
+				<h1><a name="notes" href="#top">Lecture Notes</a></h1>
+
+				<p>You can download the .tex template <a href="notes/tex/template.tex">here</a> (<a href="notes/template.pdf">.pdf version</a> and <a href="notes/tex/example.pdf">the figure</a>).</p>
+
+				<p>On a lab machine, you can compile the document with <code>pdflatex &lt;filename&gt;</code> (you can omit <code>.tex</code> from the filename).</p>
+
+				<p> A quick <a href="https://www.latex-tutorial.com/tutorials/">LaTeX tutorial</a>.</p>
+
+				<p> <b>References</b>: <b>KV</b> - Korte &amp; Vygen </p>
+				<table class="table table-striped">
+					<thead>
+						<tr>
+							<th>Lecture #</th>
+							<th>Topic</th>
+							<th>Scribe</th>
+							<th>Additional Reference</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">1</th>
+							<td><a href="notes/lec1.pdf">Introduction, Bipartite Matching</a></td>
+							<td>Zac Friggstad</td>
+							<td>
+								<a href="#lec1" data-toggle="collapse" color="black"><b>KV 10.1</b></a>
+								<div id="lec1" class="collapse">
+									The presentation here is different than our approach in class. They build their results on top of "network flow" results, which we will get to soon. So this will be a helpful alternative view once we cover a bit more material.
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">2</th>
+							<td><a href="notes/lec2.pdf">Network Flow, Max-Flow/Min-Cut</a></td>
+							<td>Bradley Hauer</td>
+							<td>
+								<a href="#lec2" data-toggle="collapse" color="black"><b>KV 8.1</b></a>
+								<div id="lec2" class="collapse">
+									Interesting note: exercise 2 in Chapter 8 of <b>KV</b> shows that the Ford-Fulkerson algorithm may never terminate if capacities are irrational.
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">3</th>
+							<td><a href="notes/lec3.pdf">Efficient Flows</a></td>
+							<td>Chris Martin</td>
+							<td>
+								<b>KV 8.3</b>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">4</th>
+							<td><a href="notes/lec4.pdf">Push-Relabel Analysis</a></td>
+							<td>Zac Friggstad</td>
+							<td>
+								<b>KV 8.5</b>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">5</th>
+							<td><a href="notes/lec5.pdf">Undirected Cuts and Gomery-Hu Trees</a></td>
+							<td>Zac Friggstad</td>
+							<td>
+								<b>KV 8.6</b>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">6</th>
+							<td><a href="notes/lec6.pdf">Gomery-Hu Trees cont.</a></td>
+							<td>Mirmahdi Rahgoshay</td>
+							<td><b>KV 8.6</b></td>
+						</tr>
+						<tr>
+							<th scope="row">7</th>
+							<td><a href="notes/lec7.pdf">Graph Potentials and Minimum-Cost Flows</a></td>
+							<td>Zac Friggstad</td>
+							<td>
+								<a href="#lec7" data-toggle="collapse" color="black"><b>KV 7.1, 9.1, 9.2</b></a>
+								<div id="lec7" class="collapse">
+									The relevant part of 7.1 is Theorem 7.7. The presentation in 9.1 and 9.2 is for a slightly different version of the flow problem that is more like a <b>minimum-cost transshipment</b> (using our terminology). But the two are easily seen to be
+									equivalent views (based on the connection between max flow and transshipments/b-flows).
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">8</th>
+							<td><a href="notes/lec8.pdf">Minimum-Cost Flows via Augmenting Paths</a></td>
+							<td>Zac Friggstad</td>
+							<td>
+								<b>KV 9.2 9.4</b>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">9</th>
+							<td><a href="notes/lec9.pdf">The Minimum Mean Cycle Cancelling Algorithm</a></td>
+							<td>Jacob Denson</td>
+							<td>
+								<a href="#lec9" data-toggle="collapse" color="black"><b>KV 9.3</b></a>
+								<div id="lec9" class="collapse">
+									The textbook has an even faster algorithm for computing minimum-ratio cycles
+									in \(O(nm)\) time. It uses the table of distances calculated by the Bellman-Ford algorithm
+									in a more clever way.
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">10</th>
+							<td><a href="notes/lec10.pdf">The Minimum Mean Cycle Cancelling Algorithm cont. and Matchings in General Graphs</a></td>
+							<td>Arnoosh Golestanian</td>
+							<td>
+								<b>KV 9.3, 10.3</b>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">11</th>
+							<td><a href="notes/lec11.pdf">Matchings in General Graphs</a></td>
+							<td>Bradley Hauer</td>
+							<td>
+								<b>KV 10.5</b>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row"> 12</th>
+							<td><a href="notes/lec12.pdf">Matchings in General Graphs</a> (wrapup)</td>
+							<td>Zac Friggstad</td>
+							<td>
+								<a href="#lec12" data-toggle="collapse" color="black"><b>KV 10.5</b></a>
+								<div id="lec12" class="collapse">
+									We settled for a slower algorithm than the textbook presents.
+									If you liked this topic, give the full algorithm in the textbook a read. It is fascinating :)
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">13</th>
+							<td><a href="notes/lec13.pdf">Edmond's-Gallai Decompositions, Linear Programming Intro</a></td>
+							<td>Chris Martin</td>
+							<td><b>KV 10.5, 3.1</b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">14</th>
+							<td><a href="notes/lec14.pdf">Linear Programming</a></td>
+							<td>Huijuan Wang</td>
+							<td><b>KV 3.1</b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">15</th>
+							<td><a href="notes/lec15.pdf">Linear Programming</a> (continued)</td>
+							<td>Mirmahdi Rahgoshay</td>
+							<td><b></b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">16</th>
+							<td><a href="notes/lec16.pdf">Totally Unimodular Matrices and Network Matrices</a></td>
+							<td>Arnoosh Golestanian</td>
+							<td><b>KV 5.4</b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">17</th>
+							<td><a href="notes/lec17.pdf">LP Duality</a></td>
+							<td>Zac Friggstad</td>
+							<td><b>KV 3.4</b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">18</th>
+							<td><a href="notes/lec18.pdf">Farkas Lemma and Strong Duality Proof</a></td>
+							<td>Zac Friggstad</td>
+							<td><b></b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">19</th>
+							<td><a href="notes/lec19.pdf">Weighted Bipartite Matching</a></td>
+							<td>Zac Friggstad</td>
+							<td>
+								<a href="#lec19" data-toggle="collapse" color="black"><b>KV 11.1</b></a>
+								<div id="lec19" class="collapse">
+									The textbook simply describes how to use min-cost flow to solve the problem.
+									Here, we discussed a much simpler to implement approach that avoids the use of
+									complicated heaps. It runs just as fast in dense graphs.
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">20</th>
+							<td><a href="notes/lec20.pdf">Spanning Tree and Arborescence LPs</a></td>
+							<td>Jacob Denson</td>
+							<td>
+								<a href="#lec20" data-toggle="collapse" color="black"><b>KV 6.1, 6.2, 6.3</b></a>
+								<div id="lec20" class="collapse">
+									Our approach to showing the LP optimum value equals the integer optimum was different.
+									We didn't explicitly argue that all corners of the polyhedra are integral, but it wouldn't take much
+									more effort with the observation any objective function has an integer optimum ==> the extreme points are integral
+									(Theorem 5.13 in KV).
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">21-23</th>
+							<td><a href="notes/lec21.pdf">The Ellipsoid Method</a></td>
+							<td>Zac Friggstad</td>
+							<td><b>KV 4.4</b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">24</th>
+							<td><a href="notes/lec24.pdf">Solving LPs via Separation Oracles</a></td>
+							<td>Huijuan Wang</td>
+							<td>
+								<a href="#lec24" data-toggle="collapse" color="black"><b>KV 4.2, 4.6</b></a>
+								<div id="lec24" class="collapse">
+									This was mostly an overview, the low-level details were skipped for the
+									approach to solving the weak optimization problem using separation oracles.
+									Most details can be found in KV 4.6, and the last missing details can be found
+									in the book referenced in the lecture notes.
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">25</th>
+							<td><a href="notes/lec25.pdf">Weighted Perfect Matching in General Graphs</a></td>
+							<td>Mirmahdi Rahgoshay</td>
+							<td>
+								<a href="#lec25" data-toggle="collapse" color="black"><b>KV 11.5</b></a>
+								<div id="lec25" class="collapse">
+									Our proof was much different than the text. See the text for an alternative approach.
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">26</th>
+							<td><a href="notes/lec26.pdf">Introduction to Matroids</a></td>
+							<td>Bradley Hauer</td>
+							<td><b>KV 13.1, 13.4</b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">27</th>
+							<td><a href="notes/lec27.pdf">Greedy Algorithm and Matroid Intersection</a></td>
+							<td>Chris Martin</td>
+							<td><b>KV 13.4, 13.5</b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">28</th>
+							<td><a href="notes/lec28.pdf">Matroid Intersection and Partitioning</a></td>
+							<td>Huijuan Wang</td>
+							<td><b>KV 13.5, 13.6</b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">29</th>
+							<td><a href="notes/lec29.pdf">Matroid Polytopes</a></td>
+							<td>Jacob Denson</td>
+							<td>
+								<a href="#lec29" data-toggle="collapse" color="black"><b>KV 13.4, 13.5</b></a>
+								<div id="lec29" class="collapse">
+									The proof we saw (and that is recorded in the notes) is much different than the proof in the referenced textbook.
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<th scope="row">30</th>
+							<td><a href="notes/lec30.pdf">Submodular Functions</a></td>
+							<td>Arnoosh Golestanian</td>
+							<td><b></b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">31</th>
+							<td>Submodular Function Optimization (notes soon)</td>
+							<td>Zachary Friggstad</td>
+							<td><b></b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">32</th>
+							<td><a href="notes/lec32.pdf">Semidefinite Programming and Max Cut</a></td>
+							<td>Huijuan Wang</td>
+							<td><b>KV 16.2</b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">33-34</th>
+							<td><a href="notes/lec33.pdf">Perfect Graphs</a></td>
+							<td>Zachary Friggstad</td>
+							<td><b></b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">35</th>
+							<td>Counting Spanning Trees (notes soon)</td>
+							<td>Zachary Friggstad</td>
+							<td><b></b></td>
+						</tr>
+
+						<tr>
+							<th scope="row">36</th>
+							<td>Counting Perfect Matchings in Planar Graphs (notes soon)</td>
+							<td>Zachary Friggstad</td>
+							<td><b></b></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<br>
+
+			<div class="main">
+				<h1><a name="assignments" href="#top">Assignments</a></h1>
+								<p>
+									Each marked assignment is due on a Wednesday and <b>must</b> be handed in by the start of the lecture on the due date. Assignment #0 is optional, but you can try it to get a sense of the style of questions to expect and how I evaluate your work.
+									I will mark it within 3 days of you handing it back, as long as this is before assignment #1 is due.
+								</p>
+								<p>
+									<b>Suggestions</b>
+									<br> Messy and rambling solutions are difficult to read, it may be hard to assign full marks even if the solution is ultimately correct. A good solution is precise, neat, and to the point. I strongly encourage you to use LaTeX to present your
+									work, especially if your writing is messy.
+								</p>
+								<p>
+									Do not stumble around with a longwinded answer that does not solve the problem. If you cannot solve the problem entirely, get as far as you can and write it up nicely. You may get partial credit for keen observations.
+								</p>
+								<table class="table table-striped">
+									<thead>
+										<tr>
+											<th>Assignment #</th>
+											<th>Description</th>
+											<th>Due date</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<th scope="row">0</th>
+											<td><a href="assignments/a0_675_2016.pdf">.pdf</a></td>
+											<td>N/A (optional)</td>
+										</tr>
+										<tr>
+											<th scope="row">1</th>
+											<td><a href="assignments/a1_675_2016.pdf">.pdf</a></td>
+											<td>Sep 23</td>
+										</tr>
+										<tr>
+											<th scope="row">2</th>
+											<td><a href="assignments/a2_675_2016.pdf">.pdf</a></td>
+											<td>Oct 7</td>
+										</tr>
+										<tr>
+											<th scope="row">3</th>
+											<td><a href="assignments/a3_675_2016.pdf">.pdf</a> </td>
+											<td>Oct 28</td>
+										</tr>
+										<tr>
+											<th scope="row">4</th>
+											<td><a href="assignments/a4_675_2016.pdf">.pdf</a> </td>
+											<td>Nov 14</td>
+										</tr>
+										<tr>
+											<th scope="row">5</th>
+											<td><a href="assignments/a5_675_2016.pdf">.pdf</a> </td>
+											<td>Dec 9</td>
+										</tr>
+									</tbody>
+								</table>
+			</div>
+
+			<br>
+
+			<div class="main">
+				<h1><a name="project" href="#top">Project Description</a></h1>
+				<p>
+					In the final project, you will read a paper (or a body of papers) on a topic of your choice that is related to the class.
+					You will present it at a time we will choose at the end of the term. Your presentation will be a typical "conference-style" presentation
+					in that you will give a 20 minutes talk using, preferably, slides you prepared.
+					We will pick a 3 hour slot to do this in one shot.
+				</p>
+				<p>
+					A list of suggested papers can be found <a href="papers.txt">here</a>, but feel free to choose any that might interest you.
+				</p>
+				<p>
+					<h2>Marking Breakdown</h2>
+					<ul>
+						<li>
+							(~ 5 marks): Quality of the presentation. Were the slides coherent? Was the flow natural?
+							Were there enough pictures (not needed on every slide, but enough to help the audience visualize
+							what is happening).
+						</li>
+						<li>
+							(~ 15 marks): Knowledge of the topic. Were the main results conveyed well? Did you demonstrate
+							a good grasp of the material? Would an attentive audience know the key points and the main ideas
+							behind the proofs? What was the context of the work (i.e. what is it improving over? was it addressing
+							an open problem, or introducing a new problem?). Has there been even more recent work that improved
+							or built on your paper's results? What are directions for future work?
+						</li>
+						<li>
+							(~ 5 marks): Were the questions answered well? I may ask questions that probe a bit into the details
+							of some parts, or ones that explore your understanding of the paper in general.
+						</li>
+					</ul>
+				</p>
+				<p>
+					<h2>Advice</h2>
+					<ul>
+						<li>
+							Focus more on stating the results cleanly and going over the important ideas leading to the results.
+							Low-level details are less important in a 20 minute talk.
+						</li>
+						<li>
+							Similarly, do not present every detail of every proof. But still convince me that you understand the work.
+							This is a bit of a balancing act; erring on the side of a cleaner presentation is preferred.
+						</li>
+						<li>
+							I want a clear view of the context of the paper(s) you present. What was known before and how did they help advance the state of the art?
+						</li>
+						<li>
+							What related problems are left to address?
+						</li>
+					</ul>
+				</p>
+
+			</div>
+
+			<hr>
+
+			<div class="main">
+				<h1><a name="resources" href="#top">External Resources</a></h1>
+
+				<p>
+					<h3>Books</h3>
+					<ul>
+						<li>
+							A large portion of the content is found in <a href="http://www.or.uni-bonn.de/~vygen/co.html">Combinatorial Optimization, Theory and Algorithms</a> by Korte and Vygen. UAlberta students have electronic access through our library <a href="https://library.ualberta.ca/catalog/5482224">here</a>.
+						</li>
+						<li>
+							An extremely comprehensive reference is Schrijver's book
+							<a href="http://www.springer.com/us/book/9783540443896">Combinatorial Optimization, Polyhedra and efficiency</a>. The book is in our library (<a href="https://library.ualberta.ca/catalog/5359219">information page</a>).
+						</li>
+					</ul>
+					<h3>Other courses with online notes</h3>
+					<ul>
+						<li>
+							Chandra Chekuri's course
+							<a href="https://courses.engr.illinois.edu/cs598csc/sp2010/">Topics in Combinatorial Optimization</a>.
+						</li>
+						<li>
+							Mohammad R. Salavatipour's course
+							<a href="http://webdocs.cs.ualberta.ca/~mreza/courses/CombOpt09/index.html">Topics in Algorithms and Combinatorial Optimization</a>.
+						</li>
+						<li>
+							Michel Goemans' courses
+							<a href="http://www-math.mit.edu/~goemans/18433S15/18433.html">Combinatorial Optimization</a> and
+							<a href="http://www-math.mit.edu/~goemans/18438.html">Advanced Combinatorial Optimization</a>.
+						</li>
+					</ul>
+				</p>
+
+			</div>
+
+			<hr>
+
+			<div class="main">
+				<h1><a name="policies" href="#top">Course Policies</a></h1>
+
+				<h2>Collaboration Policy</h2>
+				<p>
+					We are adopting the <a href="https://www.ualberta.ca/computing-science/links-and-resources/policy-information/department-course-policies">
+						consultation model</a> for colaboration. In particular, it is OK to have verbal discussions about problems with other students but absolutely no written material should be produced or shared in these meetings. You must write up the entire solution
+					yourself.
+				</p>
+
+				<h2>Late Assignments</h2>
+				<p>
+					I will not accept late submissions. In extreme cases, the weight of an assignment may be transferred to other work required over the term (subject to the instructor's
+					approval).
+				</p>
+
+				<p>
+					The final project must be completed, so a student who cannot complete this work on time due to extenuating circumstances can apply for an extension. Deferal of term work is a privilege and not a right; there is no guarantee a deferral will be granted.
+					Misrepresentation of the facts to gain a deferral is a serious breach of the
+					<a href="http://www.governance.ualberta.ca/en/CodesofConductandResidenceCommunityStandards/CodeofStudentBehaviour/COSBIndividualHyperlinkedSections.aspx">
+						Code of Student Behavior</a>.
+				</p>
+
+				<h2>Academic Integrity</h2>
+				<p>
+					The University of Alberta is committed to the highest standards of academic integrity and honesty. Students are expected to be familiar with these standards regarding academic honesty and to uphold the policies of the University in this respect. Students
+					are particularly urged to familiarize themselves with the provisions of the Code of Student Behaviour (online at www.governance.ualberta.ca) and avoid any behaviour which could potentially result in suspicions of cheating, plagiarism, misrepresentation
+					of facts and/or participation in an offence. Academic dishonesty is a serious offence and can result in suspension or expulsion from the University.
+				</p>
+				<p>
+					All forms of dishonesty are unacceptable at the University. Any offence will be reported to the Associate Dean of Science who will determine the disciplinary action to be taken. Cheating, plagiarism and misrepresentation of facts are serious offences.
+					Anyone who engages in these practices will receive at minimum a grade of zero for the exam or paper in question and no opportunity will be given to replace the grade or redistribute the weights. Policy about course outlines can be found in 23.4(2)
+					of the University Calendar.
+				</p>
+				<p>
+					Disclaimer: Any typographical errors in this Course Outline are subject to change and will be announced in class.
+				</p>
+
+			</div>
+
+
+		</div>
+		<div class="footer">
+			&copy; 2016 Zachary Friggstad
+		</div>
+	</div>
+</body>
+
+</html>

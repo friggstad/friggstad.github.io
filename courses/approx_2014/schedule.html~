@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html>
+<title>CMPUT 675 - Approximation Algorithms - Scribe Notes Schedule</title>
+
+<body>
+
+<a href="index.html">Back to main page</a>
+
+<style type="text/css">
+td.shade {
+	background-color: #EEEEEE; color: black;
+}
+</style>
+<style>
+table,th,td
+{
+border:1px solid black;
+border-collapse:collapse
+}
+</style>
+
+<br><br>
+
+<table>
+  <tr>
+    <th>Date</td>
+    <th>Scribe</td>
+  </tr>
+
+  <tr>
+    <td class="shade">&nbsp;Sep 8&nbsp;</td>
+    <td class="shade">&nbsp;Zachary&nbsp;</td>
+  </tr>
+
+  <tr>
+    <td>&nbsp;Sep 10&nbsp;</td>
+    <td>&nbsp;Antonio&nbsp;</td>
+  </tr>
+
+  <tr>
+    <td class="shade">&nbsp;Sep 12&nbsp;</td>
+    <td class="shade">&nbsp;Leah&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Sep 15&nbsp;</td>
+    <td>&nbsp;Bradley&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Sep 17&nbsp;</td>
+    <td class="shade">&nbsp;Chris&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Sep 19&nbsp;</td>
+    <td>&nbsp;Yifeng&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Sep 22&nbsp;</td>
+    <td class="shade">&nbsp;Zac&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Sep 24&nbsp;</td>
+    <td>&nbsp;Nikos&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Sep 26&nbsp;</td>
+    <td class="shade">&nbsp;Antonio&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Sep 29&nbsp;</td>
+    <td>&nbsp;Bradley&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 1&nbsp;</td>
+    <td class="shade">&nbsp;Chris&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Oct 3&nbsp;</td>
+    <td>&nbsp;Leah&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 6&nbsp;</td>
+    <td class="shade">&nbsp;Zac&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Oct 8&nbsp;</td>
+    <td>&nbsp;Zac&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 10&nbsp;</td>
+    <td class="shade">&nbsp;Nikos&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Oct 15&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 17&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Oct 20&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 22&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Oct 24&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 27&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Oct 29&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Oct 31&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Nov 3&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Nov 5&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Nov 7&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Nov 12&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Nov 14&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Nov 17&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Nov 19&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Nov 21&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Nov 24&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Nov 26&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Nov 28&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td class="shade">&nbsp;Dec 1&nbsp;</td>
+    <td class="shade">&nbsp;&nbsp</td>
+  <tr>
+
+  <tr>
+    <td>&nbsp;Dec 3&nbsp;</td>
+    <td>&nbsp;&nbsp</td>
+  <tr>
+
+</table>
+
+
+</body>

@@ -1,0 +1,323 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+% For .eps figures
+\usepackage{graphicx}
+\usepackage{epstopdf}
+\usepackage{color}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{18}{Oct 17}{\textsc{Steiner Forest}  and \textsc{$k$-Median}}{Zachary Friggstad}{Nikos Fasarakis-Hilliard}
+
+
+\section{Steiner Forest Generalizations}
+
+We continue our discussion of \textsc{Steiner Forest} in a more general context.
+
+Let $f:2^V \rightarrow \{0,1\}$ be a function that satisfies the following properties:
+\begin{enumerate}
+\item $f(\emptyset) = f(V) = 0$.
+\item $f(S) = f(V-S), \text{ for all } \emptyset \subseteq S \subseteq V$.
+\item $f(S\cup T) \leq \max\{f(S),f(T)\}$ for any two disjoint sets $S,T\subseteq V$.
+\end{enumerate}
+
+Call such a function \emph{proper}. For example, the function $f(.)$ from last lecture for the \textsc{Steiner Forest} problem is easily seen to be proper.
+So is the function $f$ with $f(S) = \lvert S \rvert~(\text{mod } 2)$ when $\lvert V \rvert$ is even. More generally, if $b$ is an integer such that $|V|$ is a multiple
+of $b$, then the function $f$ with $f(S) = 1$ if and only if $b$ does not divide $|S|$ is proper.
+
+In Lecture 16, we made the following claim (using the notation from the algorithm description in Lecture 16).
+\begin{claim}\label{claim:c1}
+Consider any iteration $i$ and let $F$ be the final set of returned edges.
+We have $\sum\nolimits_{S \in \mathcal{C}_i}|F \cap \delta(S)| \leq 2|\mathcal{C}_i|$, i.e. the average degree of the ``active'' sets in iteration $i$ is at most 2.
+\end{claim}
+
+In fact, the algorithm from Lecture 16 can be executed if $f$ is a proper function where, instead of being explicitly supplied in the input, we are able to compute $f(S)$ efficiently
+for any $S \subseteq V$. Essentially the only thing that needs to be proven to establish correctness and efficiency of the algorithm is the following.
+
+\begin{lemma}\label{lem:minimal}
+If $f$ is a proper function and $F \subseteq E$ is not feasible, then the {\em minimal} sets $S$ with $\delta(S) \cap F = \emptyset$ and $f(S) = 1$ are connected components of $(V,F)$.
+\end{lemma}
+\begin{proof}
+Suppose $S$ is such that $\delta(S) \cap F = \emptyset$ and $f(S) = 1$.
+Because $\delta(S) \cap F = \emptyset$ then $S$ is the union of some connected components of $(V,F)$.
+Because $f(S) = 1$, we know $S \neq \emptyset$.
+
+Assume $S$ is not a single connected component. Let $C \subseteq S$ be any connected component
+and note that $C-S$ is also a union of connected components. Because $f$ is proper, we then
+have either $f(S) = 1$ or $f(C-S) = 1$.
+Therefore, $S$ is not a minimal subset with $f(S) = 1$ and $\delta(S) \cap F = \emptyset$.
+\end{proof}
+
+
+\begin{pproof}{Claim \ref{claim:c1}}
+First recall that in any tree on $n$ nodes, the total degree is $2(n-1)$. 
+If $S \subseteq (\text{nodes in } T)$ is such that all leaves are is $S$,
+then: 
+\begin{align}
+\sum_{v \in S} \text{deg}_T(v) &= \sum_{v \in T} \text{deg}_T(v) - \sum_{v \not\in S } \text{deg}_T(v) 
+\nonumber \\
+&= 2(n-1) - \sum_{v \not\in S } \text{deg}_T(v) 
+\nonumber \\
+&\leq 2(n-1) - 2(n - \lvert S \rvert) 
+\tag{Because $\text{deg}_T(v) \geq 2$ for a non-leaf $v$}
+\nonumber \\
+&= 2\lvert S \rvert -2.
+\end{align}
+The total degree of nodes in $S$ is $2\lvert S \rvert-2$ hence the average degree of $v \in S$ is $\leq 2$.
+
+We will heavily use the notation from the \textsc{Steiner Forest} algorithm from last lecture, with the understanding
+that the algorithm applies to arbitrary proper functions.
+Now consider iteration $i$. Let $\mathcal C'_i$ be the set of connected components of $(V, F_i)$
+and note that $\mathcal C_i \subseteq \mathcal C'_i$ is the set of components $S$ of $(V, F_i)$ with $f(S) = 1$.
+
+Consider the graph $H = (\mathcal C'_i, E_i)$ where we have an edge in $E_i$ for every $(u,v) \in F$ with $u$ and $v$
+in different components of $\mathcal C'_i$. First, we claim that $H$ is a forest.
+To see this, first note that $F_{i'}$ is a forest for every iteration $i'$ because we only add a single edge per iteration
+and this edge bridges two connected components (so it cannot create a cycle).
+
+Consider the final set of edges $F'$ after the first loop but before the pruning. Because the components of $(V, F_i)$
+are connected subtrees of $F'$, then contracting them results in a forest. The edges in $E_i$ are a subset of the edges
+that remain after these components are pruned.
+
+Finally, we prove that all leaves in $H$ are active. To achieve this, we are going to use the fact that function $f$
+is proper and that $F$ is minimal.
+
+Suppose that $S$ is an inactive leaf on $H$ with parent edge $e$. Let $B$ be the collection of connected components
+in $\mathcal C'_i$ that are connected to $S$. Because $H$ is a forest, then the restriction of $H$ to $B$ and all incident edges
+is a tree.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[scale=0.4]{Figures/Claim1Proof.eps}
+\caption{\small{Illustration for proof of claim \ref{claim:c1}: The set $B$ contains all nodes connected to inactive leaf $S$ in the graph $H$ and $e$ denotes the parent edge of $S$. }}
+\label{fig: proof_of_claim}
+\end{figure}
+
+Then:
+\begin{enumerate}
+\item $f(S) = 0$: This is simply because $S$ is inactive.
+\item $f(B-S) = 1$: To see this, note by minimality that $F$ is feasible but $F-\{e\}$ is infeasible. Lemma \ref{lem:minimal} implies there is some connected component $S'$
+of $(V,F-\{e\})$ that has $f(S') = 1$. But the only connected components in $(V, F-\{e\})$ that are not also in $(V, F)$ are $S$ and $B-S$. We know $f(S) = 0$, so it must be that $f(B-S) = 1$.
+This is illustrated in Figure \ref{fig: proof_of_claim}.
+%because Lemma \ref{lem:minimal} implies some connected component $S'$ of $(V,F-\{e\})$ has $f(S') = 1$, because the 
+%Since $F - \{e\}$ is infeasible then $f(B-S)=1$.\footnote{
+%Recall that $F-\{e\}$ is infeasible means that there some component $C$ of $F-\{e\}$ has $f(C)$=1. When removing $e$ in fig.\ref{fig: proof_of_claim}, we are left with $S$ and $B-S$. Since 
+%$f(S)=0$ it must be that $f(B-S)=1.$ \color{red}{Zac, please check this - N.F.}}
+\item Since $f$ is proper, $f(V-(B-S)) = 1$ by property 2. Equivalently, $f((V-B) \cup S) = 1$
+\end{enumerate}
+
+Therefore, either $f(V-B)=1$ or $f(S)=1$ by property 3. Again, since 
+$f(S)=0$ it must be that $f(V-B)=1$. But if $f(V-B)=1$, then $f(B)=1$ by property 2. However, $\delta(S) \cap F = \emptyset$ which contradicts $F$ being feasible.
+
+\end{pproof}
+
+
+\section{The \textsc{$k$-Median} problem}
+Now we take a short break from LPs.
+
+The \textsc{$k$-Median} problem is a variant of the \textsc{$k$-Suppliers} problem we have seen in Assignment 2. We are given a set of vertices $V$ portioned into clients $C$ and facilities 
+$F= V - C$ as well as distances $d(i,j)$ for all $i,j \in V$. 
+We are also given integer $1 \leq k \leq \lvert F \rvert$. The goal is to find a $S \subseteq F$, with $\lvert S \rvert = k$,
+that minimizes 
+\begin{align}
+f(S) \triangleq \sum_{j \in C} \underset{i \in S}{\max} ~d(i,j) =
+\sum_{j \in C} d(j,S).
+\end{align}
+
+Note that rather that tying to minimize the maximum distance of a client to a facility as in \textsc{$k$-Suppliers}, we minimize 
+the sum of distances between clients and their nearest facility.
+
+A simple greedy algorithm for the \textsc{$k$-Median} problem is presented below.
+For $i \in S, i' \in F-S$ we let $S-i+i'$ denote $(S - \{i\}) \cup \{i'\}$.
+
+\begin{algorithm}
+\caption{Local Search for \textsc{$k$-Median}}
+\begin{algorithmic}\label{alg:MT}
+\STATE $S \gets$ any subset of $F$ of size $k$
+\WHILE{$\exists ~i \in S, i' \in F-S$ s.t 
+$f(S) > f(S-i+i')$ }
+\STATE $S \gets S-i+i'$
+\ENDWHILE
+\RETURN $S$
+\end{algorithmic}
+\end{algorithm}
+
+We will show the above algorithm is a 5-approximation for the 
+\textsc{$k$-Median} problem. However, it is not guaranteed to run in polynomial time. To overcome this issue, 
+we consider a slight variant of Algorithm \ref{alg:MT} where $\epsilon$ is a parameter we may specify.
+
+\begin{algorithm}
+\caption{Polynomial-Time Local Search for \textsc{$k$-Median}}
+\begin{algorithmic}\label{alg:MT2}
+\STATE If there is a solution with cost 0, then return it.
+\STATE $\delta \leftarrow \epsilon/(10 \cdot k)$
+\STATE $S \gets$ any subset of $F$ of size $k$
+\WHILE{$\exists ~i \in S, i' \in F-S$ s.t 
+$(1-\delta)\cdot f(S) > f(S-i+i')$ }
+\STATE $S \gets S-i+i'$
+\ENDWHILE
+\RETURN $S$
+\end{algorithmic}
+\end{algorithm}
+
+
+\begin{claim}\label{claim: claim2}
+Algorithm \ref{alg:MT2} runs in polynomial time in the input size and $\frac{1}{\epsilon}$.
+\end{claim}
+\begin{proof}
+It is easy to check if there is a 0-cost solution. If some client $j$ has $d(i,j) > 0$ for any facility then there is no 0-cost solution.
+Otherwise, we may assume $d(i, i') > 0$ for any two $i, i'$, otherwise we can discard one of them which does not change the optimum
+(clearly there is no point of opening both if $d(i, i') = 0$). But then there is a 0-cost solution if and only if the number of remaining facilities is at most $k$.
+
+Next, let
+\[ \Delta = \frac{n \cdot \max_{i,j}~d(i,j)}{\min_{i,j : d(i,j) > 0} d(i,j)}. \]
+Note that $\log \Delta$ is polynomial in the input size (i.e. number of bits used to describe the input).
+
+Let $S_{I}$ and $S_{F}$ denote the initial and final set $S$ used by the algorithm respectively. If $t$ equals the number of iterations performed by 
+the algorithm then 
+\[
+f(S_F) \leq (1-\delta)^t f(S_I).
+\]
+The claim is that $t \leq \frac{10 \cdot k}{\epsilon} \ln \Delta$, which is polynomial in the input size and $\frac{1}{\epsilon}$.
+
+Otherwise, we would have
+\[
+(1-\delta)^t < e^{-\ln \Delta} = \frac{1}{\Delta}, 
+\]
+where we have used the fact that $(1-\delta)^{1/\delta} \leq \frac{1}{e}$.
+In other words, $\Delta < f(S_I) / f(S_F)$.
+
+However, we know $f(S_I) \leq n \cdot \max_{i,j} d(i,j)$ because each of the $n$ clients travels distance at most the maximum distance in the metric.
+and we also know $f(S_F) \geq \min_{i,j : d(i,j) > 0} d(i,j)$ because there is no 0-cost solution so some client has to travel distance at least the minimum nonzero distance in the metric.
+Thus, $f(S_I)/f(S_F) \leq \Delta$ which contradicts what we just saw.
+
+Therefore, this is a polynomial-time algorithm.
+\end{proof} 
+
+
+ 
+\end{document}

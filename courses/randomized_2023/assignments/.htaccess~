@@ -1,0 +1,4 @@
+AuthType Basic
+AuthName "restricted area"
+AuthUserFile /compsci/webdocs/zacharyf/web_docs/courses/complexity_2019/assignments/solutions/.htpasswd
+require valid-user

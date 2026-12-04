@@ -1,0 +1,396 @@
+%\documentstyl{\rm E}[10pt,twoside]{article}
+%\documentstyl{\rm E}[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+
+
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{{\rm P}}
+\def\NP{{\rm NP}}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\cost}{{\rm cost}}
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{12}{Sep 29}{Chernoff Bounds and \textsc{Minimizing Congestion}}{Zachary Friggstad}{Bradley Hauer}
+
+% **** YOUR NOTES GO HERE:
+
+\section{Chernoff Bounds}
+
+\begin{theorem}\label{thm:chernoff}
+Let $X_1, \ldots, X_n$ be independent $\{0,1\}$ random variables $X_1,\ldots,X_n$.
+Let $X = \sum_{i=1}^{n}X_i$. Then for any $\delta > 0$ and any $U \ge {\rm E}[X]$:
+\[
+\Pr[X \geq (1+\delta)\cdot U] < \left( \frac{e^\delta}{(1+\delta)^{1+\delta}} \right) ^U.
+\]
+
+If $0 < \delta \le 1$:
+\[
+\Pr[X \geq (1+\delta)\cdot U] < e^{-U\delta^2 / 3}.
+\]
+\end{theorem}
+
+\begin{proof}
+Say $\Pr[X_i = 1] = p_i$ for each $1 \leq i \leq n$.
+
+% $\Pr[X \geq a] \leq \frac{{\rm E}[X]}{a}$.
+
+Now to prove the first statement. Consider any value $t > 0$ (we will set it to a particular value later):
+\[
+\Pr[X > (1+\delta)U]
+=
+\Pr[e^{t \cdot X} \geq e^{t \cdot (1+\delta) \cdot U}]
+\leq
+\frac{{\rm E}[e^{t \cdot X]}}{e^{t \cdot (1+\delta) \cdot U}}
+\]
+This holds because $\Pr[X \geq a] \leq \frac{{\rm E}[X]}{a}$,
+which is equivalent to Markov's inequality.
+
+Working with the numerator, we have
+\[
+{\rm E}[e^{t \cdot X}]
+=
+E\left[\displaystyle\prod\limits_{i=1}^{n} e^{t \cdot X_i}\right]
+=
+\displaystyle\prod\limits_{i=1}^{n} {\rm E}[e^{t \cdot X_i}]
+\]
+since the $X_i$ are independent.
+Continuing with the argument,
+\[
+\displaystyle\prod\limits_{i=1}^{n} {\rm E}[e^{t \cdot X_i}]
+=
+\displaystyle\prod\limits_{i=1}^{n} ((1 - p_i) + p_i \cdot e^t)
+=
+\displaystyle\prod\limits_{i=1}^{n} (1 + p_i(e^t - 1))
+\le
+\displaystyle\prod\limits_{i=1}^{n} e^{p_i (e^t - 1)}
+\]
+since $1 + x \le e^x$ for $x \ge 0$.
+Further,
+\[
+\displaystyle\prod\limits_{i=1}^{n} e^{P_i (e^t - 1)}
+=
+e^{(e^t - 1) \sum_i p_i}
+=
+e^{(e^t - 1) {\rm E}[X]}
+\le
+e^{(e^t-1)\cdot U}
+\]
+
+So far, we have show
+\[ \Pr[X \geq (1 + \delta)U] \leq \frac{e^{(e^t-1)\cdot U}}{e^{t \cdot (1 + \delta) \cdot U}}. \]
+Setting $t := \ln(1 + \delta) > 0$ to minimize this expression, we see it is bounded by
+$\left( \frac{e^\delta}{(1 + \delta)^{(1+\delta)}} \right) ^U. $
+
+When $\delta \leq 1$, we show
+\[  \left( \frac{e^\delta}{(1+\delta)^{1+\delta}} \right) ^U \leq e^{-U \cdot \delta^2/3} \]
+Note that it holds for $\delta = 0$ and $\delta = 1$.
+Take logarithms of both sides; note that the left-hand side is concave in $\delta \in (0,1)$ and the right-hand side is linear.
+Therefore, the inequality must hold over all $\delta \in [0,1]$.
+\end{proof}
+
+Other Chernoff-style bounds, such as those appearing in the text, are proven with a similar strategy: apply Markov's inequality
+to an exponential function in $\sum_i X_i$ and use independence.
+
+
+\section{Minimizing Congestion}
+In the \textsc{Minimizing Congestion} problem,
+we are given a directed graph $G = (V,E)$,
+and $(s_1,t_1),\ldots,(s_k,t_k)$ pairs of nodes.
+For each $i$ from $1$ to $k$, we must select a path $P_i$
+from $s_i$ to $t_i$.
+The goal is to minimize the \emph{congestion} of the paths found,
+where the congestion of a set of paths
+is the maximum number of times any single edge appears in a path,
+i.e. minimize
+% \[
+$\displaystyle\max\limits_{e \in E} (\#\, i \text{ s.t. } e \in P_i)$
+% \]
+
+This problem is NP-Hard in general even for $k = 2$, as the problem of determining if there are edge-disjoint paths $P_1, P_2$ connecting
+the respective pairs is NP-complete \cite{FHW80}.
+
+In the special case where all $s_i$ are identical, we can solve the problem efficiently as it is equivalent
+to maximum flow. That is, add an auxiliary sink node $\bar t$ to the graph and connect each $t_i$ to $\bar t$
+with a new capacity 1 edge. Finally, find the smallest integer $c$ such that if we set the remaining edge capacities
+to $c$ then the graph supports $k$ units of flow from the common $s_i$ node to $t$. Since the maximum flow
+in a flow network with integer capacities can be taken to be integral, this corresponds to a collection of $k$ paths
+connecting $s_i$ to each of the sink nodes $\{t_1, \ldots, t_k\}$.
+
+We now want to formulate \textsc{Minimizing Congestion} as a linear program.
+Let $\mathcal{P}_i$ be the set of all $s_i - t_i$ paths.
+Note that the $\mathcal{P}_i$ may be exponential in the size of the input.
+For each $i$ from $1$ to $k$, and each path $P \in \mathcal{P}_i$,
+let $x_P^i$ be a variable indicating pair $i$ uses path $P$.
+An LP formulation is as follows:
+\[
+\begin{array}{rrcll}
+{\rm minimize}: & W & & & \\~\\
+{\rm subject~to}: 
+& \displaystyle\sum\limits_{i=1}^k 
+  \displaystyle\sum\limits_{P \in \mathcal{P}_i \,\text{s.t.}\, e \in P} 
+  x_p^i & \le & W & \text{for each edge } e \in E 
+\\~\\
+& \displaystyle\sum\limits_{P \in \mathcal{P}_i} x_P^i & =  & 1 & \text{for each } 1\le i\le k
+\\~\\
+& W & \ge  & 1 & 
+\\~\\
+& {\bf x} & \ge  & 0 & 
+\end{array}
+\]
+The first set of constraints ensures that $W$ is not less than the congestion of the solution.
+The second set ensures that exactly one path between each $s_i - t_i$ path is chosen.
+The constraint $W \geq 1$ is necessary, as otherwise the integrality gap can be as bad as $n$
+even when $k = 1$: consider the following instance.
+\[ V = \{v_1, \ldots, v_n\}, ~~~E = \{ (v_1, v_i), (v_i, v_n) : 2 \leq i \leq n-1\}, ~~~ (s_1, t_1) = (v_1, v_n) \]
+Certainly $OPT = 1$ but the LP can get away by selecting each of the paths $\{(v_1, v_i), (v_i, v_n))$ to the extent of $1/(n-2)$ and setting $W = 1/(n-2)$.
+
+ 
+This formulation may have size exponential in the size of the input as there can be exponentially
+many $s_i-t_i$ paths. However, there is an equivalent LP with polynomial size (in the sense
+that there is a natural correspondence between their LP solutions). This will be an assignment question.
+
+We can use this LP to create an approximation algorithm for \textsc{Minimizing Congestion}.
+Note that the constraints ${\bf x} \geq 0$ and $\sum_{P \in \mathcal P_i} x^i_P = 1$ suggest a natural probability
+distribution over the paths $P \in \mathcal P_i$ for each $i$. The algorithm simply samples from this distribution
+for each $i$ to get the required paths.
+\begin{algorithm}
+\caption{Randomized Rounding for \textsc{Minimizing Congestion}}
+\begin{algorithmic}
+\STATE Solve the LP, and let $({\bf x}^*, W^*)$ be an optimal solution.
+\STATE Independently, for each $i$ from $1$ to $k$,
+randomly sample one path from $\mathcal{P}_i$ from the distribution given by\\
+      ~~~~$\Pr[P \in \mathcal{P}_i \text{ selected}] = x_p^{*i}$.
+\end{algorithmic}
+\end{algorithm}
+
+Consider the following $\{0,1\}$ random variables. For each $e \in E, 1 \leq i \leq k$ let $Y^i_e$ indicate the event
+that the path chosen for pair $i$ uses edge $e$. For each $1 \leq i \leq k$ and each $P \in \mathcal P_i$, let $Z^i_P$
+be the random variable that is 1 if path $P$ was chosen to connect pair $i$.
+For $e \in E$, let $Y_e$ denote the congestion of $e$.
+
+Thus, we have $Y_e = \sum_{i=1}^k Y^i_e$ for each $e \in E$ and we also have $Y^i_e = \sum_{P \in \mathcal P_i} Z^i_P$
+for each $1 \leq i \leq k$ and each $e \in E$. Finally, note that the maximum congestion on any edge is $\max_{e \in E} Y_e$.
+
+\begin{lemma}
+For any edge $e \in E$,
+$\Pr[Y_e > 18 \cdot \ln(n) \cdot W^*] \leq \frac{1}{n^3}$
+\end{lemma}
+
+\begin{proof}
+Note that:
+\[
+\begin{array}{rcll}
+{\rm E}[\text{$Y_e$}]
+& = & E\left[ \displaystyle\sum\limits_i 
+              \displaystyle\sum\limits_{P \in \mathcal{P}_i \,\text{s.t.}\, e \in P} Z_p^i
+              \right] & \\
+& = & \displaystyle\sum\limits_i 
+      \displaystyle\sum\limits_{P \in \mathcal{P}_i \,\text{s.t.}\, e \in P} {\rm E}[Z_p^i] & \\
+& = & \displaystyle\sum\limits_i 
+      \displaystyle\sum\limits_{P \in \mathcal{P}_i \,\text{s.t.}\, e \in P} x_p^{*i} & \\
+& \le & W^* & \\
+\end{array}
+\]
+
+We now use a Chernoff bound. Note that for this edge $e$, the variables $Y^1_e, \ldots, Y^k_e$ are
+$\{0,1\}$ random variables. Furthermore, they are independent because we samples the path for each pair independently.
+Set $U = 9 \cdot \ln(n) \cdot W^*$, and $\delta = 1$.
+
+\[
+\begin{array}{rcll}
+\Pr[Y_e \geq (1+\delta) \cdot U]
+& \leq & e^{-U \cdot \delta^2 / 3} & \\
+& = & e^{-3 \cdot \ln(n) \cdot W^*} & \text{(Definitions of $U$ and $\delta$.)} \\
+& = & n^{-3 \cdot W^*} & \\
+& \le & 1/n^3 & \text{(Since $W^* \ge 1$.)} \\
+\end{array}
+\]
+\end{proof}
+
+Now we can prove the main result for this algorithm.
+When we say ``with high probability'', we mean with probability that approaches 1 as the size of the instance grows.
+
+\begin{theorem}
+With high probability, the congestion of this solution is $\le 18 \cdot \ln(n) \cdot W^*$.
+\end{theorem}
+
+\begin{proof}
+Continuing from the lemma, 
+by the union bound, we have:
+\[
+\begin{array}{rcll}
+\Pr[Y_e > 18 \cdot \ln(n) \cdot W^* \text{ for some } e \in E]
+& \le & \displaystyle\sum\limits_{e \in E} 
+        \Pr[Y_e > 18 \cdot \ln(n) \cdot W^*] & \\
+& \le & |E|/n^3 &  \\
+& \le & 1/n & (|E| \le n^2) \\
+\end{array}
+\]
+
+That is, the maximum congestion is at most $18 \cdot \ln n \cdot W^*$ with probability at least $1-1/n$.
+\end{proof}
+
+\subsection{A Tighter Bound}
+
+We used the simpler form of the Chernoff bound for simplicity. In fact, we can show that the maximum congestion is in fact $O(\log n / \log\log n)$ with high probability
+by using the sharper form of the Chernoff bound: $\Pr[X \geq (1+\delta)\cdot U] < \left( \frac{e^\delta}{(1+\delta)^{1+\delta}} \right) ^U$.
+
+To see this, set $U = W^*$ and $\delta = 5 \frac{\log n}{\log\log n} - 1$. For large enough $n$,
+working through the calculations shows the probability that $Y_e > 5 \frac{\log n}{\log\log n} W^*$
+is small enough so that taking a union bound over all edges shows the maximum congestion is at most $5 \frac{\log n}{\log\log n} W^*$ with high probability.
+
+This rounding algorithm is due to Raghavan and Thompson \cite{RT87} who were the first to introduce the idea of randomized rounding of linear programs.
+Interestingly, this algorithm is essentially the best possible. Unless $\NP \subseteq \ZPTIME(n^{O(\log\log n)}$ there is no $o(\log n / \log\log n)$-approximation
+for \textsc{Minimizing Congestion} in directed graphs~\cite{C+07}. In undirected graphs, the best lower bound is currently $\Omega(\log\log n / \log\log\log n)$ \cite{AZ05}.
+
+This is a stronger assumption than $\P \neq \NP$ and asserts there is no {\em randomized}
+algorithms that can decide, say, \textsc{SAT} in {\em expected} running time $n^{O(\log \log n)}$. That is, such algorithms never return an incorrect answer, but the running time is a random variable
+that is {\em quasi-polynomial} in expectation. This is stronger than saying $\P \neq \NP$, but it is still an open problem and many would find it surprising if \textsc{SAT} could
+be decided with such an algorithm.
+
+\section*{References}
+
+\begin{itemize}
+\item[AZ05]
+M.~Andrews, L.~Zhang,
+Hardness of the undirected congestion minimization problem,
+In Proceedings of {\em ACM Symposioum on Theory of Computing}, 2005.
+
+\item[C+07]
+J.~Chuzhoy, V.~Guruswami, S.~Khanna, and K.~Talwar,
+Hardness of routing with congestion in directed graphs,
+In Proceedings of {\em ACM Symposium on Theory of Computing}, 2007.
+
+\item[FHW80]
+S.~Fortune, J.~E.~Hopcroft, and J.~Wyllie,
+The directed subgraph homeomorphism problem,
+Theoretical Computer Science, 10(2):111-121, 1980.
+
+\item[RT87]
+P.~Raghavan and C.~D.~Thompson,
+Randomized rounding: a technique for provably good algorithms and algorithmic proofs,
+{\em Combinatorica}, 7:365--374, 1987.
+\end{itemize}
+
+\end{document}

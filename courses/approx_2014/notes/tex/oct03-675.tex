@@ -1,0 +1,342 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic, mathtools}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+\def\kcentre{\textsc{k-Centre }}
+\def\setcover{\textsc{Set Cover }}
+\def\opt{OPT}
+\def\fancyS{\mathcal{S}}
+\def\fancyC{\mathcal{C}}
+\def\bigO{\mathcal{O}}
+
+\newcommand{\defeq}{\vcentcolon=}
+
+\newcommand{\problem}[1]{\textsc{#1}}
+\newcommand{\mymax}[1]{\displaystyle\max_{\substack{#1}}}
+\newcommand{\mymin}[1]{\displaystyle\min_{\substack{#1}}}
+\newcommand{\superunion}[1]{\displaystyle\bigcup_{\substack{#1}}}
+
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{14}{Oct 3}{\problem{Multicut} (Part 2)}{Zachary Friggstad}{Leah Hackman}
+
+% **** YOUR NOTES GO HERE:
+
+\section{\problem{Multicut} Problem}
+Recall the \problem{Multicut} problem, in which we are given a graph $G = (V,E)$ with edge costs $c_e \geq 0$ and pairs of nodes $(s_1, t_1), \ldots, (s_k, t_k)$.
+We should find the cheapest subset of edges whose removal disconnects $s_i$ from $t_i$ for each $1 \leq i \leq k$. Consider the following LP relaxation.
+
+\[
+\begin{array}{rrcll}
+{\rm minimize}: & \displaystyle \sum_{e \in E} c_e \cdot x_e & & & \\~\\
+{\rm subject~to}: & \displaystyle \sum_{e \in P} x_e & \geq & 1 & \text{for each path connecting some pair} (s_i, t_i) \\~\\
+& x_e & \in  & \{0,1\} & \text{for each edge } e \in E
+\end{array}
+\]
+
+Here $x_e = 1$ corresponds to removing $e$.
+We relax the constraint $x_e \in \{ 0, 1 \}$ to be $x_e \in [0,1]$ so that we have a linear problem. Next, recall the following notation. Given an LP solution $x^\ast$, let:
+
+\begin{itemize}
+\item $d(u,v) =$ the minimum length path from $u$ to $v$ using the values of $x^\ast$ as edge lengths. Note hat $d(s_i, t_i) \geq 1$ because of the constraints in our LP.\\
+\end{itemize}
+Furthermore, for a subgraph $G'$ of $G$,
+\begin{itemize}
+\item $B_{G'}(v,r) = \{ u \text{ in } G' : d(u,v) \leq r \}$ This forms a ``ball'' around $v$ with radius $r$.\\
+
+\item $V_{G'}(s_i, r) = \frac{\opt_{\text{LP}}}{k} + \displaystyle \sum_{\substack{e = (u,v) : \\\ u,v \in B_{G'}(s_i,r)}} c_e \cdot x_e + \displaystyle \sum_{\substack{e = (u,v) :  \\\ u \in B_{G'}(s_i,r),\\\ v \notin BG_{G'}(s_i,r)}} c_e \cdot (r - d(s_i,u)) $. \\We refer to this as the ``Volume'' of the ball.\\
+
+\item $\delta_{G'}(B_{G'}(s_i, r)) = \left\{e \text{ an edge of } G' : e =(u,v), u \in B_{G'}(s_i,r), v \notin B_{G'}(s_i,r)\right\}$. This is the set of edges which cross the boundary of the ball.
+
+\end{itemize}
+
+Note that the definition of $B_{G'}(v,r)$ uses the original distances $d$ (i.e. the distances in $G$, not $G'$).
+Algorithm \ref{alg:multicut} is an approximation for \problem{Multicut}.
+
+\begin{algorithm}
+\caption{An approximation algorithm for the \problem{Multicut} Problem using a Linear Program solution}
+\begin{algorithmic}
+\STATE $G' \leftarrow G$
+\STATE$F \gets \emptyset$
+\STATE${\bf x}^\ast \gets$ an optimal LP solution
+\WHILE{There is an $s_i - t_i$ path in $G'$ for some $i$}
+\STATE { i) $r \gets $ some $r \in {[} 0, 1/2 {)} $  such that $c(\delta_{G'}(B_{G'}(s_i,r))) \leq 2\cdot \ln(k+1) \cdot V_{G'}(s_i,r) $ }\\
+\STATE { ii) $F \gets F \cup \delta_{G'}(B_{G'}(s_i,r))$}
+\STATE { iii) remove $B_{G'}(s_i,r)$ and all incidental edges from $G'$}
+\ENDWHILE
+\RETURN{$F$}
+\end{algorithmic}	
+\label{alg:multicut}
+\end{algorithm}
+
+We already have discussed the correctness of this algorithm last lecture, namely that the returned set $F$ disconnects all pairs.
+Now we seek to prove the approximation bounds for this algorithm.
+
+
+\begin{theorem}\label{thm:approxbound}
+If step $i$ always succeeds (i.e. we can always find a value $r \in {[} 0,1/2 {)} $  s.t. $c(\delta_{G'}(B_{G'}(s_i,r))) \leq 2\cdot \ln(k+1) \cdot V_{G'}(s_i,r) $) then the cost of the returned set $F$ is $\leq 4 \cdot \ln(k+1) \cdot \opt_{\text{LP}}$. 
+\end{theorem}
+
+\begin{pproof}{Theorem \ref{thm:approxbound}}
+Consider each iteration of the algorithm and say that $(s_i, t_i)$ is one of the considered pairs.
+Let $G_i$ denote the graph $G'$ just before the ball around $s_i$ was removed in step iii.
+
+For simplicity, let $B_i$ be the ball $B_{G_i}(s_i,r)$ in this iteration.
+Let $F_i$ be the edges added to $F$. That is, $F_i = \delta_{G_i}(B_i)$.  Finally, let $r_i$ be the radius chosen in this iteration.
+
+Note that $\delta_{G_i}(B_i) \cap \delta_{G_j}(B_j) = \emptyset$ for different $i,j$. This is because if, say, $i$ was considered earlier than $j$ then
+all edges incident to $B_i$ were removed from $G_i$ and $G_j$ is a subgraph of this graph. More generally, for two balls $B_i, B_j$ for indices $i,j$ considered by the algorithm
+we have that no edge is incident to both a vertex in $B_i$ and a vertex in $B_j$.
+
+Finally, note that for any $e = (u,w) \in \delta_{G_i}(B_i)$ with $u \in B_i, w \not\in B_i$ that $r_i - d(s_i,u) \leq x^*_e$. Otherwise $d(s_i,w) \leq d(s_i, u) + x^*_e < r$ which contradicts
+$w \not\in B_i$.
+
+We bound the cost of $F$ as follows, where all sums in the bounds below are restricted to $i \in \{1, \ldots, k\}$ such that some iteration of the algorithm considered pair $(s_i, t_i)$.
+
+\begin{eqnarray*}
+cost(F) &=& \sum_i cost(F_i) \\
+&\leq& 2 \cdot \ln(k+1) \cdot \displaystyle \sum_i V(s_i,r)\\
+&\leq& 2 \cdot \ln(k+1) \cdot \sum_i \left(\frac{\opt_{\text{LP}}}{k} + \displaystyle \sum_{\substack{e \text{ incident to} \\\ \text{some } v \in B_i}} \overbrace{c_e \cdot x_e }^{\text{because } r-d(s_i,u) \leq x^*_e} \right) \\
+&\leq& 2 \cdot \ln(k+1)\cdot \left(\overbrace{\opt_{\text{LP}}}^{\substack{\text{because we consider} \\\ \text{at most } k \text{ values of } i}} + \overbrace{\opt_{\text{LP}}}^{\substack{\text{no edge is incident to}\\\ \text{more than one } B_i}}\right)\\
+&=& 4 \cdot \ln(k+1) \cdot \opt_{\text{LP}}
+\end{eqnarray*}
+\end{pproof}
+
+All that is left is to show it is always possible to find a value of $r$ for which $r \in {[} 0, 1/2 {)} $  and  $c(\delta_{G_i}(B_{G_i}(s_i,r))) \leq 2\cdot \ln(k+1) \cdot V(s_i,r) $ (here, $G_i$ also denotes the subgraph
+$G'$ just before the ball $B_{G'}(s_i, r)$ was removed).
+\newpage
+Recall that for a continuous function on an interval $f:[a,b] \rightarrow \RR$, the average value of $f$ in this interval is:
+
+\[ avg(f) = \frac{1}{a-b} \int_a^b f(x) dx.  \]
+
+This integral is still defined if $f$ is continuous at all but finitely many values in $[a,b]$ (i.e. the Riemann integral can ``handle'' finitely many discontinuities).
+There is some $\bar{x} \in [ a,b ] $ such that $f(\bar{x}) \leq \frac{1}{a-b} \int_a^b f(x) dx$ (i.e. if $f(\bar{x}) > z$ for all $x \in [a,b]$ then $\int_a^b f(x)dx > (b-a) z$).
+
+Our goal is to show that the average value of $c(\delta_{G'}(B_{G'}(s_i, r))) / V_{G'}(s_i, r)$ is at most $2 \ln(k+1)$ over $r \in [0,1/2]$.
+
+Now, let 
+\begin{itemize}
+\item $B(s_i, 1/2) = \{ v_1, \dots, v_m \}$ \\
+\item $r_j = d(s_i,v_j)$\\
+\end{itemize}
+Also, suppose that $0 = r_1 \leq r_2 \leq \dots \leq r_m$, where $v_1 = s_i$ and say $r_{m+1} \defeq 1/2$. 
+For ease of notation, let us also define $c(r) \defeq c(\delta_{G_i}(B_{G_i}(s_i,r)))$ and $V(r) \defeq V_{G_i}(s_i, r)$.
+
+Note that the function $V(r)$ is piecewise linear with the only possible ``break'' points at some $r_j$.
+Furthermore, for any $r \in (0, 1/2)$ such that $r \neq r_j$ for any $1 \leq j \leq m$ note that $\frac{d V(r)}{d r} = c(r)$.
+
+For the the sake of intuition, first suppose $\frac{d V(r)}{d r}$ was defined at {\em all} $r \in [0,1/2]$ and was equal to $c(r)$.
+If so, then the average value of the function $\frac{V(r)}{c(r)}$ in $[0,1/2]$ is simply
+
+\begin{eqnarray*}
+\frac{c(r)}{V(s_i,r)} &=& \frac{1}{1/2} \cdot \int_0^{1/2} \frac{c(r)}{V(s_i,r)} dr\\
+&=& 2 \cdot \int_0^{1/2} \frac{d V(s_i,r)}{V(s_i,r)}\\
+&=& 2 \cdot (\ln(V(1/2)) - \ln (V(0))) \\
+&=& 2 \cdot \ln\left(\frac{V({1/2})}{V(0)}\right)\\
+&\leq& 2 \cdot \ln\left( \frac{\opt_{\text{LP}}/k + \opt_{\text{LP}}}{\opt_{\text{LP}}/k} \right)\\
+&=& 2 \cdot \ln(k+1)
+\end{eqnarray*}
+The inequality uses the observation that $V(r) \leq \frac{\opt_{\text{LP}}}{k} + \opt_{\text{LP}}$.
+
+Observe that the inequality would not make sense if we did not include the extra $\opt_{\text{LP}}/k$ term in the definition of volume (otherwise $V(0) = 0$). It must be big enough to ensure that this expression
+is not too large. On the other hand, it must be small enough so that the value $k \cdot(\text{correction term})$ is not too large in the proof of Theorem \ref{thm:approxbound} above.
+The value $\opt_{\text{LP}}/k$ strikes the right balance.
+
+This does not complete the proof because $V(r)$ may not be differentiable at points $r_1, \ldots, r_{m+1}$; they may even be points of discontinuity.
+An example of how such discontinuities can arise is in the Williamson and Shmoys text.
+
+Such discontinuities are not a big problem since $V(r)$ is, at least, an {\em increasing} function in $[0,1/2]$.
+Let us break up our integral into separate integrals over each of the continuous regions between our discontinuities
+(this is the natural way to handle a Riemann integral over a function with finitely many discontinuities).
+
+For $1 \leq j \leq m$, let $f_j : [r_j, r_{j+1}] \rightarrow \mathbb R$ be the linear function with $f_j(r_j) = V(r_j)$ and\\ $f_j(r_{j+1}) = V(r_j) + c(r_j) \cdot (r_{j+1}-r_j)$.
+Note that $V(r) = f_j(r)$ for all $r \in [r_j, r_{j+1})$ and that $f_j(r_{j+1}) \leq V(r_j)$.
+
+Now we can bound the average value of $c(r)/V(r)$ as follows.
+\begin{eqnarray*}
+\frac{1}{1/2}\int_0^{1/2} \frac{c(r)}{V(r)} dr & = & 2 \sum_{j=1}^m \cdot \int_{r_j}^{r_{j+1}} \frac{c(r)}{V(r)} dr\\
+& = & 2 \sum_{j=1}^m \cdot \int_{r_j}^{r_{j+1}} \frac{c(r_j) }{f_j(r)}dr ~~~~~ (c(r) = c(r_j) \text{ and } f_j(r) = V(r) \text{ for all but one } r \in [r_j, r_{j+1}]) \\
+& = & 2 \sum_{j=1}^m \cdot \int_{r_j}^{r_{j+1}} \frac{d f_j(r)}{f_j(r)} \\
+& = & 2 \sum_{j=1}^m \ln(f_j(r_{j+1})) - \ln(f_j(r_j)) \\
+&\leq & 2 \cdot \sum_{j=1}^m \ln V(r_{j+1}) - \ln V(r_j) \\
+&=& 2 \cdot (\ln V(1/2) - \ln V(0)) ~~~~~\text{(the sum is telescoping)}\\
+&\leq& 2 \cdot \ln(k+1) ~~~~~\text{(the same arguments as above)}
+\end{eqnarray*}
+
+Thus even with the discontinuities, we can still achieve the same bound on our average, and we we are still guaranteed a point in our range which is equal to or less than this average value. 
+
+One final note, we require $r \in [0,1/2)$, not just $r \in [0,1/2]$. We can prove this for $r \in [0,1/2)$ with a simple observation. If $c(r)/V(r)$ is constant over $[0,1/2]$ then choosing any $r \in [0,1/2)$ suffices.
+Otherwise, one can show that in fact $f(\bar x) < \frac{1}{b-a} \int_a^b f(x) dx$ for some $\bar x \in (a,b)$ if $f$ is nonconstant and right-continuous at every point
+(as in our case). In either case, we may take $r \in [0,1/2)$.
+
+Finally, we actually need to find such a value $r$ in polynomial time. Note that if $c(r) \leq \ln(k+1) V(r)$ where $r_j \leq r < r_{j+1}$ then it also holds for $r$ being infinitesimally smaller than $r_{j+1}$.
+So, we just need to check values that are slightly smaller than each $r_j$.
+
+Even simpler: with a closer inspection of the analysis we can see that it suffices to choose the value $r = r_j$ for some $j = 1, \ldots, m$ with $r_j < 1/2$ that minimizes
+\[ \frac{c(r_j)}{\frac{\opt_{\text{LP}}}{k} + \displaystyle\sum_{\substack{e \text{ incident to} \\ \text{some } v \in B_j(r_j)}}c_e x^*_e}. \]
+For example, the cost analysis simply used $r-d(s_i,u) \leq x^*_e$ for estimating the volume.
+
+\subsection*{Discussion}
+This rounding algorithm is due to Garg, Vazirani, and Yannakakis \cite{GVY96}. To date, it is the best known approximation for the \textsc{Multicut} problem in undirected graphs.
+The only lower bounds known are that it is NP-hard to approximate better than some constant $c$. Furthermore, under the so-called {\em unique games conjecture} (which we will
+discuss later), there is no $c$-approximation for {\em any} constant $c$ \cite{C+06}.
+
+In directed graphs, the situation is much worse. The best approximation is roughly an $O(n^{11/23})$-approximation~\cite{AAC07} (``roughly'' means some $\log n$ factors are omitted from the expression).
+In fact, unless $\NP \subseteq {\rm ZPP}$ (i.e. unless \textsc{SAT} can be solved by a randomized algorithm that always returns the correct solution in {\em expected} polynomial time)
+there is no $2^{\log^{1-\epsilon}(n)}$-approximation for any constant $\epsilon > 0$~\cite{CK09}. This means there can be no $(\log^c n)$-approximation for any constant $c > 0$.
+Furthermore, there is strong evidence that in fact we cannot approximate the problem better than $n^\delta$ for some constant $\delta > 0$ (\cite{CK09} again).
+
+Finally, the integrality gap analysis is tight. That is, there are instances of \textsc{Multicut} whose optimum solution value is $\Omega(\log k \cdot \opt_{\text{LP}})$. Chapter 20.3 of Vazirani's text
+describes such an example.
+
+\section*{References}
+
+\begin{itemize}
+\item[AAC07]
+A.~Agarwal, N.~Alon, and M.~Charikar,
+Improved approximation for directed cut problems,
+In Proceedings of {\em ACM Symposium on Theory of Computing}, 2007.
+
+
+\item[C+06]
+S.~Chawla, R.~Krauthgamer, R.~Kumar, Y.~Rabani, and D.~Sivakumar,
+On the hardness of approximating multicut and sparsest cut,
+{\em Computational Complexity}, 15:94--114, 2006.
+
+\item[CK09]
+J.~Chuzhoy and S.~Khanna,
+Polynomial flow-cut gaps and the hardness of directed cut problems,
+{\em Journal of the ACM}, 52(2): 6, 2009.
+
+\item[GVY96]
+N.~Garg, V.~V.~Vazirani, and M.~Yannakakis,
+Approximate max-flow min-(multi)cut theorems and their applications,
+{\em SIAM Journal on Computing}, 25:235--251, 1996.
+
+
+\end{itemize}
+
+\end{document}

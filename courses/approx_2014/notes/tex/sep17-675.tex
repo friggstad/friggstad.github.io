@@ -1,0 +1,281 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{7}{Sep 17}{PTAS \& Min-Makespan on Identical Parallel Machines}{Zachary Friggstad}{Chris Martin}
+
+% **** YOUR NOTES GO HERE:
+
+\section{PTAS \& FPTAS}
+
+Last lecture, we saw a $(1-\epsilon)$-approximation for the \textsc{Knapsack} problem with running time $O(n^3/\epsilon)$. There is a special name for approximations that can get within any constant factor of the
+optimum in polynomial time.
+
+\begin{definition}
+A \textbf{polynomial-time approximation scheme} (or \textbf{PTAS}) is an approximation algorithm that takes an additional parameter \(\epsilon > 0\), and finds a \((1 \pm \epsilon)\)-approximate solution. The running time must be polynomial for constant \(\epsilon\) (this includes algorithms with running times like $n^{O(1/\epsilon)}$ or even $n^{O(2^{1/\epsilon})}$).
+\end{definition}
+
+\begin{definition}
+A \textbf{fully polynomial-time approximation scheme} (or \textbf{FPTAS}) is a PTAS with running time polynomial in both \(n\) and \(\epsilon\). This includes algorithms with running time
+like $O(n^3/\epsilon)$, for example, but not $n^{O(1/\epsilon)}$.
+\end{definition}
+
+The algorithm for \textsc{Knapsack} we saw last lecture was an FPTAS. This lecture, we will see a PTAS for a new problem. In the next assignment, you will prove there is no FPTAS for this problem unless P = NP.
+
+
+\section{\textsc{Minimizing Makespan on Identical Parallel Machines}}
+
+Consider a set of jobs \(J = \{ 1, 2, \dots n \}\) where each job needs integer processing time \(p_j \geq 0\). Furthermore, we have a set of identical machines \(K = \{1, 2, \dots k \}\)
+running in parallel.
+Assign a set of jobs to each machine such that the maximum time any machine takes to complete its set of jobs (or its \emph{makespan}) is minimized. More formally, find \(\Phi : J \rightarrow K\) to minimize
+\[
+	\max_{1 \leq i \leq k} \sum_{j \in \Phi^{-1}(i)} p_j.
+\]
+
+We say that the {\em load} of a machine in a given solution is the running time of all jobs assigned to that machine.
+
+
+\subsection{A Simple 2-Approximation}\label{sec:simple}
+
+\begin{algorithm}
+\caption{Simple Approximation} \label{alg:a1}
+\begin{algorithmic}[1]
+\FOR{all $j \in J$}
+\STATE Assign $j$ to the machine with least load so far.
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\begin{theorem}
+Algorithm \ref{alg:a1} is a 2-approximation.
+\end{theorem}
+\begin{proof}
+There are two crucial observations to be made:
+\begin{enumerate}
+\item \(p_j \leq OPT\), and
+\item \(\sum_{j=1}^{n} \frac{p_j}{k} \leq OPT\) (that is, the average machine load must be \(\leq OPT\)).
+\end{enumerate}
+Say job \(j\) was assigned to machine \(i\) and was the \emph{last} job to terminate overall in the generated schedule. The load of \(i\) before being assigned \(j\) by the algorithm was then at most \(\sum_{j=1}^{n} \frac{p_j}{k} \leq OPT\), since \(i\) was the machine with minimum load at that step. Adding job \(j\) then increases the load to at most \(OPT + p_j \leq 2 \cdot OPT\), which is exactly the approximation ratio of the schedule since \(j\) is the last job.
+\end{proof}
+
+This approximation appears in \cite{G66}.
+The Williamson and Shmoys text shows that this greedy algorithm is in fact a $4/3$-approximation if the loop considers jobs in decreasing order of processing time.
+
+
+\subsection{A PTAS-Approximation}
+
+\begin{theorem} \label{thm:ptas}
+There is a PTAS for \textsc{Minimizing Makespan on Identical Parallel Machines}
+\end{theorem}
+
+The algorithm uses the following as a subroutine.
+
+\begin{theorem} \label{thm:decision}
+Given a value \(T \geq 0\), there is an \(n ^ {O(1/\epsilon^2)} \)-time algorithm that either:
+\begin{enumerate}
+\item Returns a solution with makespan at most \((1+\epsilon) \cdot \max(T, OPT)\), or
+\item Determines there is no solution with makespan \(< T\).
+\end{enumerate}
+Furthermore, if $T \geq OPT$ then the algorithm is guaranteed to find a solution with makespan at most \((1+\epsilon) \cdot \max(T, OPT)\).
+\end{theorem}
+
+For now, assume Theorem \ref{thm:decision} holds.
+
+\begin{pproof}{Theorem \ref{thm:ptas}}
+Using the algorithm in Theorem \ref{thm:decision}, a binary search can be performed to find the smallest \(T\) such that a solution with makespan at most \((1+\epsilon) \cdot \max(T, OPT)\) exists.
+Let $P$ denote $\sum_{j=1}^n p_j$, the total running time of all jobs.
+We know $0 \leq OPT \leq P$ and that $OPT$ is an integer (since all $p_j$ are integers) so the number of calls to the algorithm in Theorem \ref{thm:decision} is $O(\log P)$.
+
+This \(T\) is at most \(OPT\), so the makespan is at most \((1+\epsilon) \cdot OPT\). The running time of this algorithm is $O(n ^ {O(1/\epsilon^2)} \cdot \log P)$ which is polynomial in the size of the input
+for constant values $\epsilon$ (at least $\log_2 P$ bits of the input are used just to represent the running times $p_j$).
+\end{pproof}
+
+~
+
+All that is left is to prove Theorem \ref{thm:decision}. The next claim simplifies things and shows we only have to focus on scheduling the jobs with somewhat large processing time.
+For the rest of this discussion, let \(J_{small} = \{ j \in J : p_j \leq \epsilon \cdot T \} \) and \(J_{large} = J - J_{small}\).
+
+\begin{claim} \label{clm:jlarge}
+Given a solution of makespan \((1 + \epsilon) \cdot T\) using only jobs in \(J_{large}\), greedily placing the jobs in \(J_{small}\) (as in Algorithm \ref{alg:a1}) results in makespan at most \((1 + \epsilon) \cdot \max(T, OPT)\).
+\end{claim}
+\begin{pproof}{Claim \ref{clm:jlarge}}
+Say machine \(i\) has the highest load. If it has no jobs in \(J_{small}\) assigned to it, then its load is at most \((1 + \epsilon) \cdot T\). Otherwise, say \(\bar{j} \in J_{small}\) was added last. The load is then at most 
+\begin{align*}
+	p_{\bar{j}} + \frac{1}{k}\sum_{j=1}^{n}p_j&\leq \epsilon \cdot T + OPT \\
+											   &\leq (1 + \epsilon) \cdot \max(T, OPT).
+\end{align*}
+\end{pproof}
+
+\begin{pproof}{Theorem \ref{thm:decision}}
+If \(p_j > T\) for some \(j\), then clearly there is no solution with makespan at most $T$. So, assume all processing times are at most $T$.
+
+We will use dynamic programming to find a solution with makespan \((1 + \epsilon) \cdot T\) over \(J_{large}\) (or else determine that makespan $\leq T$ solution exists).
+
+Let $b$ be the smallest integer such that $1/b \leq \epsilon$. Note that for $\epsilon \leq 1$ we have $b \geq 2/\epsilon$ (and if $\epsilon > 1$ we may as well just use the 2-approximation
+from Section \ref{sec:simple}).
+
+Define new processing times \(p_j' = \lfloor \frac{p_j b^2}{T} \rfloor \cdot \frac{T}{b^2}\) (i.e. scale the \(p_j\) values to integer multiples of \(\frac{T}{b^2}\)).
+It is then the case that \(p_j' \leq p_j \leq p_j' + \frac{T}{b^2}\), and further, \(p_j' = m \cdot \frac{T}{b^2}\) for some \(m \in \{b, b+1, \dots b^2\}\) (\(m \geq b\) since \(p_j \geq \frac{T}{b}\) by the definition of \(J_{large}\)).
+
+For the DP, define a \emph{configuration} as a tuple \((a_b, a_{b+1}, \dots a_{b^2})\) of nonnegative integers
+such that \(\sum_{i=b}^{b^2} a_i\cdot i \cdot\frac{T}{b^2} \leq T\). In such a configuration, \(a_i\) represents the number of jobs with running time
+$i \cdot T / b^2$. Let $\mathcal C(T)$ be the set of all configurations. Thus, there is a clear correspondence between configurations and assignments of jobs to a given machine with makespan (under processing
+times $p'$) at most $T$.
+
+The DP table is defined as follows. Given integers \(n_b, n_{b+1}, \dots n_{b^2} \geq 0\) where $n_i$ indicates the number of jobs with processing time $i \cdot \frac{T}{b^2}$ that need to
+be run, let \(f(n_b, n_{b+1}, \dots n_{b^2})\) be the minimum number of machines required to schedule all jobs with makespan at most \(T\). Stated as a recurrence,
+\begin{align*}
+	f(0,0, \dots 0) &= 0 \\
+	f(n_b, n_{b+1}, \dots n_{b^2}) &= 1 + \min_{\{(a_b,\dots a_{b^2}) \in \mathcal C(T) : \forall i, a_i \leq n_i\}} f(n_b - a_b, \dots n_{b^2} - a_{b^2})
+\end{align*}
+
+Note that \(\forall i, n_i \leq n\), so the number of table entries and unique configurations \((a_b,\dots a_{b^2})\) in the DP are both bounded by \(n^{b^2}\). Thus, filling the DP table takes at most \(n^{O(b^2)}\) time.
+
+Using this DP, if \(\overline{n_b},\dots \overline{n_{b^2}}\) is the original configuration tuple for all jobs \(\in J_{large}\), then if \(f(\overline{n_b},\dots \overline{n_{b^2}}) \leq k\), output \textbf{yes}
+(the actual assignment can be constructed using standard techniques for recovering a solution from a DP table).
+Otherwise output \textbf{no}. Note that each machine is assigned at most \(b\) jobs since \(p_j' \geq \frac{T}{b}\) for \(\forall j \in J_{large}\), and the \(p'\)-makespan is \(\leq T\). Therefore, the true makespan is 
+\begin{align*}
+	&\leq p'\text{-makespan} + b \cdot \max_{j \in J_{large}} (p_j - p_j') \\
+	&\leq T + b \cdot \frac{T}{b^2} \\
+	&= (1 + \epsilon) \cdot T.
+\end{align*}
+\end{pproof}
+
+This PTAS appeared in \cite{HS87}.
+
+% If you need to add references, use the following format:
+
+\section*{References}
+
+\begin{itemize}
+%\item[WS11] {\sc D.~Williamson} and {\sc D.~Shmoys}, {\it The Design of Approximation Algorithms}, Cambridge University Press, 2011, pp. 32-35, 61-66.
+\item[G66] {\sc R.~L.~Graham}, Bounds for certain multiprocessing anomalies. {\em Bell Systems Technical Journal}, 45:1563--1581, 1966.
+\item[HS87] {\sc D.~S.~Hochbaum and D.~B.~Shmoys}, Using dual approximation algorithms for scheduling problems: theoretical and practical results, {\em Journal of the ACM}, 34:144--162, 1987.
+\end{itemize}
+
+\end{document}

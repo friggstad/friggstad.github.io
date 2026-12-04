@@ -1,0 +1,590 @@
+%\documentstyle[10pt,twoside]{article}
+%\documentstyle[twoside]{article}
+\documentclass[twoside]{article}
+\setlength{\oddsidemargin}{0 in}
+\setlength{\evensidemargin}{0 in}
+\setlength{\topmargin}{-0.6 in}
+\setlength{\textwidth}{6.7 in}
+\setlength{\textheight}{8.5 in}
+\setlength{\headsep}{0.75 in}
+\setlength{\parindent}{0 in}
+\setlength{\parskip}{0.1 in}
+\usepackage{amsmath,amssymb,enumerate,algorithm,ifthen,algorithmic, mathtools}
+
+% The following commands sets up the lecnum (lecture number)
+% counter and make various numbering schemes work relative
+% to the lecture number. Don't edit them!
+%
+\newcounter{lecnum}
+\renewcommand{\thepage}{\thelecnum-\arabic{page}}
+\renewcommand{\thesection}{\thelecnum.\arabic{section}}
+\renewcommand{\theequation}{\thelecnum.\arabic{equation}}
+\renewcommand{\thefigure}{\thelecnum.\arabic{figure}}
+\renewcommand{\thetable}{\thelecnum.\arabic{table}}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{lemma}{Lemma} 
+\newtheorem{claim}{Claim} 
+\newtheorem{proposition}{Proposition} 
+\newtheorem{prob}{Problem} 
+\newtheorem{corollary}{Corollary} 
+\newtheorem{question}{Question} 
+\newtheorem{conjecture}{Conjecture} 
+\newtheorem{example}{Example} 
+\newtheorem{definition}{Definition} 
+\newtheorem{remarka}{Remark} 
+
+\def\P{\mathop{\rm P}\nolimits}
+\def\NP{\mathop{\rm NP}\nolimits}
+\def\DTIME{\mathop{\rm DTIME}\nolimits}
+\def\BPTIME{\mathop{\rm BPTIME}\nolimits}
+\def\ZPTIME{\mathop{\rm ZPTIME}\nolimits}
+\def\polylog{\mathop{\rm polylog}\nolimits}
+
+\newenvironment{remark}{\begin{remarka}\rm}{\end{remarka}} 
+\newenvironment{proof}{{\bf Proof.}}{\hfill\rule{2mm}{2mm}} 
+\newenvironment{pproof}[1]{\noindent{\textbf{Proof of #1.}}}{\hfill\rule{2mm}{2mm}} 
+\newcommand{\calI}{{\cal I}}
+\newcommand{\calT}{{\cal T}}
+\newcommand{\calP}{{\cal P}}
+\newcommand{\opt}{\mbox{\sc opt}}
+\newcommand{\OPT}{\mbox{\sc OPT}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+
+
+%
+% The following macro is used to generate the header.
+%
+\newcommand{\lecture}[5]{
+   \pagestyle{myheadings}
+   \thispagestyle{plain}
+   \newpage
+   \setcounter{lecnum}{#1}
+   \setcounter{page}{1}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{\vspace{2mm}
+    \hbox to 6.28in { {\bf CMPUT 675: Approximation Algorithms
+                        \hfill Fall 2014} }
+       \vspace{4mm}
+       \hbox to 6.28in { {\Large \hfill Lecture #1 (#2): #3 \hfill} }
+       \vspace{2mm}
+       \hbox to 6.28in { {\it Lecturer: #4 \hfill Scribe: #5} }
+      \vspace{2mm}}
+   }
+   \end{center}
+   \markboth{Lecture #1: #3}{Lecture #1: #3}
+   \vspace*{4mm}
+}
+
+%
+% Convention for citations is authors' initials followed by the year.
+% For example, to cite a paper by Leighton and Maggs you would type
+% \cite{LM89}, and to cite a paper by Strassen you would type \cite{S69}.
+% (To avoid bibliography problems, for now we redefine the \cite command.)
+%
+\renewcommand{\cite}[1]{[#1]}
+
+\input{epsf}
+
+%Use this command for a figure; it puts a figure in wherever you want it.
+%usage: \fig{NUMBER}{FIGURE-SIZE}{CAPTION}{FILENAME}
+\newcommand{\fig}[4]{
+			\vspace{0.2 in}
+			\setlength{\epsfxsize}{#2}
+			\centerline{\epsfbox{#4}}
+			\begin{center}
+			Figure \thelecnum.#1:~#3
+			\end{center}
+	}
+
+% Use these for theorems, lemmas, proofs, etc.
+
+% Some useful equation alignment commands, borrowed from TeX
+\makeatletter
+\def\eqalign#1{\,\vcenter{\openup\jot\m@th
+  \ialign{\strut\hfil$\displaystyle{##}$&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\def\eqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\llap{$##$}\tabskip\z@skip\crcr
+    #1\crcr}}
+\def\leqalignno#1{\displ@y \tabskip\@centering
+  \halign to\displaywidth{\hfil$\displaystyle{##}$\tabskip\z@skip
+    &$\displaystyle{{}##}$\hfil\tabskip\@centering
+    &\kern-\displaywidth\rlap{$##$}\tabskip\displaywidth\crcr
+    #1\crcr}}
+\makeatother
+
+% **** IF YOU WANT TO DEFINE ADDITIONAL MACROS FOR YOURSELF, PUT THEM HERE:
+\def\kcentre{\textsc{k-Centre }}
+\def\setcover{\textsc{Set Cover }}
+\def\opt{OPT}
+\def\fancyS{\mathcal{S}}
+\def\fancyC{\mathcal{C}}
+\def\bigO{\mathcal{O}}
+
+\newcommand{\defeq}{\vcentcolon=}
+
+\newcommand{\problem}[1]{\textsc{#1}}
+\newcommand{\mymax}[1]{\displaystyle\max_{\substack{#1}}}
+\newcommand{\mymin}[1]{\displaystyle\min_{\substack{#1}}}
+\newcommand{\superunion}[1]{\displaystyle\bigcup_{\substack{#1}}}
+
+
+% NOW START EDITING
+\begin{document}
+%FILL IN THE RIGHT INFO.
+%\lecture{**LECTURE-NUMBER**}{**DATE**}{**LECTURER**}{**SCRIBE**}
+\lecture{15}{Oct 6}{LP Duality}{Zachary Friggstad}{Zachary Friggstad}
+
+% **** YOUR NOTES GO HERE:
+
+
+\section{Introduction by Example}
+Given a linear program and a feasible solution ${\bf x'}$, it is easy to convince someone that ${\bf x'}$ is not optimal by simply 
+providing an even better solution. However, if ${\bf x'}$ is optimal then is there any easy way to be convinced of this fact?
+Is there a short proof of the fact that no other feasible solution is better?
+
+We saw earlier that there is always an optimal solution that is also an extreme point, so we could enumerate all possible extreme
+points and see if any one of them is better than ${\bf x'}$. However, this ``proof'' is very long as there could be exponentially many extreme points.
+
+There is a much nicer way. Consider the following example.
+\[
+\begin{array}{rrcl} \tag{\bf LP-Example} \label{lp:ex}
+{\rm minimize}: & 3x_1 + x_2 + 4x_3 & & \\
+{\rm subject~to}: 
+& x_1 + 2x_2 & \geq & 3 \\
+& x_1 + 2x_3 & \geq & 2 \\
+& 2x_1 + 3x_2 + x_3 & \geq & 4 \\
+& x_1, x_2, x_3 & \geq & 0
+\end{array}
+\]
+
+It is easy to check that the solution ${\bf x'} = (0, 3/2, 1)$ is feasible and has value 11/2. Is there any better solution?
+
+We can generate lower bounds by scaling some of the constraints and adding them together.
+For example, $\frac{1}{2} (\text{ constraint \# 2}) + \frac{1}{3}(\text{constraint \# 3})$ is
+\[ \frac{7}{6} x_1 + x_2 + \frac{4}{3}x_3 \geq \frac{7}{3}. \]
+Since we only took nonnegative multiples of the constraints (so we did not flip the inequality sign),
+this constraint must be satisfied by any feasible solution to (\ref{lp:ex}). Note that the coefficient of each $x_i$ in this constraint
+is at most its coefficient in the objective function. Since $x_i \geq 0$ is also a constraint, this means any feasible solution ${\bf x''}$
+must satisfy
+\[ 3x''_1 + x''_2 + 4x''_3 \geq \frac{3}{2} x''_1 + x''_2 + 2x''_3 \geq \frac{7}{3}. \]
+That is, the optimum solution value to this linear program is at least $\frac{7}{3}$.
+
+Is there an even better lower bound we can generate in this manner? Yes, in fact this process can be automated:
+we can model the problem of finding the best possible lower bound that can be obtained this way
+as another linear program that we call the {\em dual} of the original linear program.
+
+Let $y_1, y_2, y_3$ denote the coefficients of the linear combination. The following linear program finds the best lower bound
+on the optimum solution value to (\ref{lp:ex}).
+
+\[
+\begin{array}{rrcl}
+{\rm maximize}: & 3y_1 + 2y_2 + 4y_3 & & \\
+{\rm subject~to}:
+& y_1 + y_2 + 2y_3 & \leq & 3 \\
+& 2y_1 + 3y_3 & \leq & 1 \\
+& 2y_2 + y_3 & \leq & 4 \\
+& y_1, y_2, y_3 & \geq & 0
+\end{array}
+\]
+
+To recap, for any feasible solution ${\bf y'}$, the objective function value of ${\bf y'}$ is a lower bound on the optimum solution to (\ref{lp:ex}).
+The constraints of this new linear program ensure that the coefficients of each $x_i$ in $\sum_{j = 1}^3 y_j \cdot (\text{constraint \# } i \text{ of (\ref{lp:ex})})$
+are at most their corresponding coefficient in the objective function of (\ref{lp:ex}).
+Finally, $y_i \geq 0$ ensures we only take a nonnegative linear combination of the constraints of (\ref{lp:ex}).
+
+The solution ${\bf y'} = (1/2, 2, 0)$ is feasible for this linear program and has value 11/2.
+That is,
+\[ \frac{1}{2} \cdot (\text{constraint \# 1}) + 2 \cdot (\text{constraint \# 2}) = \frac{5}{2} x_1 + x_2 + 4x_3 \geq \frac{11}{2}. \]
+Thus, for any feasible solution ${\bf x''}$ to (\ref{lp:ex}) we have
+\[ 3x''_1 + 2x''_2 + 4x''_3 \geq \frac{5}{2} x''_1 + x''_2 + 4x''_3 \geq \frac{11}{2} \]
+so the solution ${\bf x'}$ above is in fact optimal.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The General Recipe}
+In the previous section, we saw an example of how to prove optimality of a proposed LP solution by considering some
+appropriate linear combination of the constraints. We saw that finding the best lower bound that can be obtained using this method
+involved solving another LP that we called the dual LP.
+
+Here is the general recipe. Consider a linear program in standard form.
+\[
+\begin{array}{rrcl}
+{\rm minimize}: & {\bf c}^T \cdot {\bf x} & & \tag{\bf Primal} \label{lp:primal}\\
+{\rm subject~to}: & {\bf A} \cdot {\bf x} & \geq & {\bf b} \\
+& {\bf x} & \geq & 0
+\end{array}
+\]
+
+For each of the $i$ constraints of the form ${\bf A}\cdot {\bf x} \geq {\bf b}$, let $y_i$ be a {\em dual variable}
+for that constraint. Recall that we want to compute the best lower bound possible by considering a nonnegative
+linear combination of the constraints. This is expressed by the following linear program.
+\[
+\begin{array}{rrcl}
+{\rm maximize}: & {\bf b}^T \cdot {\bf y} & & \tag{\bf Dual} \label{lp:dual}\\
+{\rm subject~to}: & {\bf A}^T \cdot {\bf x} & \leq & {\bf c} \\
+& {\bf y} & \geq 0
+\end{array}
+\]
+
+\begin{theorem}[Weak Duality]\label{thm:weakdual}
+Let ${\bf \overline x}$ be a feasible solution to (\ref{lp:primal}) and ${\bf \overline y}$ be a feasible solution to (\ref{lp:dual}).
+Then ${\bf c}^T \cdot {\bf \overline x} \geq {\bf b}^T \cdot {\bf \overline y}$.
+\end{theorem}
+\begin{proof}
+\begin{eqnarray}
+{\bf c}^T \cdot {\bf \overline x} & = & \sum_j c_j \cdot \overline x_j \notag \\
+& \geq & \sum_j \left(\sum_i A_{i,j} \cdot \overline y_i \right) \cdot \overline x_j \label{ineq-1} \\
+& = & \sum_i \left(\sum_j A_{i,j} \cdot \overline x_j\right) \cdot \overline y_i \notag \\
+& \geq & \sum_i b_i \cdot \overline y_i \label{ineq-2} \\
+& = & {\bf b}^T \cdot {\bf \overline y} \notag
+\end{eqnarray}
+The inequality (\ref{ineq-1}) is justified because ${\bf x} \geq 0$ and ${\bf A^T} \cdot {\bf y} \leq {\bf c}$. The inequality (\ref{ineq-2}) is justified because
+${\bf y} \geq 0$ and ${\bf A} \cdot {\bf x} \geq {\bf b}$.
+\end{proof}
+
+So, what is the best lower bound on the optimum primal solution we can prove using this approach?
+We can, in fact, always prove an optimum lower bound!
+
+\begin{theorem}[Strong Duality]\label{thm:strongdual}
+The primal LP has an optimum solution if and only if the dual LP has an optimum solution.
+In this case, their optimum solutions have the same value.
+\end{theorem}
+See \cite{KV12} for a proof.
+
+Sometimes, our original (primal) LP is a maximization LP. Using this same approach (i.e. find the best upper bound
+by some appropriate combination of the constraints) leads to essentially the same results.
+If the primal LP is $\max \{{\bf c}^T \cdot {\bf x} : {\bf A} \cdot {\bf x} \leq {\bf b}, {\bf x} \geq 0\}$
+then the dual is $\min \{{\bf b}^T \cdot {\bf y} : {\bf A}^T \cdot {\bf y} \geq {\bf c}, {\bf y} \geq 0\}$.
+
+Theorems \ref{thm:weakdual} and \ref{thm:strongdual} hold in this setting in the sense that the value of any dual solution
+provides an upper bound on the value of any primal solution and that their optimum solutions have equal value.
+Notice that taking the dual of this dual LP then results in the primal again, so LPs come in pairs: the primal LP and its dual.
+
+Note that the dual of the dual of an LP is the original LP itself: {\bf LPs come in pairs}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\bf Question}: What if some of the constraints in the primal LP are equality constraints?\\
+{\bf Answer}: If the $i$'th constraint of the primal is an equality constraint, then do not add the nonnegativity constraint $y_i \geq 0$ for the
+corresponding dual variable $y_i$.
+
+~
+
+{\bf Question}: What if some of the primal variables are not restricted to be nonnegative?\\
+{\bf Answer}: If $x_j \geq 0$ is not present in the constraints, then make the $j$'th constraint of the dual an equality constraint.
+
+~
+
+{\bf Question}: What if we have a $\leq$ constraint (e.g. $x_1 - 3x_2 \leq 4$) for a primal ``min'' LP or a $\geq$ constraint for a primal ``max'' LP?\\
+{\bf Answer}: Just negate it to switch the direction of the inequality before constructing the dual.
+
+~
+
+The rows of the following table summarize the rules for constructing the dual of an LP. To use it, identify the column that corresponds to the type
+of primal LP you start with (i.e. whether it is a min or max LP). For each constraint of the primal, check to see if it is an inequality or equality constraint
+to see if the corresponding dual variable should be nonnegative or unconstrained. For each variable of the primal, check to see if it is constrained to be nonnegative
+or not to determine if the corresponding dual constraint should be an inequality or equality constraint.
+\begin{center}
+\begin{tabular}{|c|c|}\hline
+{\rm minimize} & {\rm maximize} \\ \hline
+$\sum_j A_{i,j} x_i \geq b_i$ & $y_i \geq 0$ \\ \hline
+$\sum_j A_{i,j} x_i = b_i$ & $y_i$ unconstrained \\ \hline
+$x_i \geq 0$ & $\sum_i A_{i,j} y_i \leq c_j$ \\ \hline
+$x_i$ unrestricted &$\sum_i A_{i,j} y_i = c_j$ \\ \hline
+\end{tabular}
+\end{center}
+
+~
+
+{\bf Question}: Do we still have weak and strong duality for these more general LPs?\\
+{\bf Answer}: Yes, Theorems \ref{thm:weakdual} and \ref{thm:strongdual} hold in this more general setting. The proof of Theorem \ref{thm:weakdual}
+is pretty much identical, except we have to say things like ``because either $\overline y_i \geq 0$ {\bf or} constraint $i$ is an equality constraint''
+to justify the inequalities.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Application 1: Set Cover}
+Recall the \textsc{Set Cover} problem. We are given a finite set $X$ and a collection $\mathcal S$ of subsets of $X$. Each $S \in \mathcal S$ has
+a cost $c(S) \geq 0$. The goal is to find the cheapest subcollection $\mathcal C \subseteq \mathcal S$ that covers $X$ (i.e. $\cup_{S \in \mathcal C} S = X$).
+
+Recall in our analysis of the greedy algorithm that we constructed a set $\mathcal C$ and values $\bar z_i$ for each item $i \in I$ with the following properties:
+\begin{enumerate}
+\item $\bar z_i \geq 0$ for each $i \in X$
+\item $\sum_{i \in S} \bar z_i \leq H_{|S|} \cdot c(S)$ for each $S \in \mathcal S$ where $H_m = \sum_{a=1}^m \frac{1}{a} = \ln m + O(1)$ is the $m$'th harmonic number
+\item $\sum_{i \in X} \bar z_i = {\rm cost}(\mathcal C)$
+\end{enumerate}
+Setting $k = \max_{S \in \mathcal S} |S|$, we used these values to show that ${\rm cost}(\mathcal C) \leq H_k \cdot OPT$.
+
+Now consider the following LP relaxation for \textsc{Set Cover}:
+\[
+\begin{array}{rrcll}
+{\rm minimize}: & \sum_{S \in \mathcal S} c(S) \cdot x_S & & \tag{\bf LP-SC} \label{lp:sc} \\
+{\rm subject~to}: & \sum_{S : i \in S} x_S & \geq & 1 & \text{for each item } i \in X \\
+& {\bf x} & \geq & 0
+\end{array}
+\]
+
+To construct the dual, note that the constraints of the primal correspond naturally to the items in $X$, so we will use
+a dual variable $z_i$ for each $i \in X$. The ${\bf b}$ vector in the relaxation contains all 1s, so the objective of the dual
+is simply to minimize $\sum_i z_i$. Since we have a variable for each $S \in \mathcal S$, the dual will have a constraint
+for each $S \in \mathcal S$ and the right-hand side of this constraint will be $c(S)$.
+
+Usually the most tricky part about constructing the dual is coming up with a nice way to express its constraint matrix.
+Note that in the constraint matrix $A$ for the LP relaxation, each column corresponds to a subset $S$ and the 1 entries
+in that column are in the rows/items $i$ contained in $S$. So, the $S$'th row of the dual constraint matrix contains
+a 1 for each variable $z_i$ where $i \in S$.
+
+The dual LP is:
+\[
+\begin{array}{rrcll}
+{\rm maximize}: & \sum_{i \in X} z_i & & \\
+{\rm subject~to}: & \sum_{i \in S} z_i & \leq & c(S) & \text{for each subset } S \in \mathcal S \\
+& {\bf z} & \geq & 0
+\end{array}
+\]
+
+Now, the properties of the specific values $\bar z$ listed above show that $\bar z$ is almost a dual solution. In fact, the vector ${\bf \bar z}/H_k$
+is in fact a feasible dual solution by properties 1 and 2 for $\bf {\bar z}$.  Finally, let ${\bf x}^*$ be an optimum primal solution. By weak duality, we have
+\[ OPT_{LP} = \sum_S c(S) \cdot x^*_S \geq \frac{1}{H_k} \sum_i \bar z_i = \frac{1}{H_k} \cdot {\rm cost}({\mathcal C}) \]
+where the last equality is from property 3.
+
+\begin{theorem}
+The integrality gap of the LP relaxation (\ref{lp:sc}) for \textsc{Set Cover} is at most $H_k$ where $k$ is the size of the largest set $S \in \mathcal S$.
+\end{theorem}
+
+Note that we proved this without rounding an optimal LP solution. LP Duality was the main tool.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Application 2: Generalized Max-Flow/Min-Cut Theorems}
+
+Recall the \textsc{Multicut} LP relaxation from Lecture 13.
+\[
+\begin{array}{rrcll}
+{\rm minimize}: & \displaystyle\sum_{e \in E} c_e \cdot x_e & & \\
+{\rm subject~to}: & \displaystyle\sum_{e \in P} x_e & \geq & 1 & \text{for each } 1 \leq i \leq k \text{ and each path } P \in \mathcal P_i \\
+& {\bf x} & \geq & 0
+\end{array}
+\]
+The dual of this LP has a variable $y^i_P$ for each $1 \leq i \leq k$ and each $P \in \mathcal P_i$. It is
+\[
+\begin{array}{rrcll}
+{\rm maximize}: & \displaystyle\sum_{i=1}^k \sum_{P \in \mathcal P_i} y^i_P & & \\
+{\rm subject~to}: & \displaystyle\sum_{i,P : e \in P} y^i_P & \leq & c_e & \text{for each edge } e \in E \\
+& {\bf y} & \geq & 0
+\end{array}
+\]
+
+The dual LP solves what is called the \textsc{Maximum Multicommodity Flow} problem. Recall that an $s-t$ flow in an undirected graph consists of bidirecting each edge $e \in E$
+(i.e. for $e = (u,v) \in E$, replacing $e$ with the two directed edges $(u,v)$ and $(v,u)$)
+and assigning a ``flow'' $0 \leq f_e$ to each directed edge so that the total flow entering some node $v \neq s,t$ equals the total flow exiting $v$.
+Furthermore, if $e', e''$ are the two directed copies of $e$ then $f_{e'} + f_{e''} \leq f_e$.
+The value of this flow is the net flow exiting $s$, namely $\sum_{e \text{ exiting } s} f_e - \sum_{e \text{ entering } s} f_e$ (this also equals the net flow entering $t$).
+
+A {\em multicommodity flow} for pairs $(s_1, t_1), \ldots, (s_k, t_k)$ consists of a flow $f^i$ for each $1 \leq i \leq k$ such that for any edge $e$, the total flow
+sent by all pairs across $e$ is at most $c_e$. The \textsc{Maximum Multicommodity Flow} problem is to find a multicommodity flow with maximum total value over all pairs.
+
+There is a natural correspondence between the multicommodity flows and feasible solutions to the dual LP above. Namely, every feasible dual LP solution gives rise to a
+multicommodity flow with the same value. This follows through the correspondence of flows and their path decompositions (the details are omitted here).
+This is also why we can rewrite the primal LP for \textsc{Minimizing Congestion} using only polynomially many variables (i.e. using flows of value 1 instead of
+assigning weights to paths).
+
+The well-known max-flow/min-cut theorem states that for any edge-capacitated graph $G = (V,E)$ and any two $s,t \in V$ that the value of a maximum $s-t$ flow equals the minimum capacity $s-t$ cut.
+We proved the integrality gap of the primal LP is at most $2 \ln(k+1)$. Using LP duality, this can be interpreted as sort of a generalization of the max-flow/min-cut theorem for undirected graphs
+to multicommodity flows and multicuts.
+\begin{theorem}[Multicommodity Flow/Cut Gap]
+Let $f^*$ denote the value of a maximum multicommodity flow and $C^*$ denote the cheapest multicut.
+Then $f^* \leq C^* \leq 2 \ln(k+1) \cdot f^*$.
+\end{theorem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Complementary Slackness}
+
+Suppose ${\bf x}^*$ and ${\bf y}^*$ are optimal solutions to the primal and dual. By strong duality, ${\bf c}^T \cdot {\bf x} = {\bf b}^T \cdot {\bf y}^*$ so both
+inequalities (\ref{ineq-1}) and (\ref{ineq-2}) in the proof of weak duality for these solutions must in fact hold with equality.
+
+In the proof of weak duality, the inequalities held term-by-term. That is, the (\ref{ineq-1}) was true because for {\bf every} $j$, either
+\begin{itemize}
+\item[a)] $c_j \geq \sum_i A_{i,j} \cdot y^*_i$ and $x^*_j$ \\~\\
+{\bf or}
+\item[b)] The $j$'th constraint in the dual is an equality constraint.\\
+\end{itemize}
+So, if the inequality (\ref{ineq-1}) to hold with equality it must be the case that either $x^*_j = 0$ or $c_j = \sum_i A_{i,j} \cdot y^*_i$ for each $j$.
+Similarly, if inequality (\ref{ineq-2}) is to hold with equality it must be the case that either $y^*_i = 0$ or $b_i = \sum_j A_{i,j} \cdot x^*_j$ for each $i$.
+These are the so-called {\em complementary slackness} conditions.
+
+The converse is true as well, if $\overline {\bf x}$ and $\overline {\bf y}$ are feasible
+primal and dual solutions and if these complementary slackness conditions hold, then following the proof of weak duality we see that
+inequalities (\ref{ineq-1}) and (\ref{ineq-2}) hold with equality so in fact ${\bf c}^T \cdot \overline{\bf x} = {\bf b}^T \cdot \overline{\bf y}$
+so both $\overline {\bf x}$ and $\overline {\bf y}$ are optimal solutions for their respective LP.
+
+Summarizing:
+\begin{theorem}[Complementary Slackness]\label{thm:cslack}
+Let $\overline {\bf x}$ and $\overline {\bf y}$ be feasible primal and dual LP solutions. Then both $\overline {\bf x}$ and $\overline {\bf y}$ are optimal
+for their respective linear program if and only if the following two conditions hold:
+\begin{itemize}
+\item For every $i$, either $\overline y_i = 0$ or $\sum_j A_{i,j} \cdot \overline x_j = c_i$.
+\item For every $j$, either $\overline x_j = 0$ or $\sum_i A_{i,j} \cdot \overline y_i = b_i$.
+\end{itemize}
+\end{theorem}
+
+{\bf Note}: If, say, only the first condition holds then we cannot conclude that at least one of $\overline {\bf x}$ or $\overline {\bf y}$ is optimal for its respective
+LP. They are all-or-nothing conditions.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{The Uncapacitated Facility Location Problem}
+
+We finally get to our next facility location problem known as the \textsc{Uncapacitated Faciliity Location} problem.
+Here, we are given a set of clients $C$, a set of potential facility locations $F$, and 
+metric costs $c(i,j)$ between these clients and facilities. Furthermore, each potential facility $i \in F$ has an {\em opening cost} $f_i$.
+The goal is to open some facilities and assign each client to an open facility to minimize the total opening and assignment cost.
+That is, we should find some nonempty $S \subseteq F$ to minimize:
+\[ \sum_{i \in S} f_i + \sum_{j \in C} d(j,S). \]
+The term ``uncapacitated'' in the title means each facility can serve an unbounded number of clients. More complicated (and interesting)
+variants place restrictions on how many clients each facility can handle but we will not consider them here.
+
+Consider the following LP relaxation. We have variables $y_i$ indicating whether facility $i$ is open or not and variables $x_{i,j}$ indicating
+whether client $j$ is assigned to facility $i$. The relaxation is as follows:
+\[
+\begin{array}{rrcll}
+{\rm minimize}: & \displaystyle\sum_{i \in F} f_i \cdot y_i + \sum_{i \in F, j \in C} c(i,j) \cdot x_{i,j} & & \tag{\bf FL-Primal} \label{lp:flprimal}\\
+{\rm subject~to}: & \displaystyle\sum_{i \in F} x_{i,j} & = & 1 & \text{for each } j \in C \\
+& y_i - x_{i,j} & \geq & 0 & \text{for each } i \in F, j \in C \\~\\
+& {\bf x}, {\bf y} & \geq & 0
+\end{array}
+\]
+The first constraints ensure every client is assigned to some facility and the second constraints ensure that a client can only be assigned to an open facility.
+
+This LP is not in standard form as it involves equality constraints. However, the recipe for constructing duals mentioned earlier says this simply means
+the corresponding dual variable is not constrained to be nonnegative.
+
+We use dual variables $\alpha_j$ for each constraint of the first type and $\beta_{i,j}$ for each constraint of the second type.
+The dual is then:
+\[
+\begin{array}{rrcll}
+{\rm maximize}: & \displaystyle\sum_{j \in C} \alpha_j & &  \tag{\bf FL-Dual} \label{lp:fldual}\\
+{\rm subject~to}: & \alpha_j - \beta_{i,j} & \leq & c(i,j) & \text{for each } i \in F, j \in C \\~\\
+& \displaystyle \sum_{j \in C} \beta_{i,j} & \leq & f_i & \text{for each } i \in F \\
+& \mathbf{\beta} & \geq & 0
+\end{array}
+\]
+The first set of constraints in the dual correspond to primal variables $x_{i,j}$ and the second set of constraints correspond to primal variables $y_i$.
+Nonnegativity of the $\alpha$ variables is ommited because the corresponding primal constraints are equality constraints.
+
+The approximation we see here requires us to solve both the primal and the dual. The dual solution will help guide the execution of the algorithm to ensure
+we find a relatively cheap solution. The following lemma helps illustrate why this is.
+
+From now on, let ${\bf x}^*, {\bf y}^*$ be an optimal primal solution and $\alpha^*, \beta^*$ be an optimal dual solution.
+Let $F_j = \{ i \in F : x_{i,j} > 0 \}$ be the set of facilities that partially serve $i$. Finally, let $i(j)$ denote the facility in $F_j$ with the cheapest opening cost.
+That is, $f_{i(j)} = \min_{i \in F_j} f_i$.
+
+\begin{lemma}\label{lem:dualbound}
+For any $i \in F_j$, $c(i,j) \leq \alpha_j$.
+\end{lemma}
+\begin{proof}
+This crucially relies on the fact that both the primal and dual solutions are optimal.
+For $i \in F$ we have, by definition, $x^*_{i,j} > 0$. By complementary slackness (i.e. Theorem \ref{thm:cslack}),
+the corresponding dual constraint holds with equality: $\alpha_j - \beta_{i,j} = c(i,j)$. Since $\beta_{i,j} \geq 0$ is also
+a constraint of the dual, we see in fact that $\alpha_j \geq c(i,j)$.
+\end{proof}
+
+So, if we were to ensure that each client gets assigned to some facility in $F_j$ then we know the total assignment cost
+is at most $\sum_{j \in C} \alpha^*_j = OPT_{\text{LP}}$. However, this does not account for the facility opening cost. It may be
+too expensive to open a facility in each $F_j$. However, if we open the cheapest facility in a collection of disjoint facilities sets $F_j$
+then the opening cost is bounded.
+
+\begin{lemma}\label{lem:disjoint}
+Suppose $C' \subseteq C$ is such that $F_j \cap F_{j'} = \emptyset$ for any distinct $j, j' \in C'$. Then $\sum_{j \in C'} f_{i(j)} \leq OPT_{\text{LP}}$.
+\end{lemma}
+\begin{proof}
+First, for any $j \in C$ the constraints of LP (\ref{lp:flprimal}) show.
+\begin{eqnarray*}
+f_{i(j)} & = & \sum_{i \in F_j} f_{i(j)} \cdot x^*_{i,j} \\
+& \leq & \sum_{i \in F_j} f_i \cdot x^*_{i,j} \\
+& \leq & \sum_{i \in F_j} f_i \cdot y^*_i
+\end{eqnarray*}
+
+Finally, since $F_j \cap F_{j'} = \emptyset$ for any $j,j' \in \mathcal C'$ then
+\[ \sum_{j \in C'} f_{i(j)} \leq \sum_{j \in C'} \sum_{i \in F_j} f_i \cdot y^*_i \leq \sum_{i \in F} f_i \cdot y^*_i \leq OPT_{\text{LP}}. \]
+\end{proof}
+
+ 
+\begin{algorithm}
+\caption{An LP-based \textsc{Uncapacitated Facility Location} approximation}
+\begin{algorithmic}\label{alg:fl}
+\STATE ${\bf x}^*, {\bf y}^*, \alpha^*, \beta^* \leftarrow$ optimal primal and dual solutions
+\STATE$C' \leftarrow \emptyset$
+\STATE$F_j \leftarrow \{i \in F : x^*_{i,j} > 0\}$ for each $j \in C$
+\STATE$i(j) \leftarrow \arg\min_{i \in F_j} f_i$ for each $j \in C$
+\FOR{each $j \in C$ in increasing order of $\alpha^*_j$}
+\IF{there is some $j' \in C'$ such that $F_j \cap F_{j'} \neq \emptyset$}
+\STATE assign $j$ to $i(j')$
+\ELSE
+\STATE open facility $i(j)$ and assign $j$ to $i(j)$
+\STATE $C' \leftarrow C' \cup \{j\}$
+\ENDIF
+\ENDFOR
+\end{algorithmic}	
+\label{alg:multicut}
+\end{algorithm}
+
+\begin{theorem}
+The solution found by Algorithm \ref{alg:fl} has cost at most $4 \cdot OPT_{\text{LP}}$.
+\end{theorem}
+\begin{proof}
+By construction, the only open facilities are those of the form $i(j)$ for some $j \in C'$. By construction, $F_j \cap F_{j'} = \emptyset$
+for every two $j,j' \in C'$ so the total opening cost is at most $OPT_{\text{LP}}$ by Lemma \ref{lem:disjoint}.
+
+Now for the connection costs. For $j \in C'$, we assigned $j$ to $i(j) \in F_j$ and $c(j, i(j)) \leq \alpha^*_j$ by Lemma \ref{lem:dualbound}.
+If $j \not\in C'$, then we connected $j$ to some $i(j')$ for some $j'$ that was in $C'$ during the iteration for client $j$ where $F_j \cap F_{j'} \neq \emptyset$.
+Let $i$ be some facility in $F_j \cap F_{j'}$.
+Finally, we have $\alpha_{j'} \leq \alpha_j$ because $j'$ was considered before $j$ in the loop.
+
+By the triangle inequality and by using Lemma \ref{lem:dualbound} again to bound both $c(i(j'), j')$ and $c(i,j')$ (noting that $i(j'), i \in F_{j'}$)
+we have
+\[ c(i(j'), j) \leq c(i(j'), j') + c(i, j') + c(i,j) \leq \alpha_{j'} + \alpha_{j'} + \alpha_j \leq 3 \cdot \alpha_j. \]
+
+Overall, the total connection cost is at most $\sum_{j \in C} 3 \alpha_j = 3 \cdot OPT_{\text{LP}}$. Therefore, the total connection and facility opening cost
+is at most $4 \cdot OPT_{\text{LP}}$.
+\end{proof}
+
+The \textsc{Uncapacitated Facility Location} problem is fairly well understood, the gap between the known upper and lower bounds is quite small.
+Namely, there is a 1.488-approximation \cite{L11} and there is no 1.463-approximation unless NP $\subseteq {\rm DTIME}(n^{O(\log\log n)})$ \cite{GK98}.
+
+\section*{References}
+
+\begin{itemize}
+\item{GK98}
+S.~Guha and S.~Khuller,
+Greedy strikes back: Improved facility location algorithms,
+Journal of Algorithms, 649--657, 1998.
+
+\item{KV12}
+B.~Korte and J.~Vygen,
+{\em Combinatorial Optimization: Theory and Algorithms}, Springer, 2012.
+
+\item{L11}
+S.~Li,
+A 1.488-approximation algorithm for the uncapacitated facility location problem,
+in Proceedings of ICALP, 2011.
+\end{itemize}
+
+\end{document}
